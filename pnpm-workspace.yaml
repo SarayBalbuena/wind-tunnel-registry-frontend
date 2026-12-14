@@ -1,3 +1,7 @@
 allowBuilds:
   esbuild: false
   msw: false
+overrides:
+  # GHSA-48c2-rrv3-qjmp: the 1.x copy (via @emotion/babel-plugin > cosmiconfig)
+  # is fixed in 1.10.3. Remove once Emotion stops depending on yaml 1.x.
+  "yaml@1": "^1.10.3"
