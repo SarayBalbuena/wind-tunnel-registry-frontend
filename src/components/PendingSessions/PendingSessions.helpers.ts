@@ -1,6 +1,7 @@
 import {
   type ConfirmReason,
   type PendingSlot,
+  type SyncHistoryStatus,
   type SyncResult,
 } from '@services/syncService/sync.service.types.ts';
 
@@ -27,6 +28,32 @@ export const describeSync = ({ imported, pending, failedDays }: SyncResult) => {
   ].filter(Boolean);
 
   return parts.length ? parts.join(' · ') : 'Everything is up to date';
+};
+
+/** "Scanning the schedule… 12 of 38" while running; the totals once done. */
+export const describeHistory = ({
+  running,
+  chunks,
+  done,
+  imported,
+  pending,
+  alreadyLogged,
+  failedDays,
+}: SyncHistoryStatus) => {
+  if (running) return `Scanning the schedule… ${done} of ${chunks}`;
+
+  const parts = [
+    imported
+      ? `${imported} ${imported === 1 ? 'flight' : 'flights'} added`
+      : '',
+    pending ? `${pending} to confirm` : '',
+    alreadyLogged ? `${alreadyLogged} already in your logbook` : '',
+    failedDays
+      ? `${failedDays} ${failedDays === 1 ? 'day' : 'days'} could not be read, scan again to retry`
+      : '',
+  ].filter(Boolean);
+
+  return `Full scan finished: ${parts.length ? parts.join(' · ') : 'nothing new found'}`;
 };
 
 const REASON_LABELS: Record<ConfirmReason, string> = {

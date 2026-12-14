@@ -33,6 +33,8 @@ export interface SyncResult {
   /** Flights waiting for confirmation. */
   pending: number;
   skipped: number;
+  /** Left alone: the logbook already had an entry for that day and type. */
+  alreadyLogged: number;
   /** Days that could not be read; the next sync retries them. */
   failedDays: string[];
 }
@@ -75,4 +77,21 @@ export interface UpdateSyncSettingsPayload {
   aliases?: string[];
   names?: string[];
   trustFirstName?: boolean;
+}
+
+/** Progress of the scan of the whole schedule history. */
+export interface SyncHistoryStatus {
+  running: boolean;
+  /** YYYY-MM-DD; absent until a scan was started. */
+  from?: string;
+  to?: string;
+  /** Ranges of up to 31 days the scan is split in. */
+  chunks: number;
+  done: number;
+  imported: number;
+  pending: number;
+  alreadyLogged: number;
+  skipped: number;
+  /** Days the tunnel could not be read for; running the scan again retries them. */
+  failedDays: number;
 }

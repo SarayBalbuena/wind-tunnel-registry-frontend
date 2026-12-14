@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { SyncSettingsDialog } from '@components/SyncSettings/SyncSettingsDialog';
 import { usePendingSlots } from '@hooks/usePendingSlots/usePendingSlots';
 import { useSyncActions } from '@hooks/useSyncActions/useSyncActions';
+import { useSyncHistory } from '@hooks/useSyncHistory/useSyncHistory';
 import { useSyncSettings } from '@hooks/useSyncSettings/useSyncSettings';
 import {
+  describeHistory,
   describeSlot,
   describeSync,
   formatSlotDate,
@@ -24,6 +26,7 @@ export const PendingSessions = () => {
   } = useSyncSettings();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const { pendingSlots, isLoading, error } = usePendingSlots();
+  const { history, isRunning, start, startError } = useSyncHistory();
   const {
     confirm,
     dismiss,
@@ -51,6 +54,16 @@ export const PendingSessions = () => {
               onClick={() => setIsSettingsOpen(true)}
             >
               My name
+            </button>
+          )}
+          {hasNames && (
+            <button
+              type="button"
+              className={styles.link}
+              onClick={start}
+              disabled={isRunning}
+            >
+              Scan full history
             </button>
           )}
           <button
@@ -118,6 +131,16 @@ export const PendingSessions = () => {
         </ul>
       )}
 
+      {history && history.chunks > 0 && (
+        <p className={styles.muted} role="status" aria-live="polite">
+          {describeHistory(history)}
+        </p>
+      )}
+      {startError && (
+        <p className={styles.errorText} role="alert">
+          {startError}
+        </p>
+      )}
       {actionError && (
         <p className={styles.errorText} role="alert">
           Something went wrong. Try again in a moment.

@@ -1,5 +1,6 @@
 import {
   type PendingSlotsResponse,
+  type SyncHistoryStatus,
   type SyncResult,
   type SyncSettings,
 } from '@services/syncService/sync.service.types.ts';
@@ -32,7 +33,19 @@ export const SYNC_RESULT_MOCK: SyncResult = {
   imported: 2,
   pending: 1,
   skipped: 3,
+  alreadyLogged: 0,
   failedDays: [],
+};
+
+export const SYNC_HISTORY_IDLE_MOCK: SyncHistoryStatus = {
+  running: false,
+  chunks: 0,
+  done: 0,
+  imported: 0,
+  pending: 0,
+  alreadyLogged: 0,
+  skipped: 0,
+  failedDays: 0,
 };
 
 /** Fictional account "Alex Rivera": both parts locked, first name chosen. */
