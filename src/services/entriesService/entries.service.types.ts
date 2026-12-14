@@ -23,6 +23,8 @@ export interface Entry {
   date: string;
   minutes: number;
   note?: string;
+  /** Manual price of this flight, used for what is still owed. */
+  price?: number;
   /** Absent while the backend does not report payments. */
   coverage?: EntryCoverage;
 }
@@ -32,8 +34,13 @@ export interface CreateEntryPayload {
   minutes: number;
   date: string;
   note?: string;
+  price?: number;
 }
 
-export interface UpdateEntryPayload extends Partial<CreateEntryPayload> {}
+export interface UpdateEntryPayload
+  extends Partial<Omit<CreateEntryPayload, 'price'>> {
+  /** `null` clears the manual price. */
+  price?: number | null;
+}
 
 export type EntriesResponse = Entry[];

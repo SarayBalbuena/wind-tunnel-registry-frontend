@@ -1,7 +1,10 @@
 import { PaymentStatus } from '@components/PaymentStatus/PaymentStatus';
+import { Purchases } from '@components/Purchases/Purchases';
+import styles from './Payments.module.css';
 
 export const Payments = () => (
-  <div data-testid="payments-page">
+  <div className={styles.page} data-testid="payments-page">
     <PaymentStatus />
+    <Purchases />
   </div>
 );

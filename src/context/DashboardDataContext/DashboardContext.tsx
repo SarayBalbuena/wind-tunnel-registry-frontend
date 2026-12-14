@@ -12,6 +12,8 @@ import {
   PAYMENT_STATUS_KEY,
   usePaymentStatus,
 } from '@hooks/usePaymentStatus/usePaymentStatus';
+import { usePurchaseMutations } from '@hooks/usePurchaseMutations/usePurchaseMutations';
+import { PURCHASES_KEY, usePurchases } from '@hooks/usePurchases/usePurchases';
 import { useUpdateEntry } from '@hooks/useUpdateEntry/useUpdateEntry';
 import { useSWRConfig } from 'swr';
 import { type DashboardDataContextType } from './DashboardContext.types.ts';
@@ -42,6 +44,13 @@ export const DashboardDataProvider = ({
   } = usePaymentStatus();
 
   const {
+    purchases,
+    isLoading: isPurchasesLoading,
+    error: purchasesError,
+    refetch: refetchPurchases,
+  } = usePurchases();
+
+  const {
     entries,
     isLoading: isEntriesLoading,
     error: entriesError,
@@ -56,9 +65,45 @@ export const DashboardDataProvider = ({
 
   // Revalidate every cached filter combination, not only the visible one
   const mutateEntries = () => mutate(isEntriesKey);
-  // Payment coverage depends on entries, so it moves with the reports
+  // Payment coverage depends on entries, so it moves with the reports. The
+  // purchases list shows how much of each one flights have used.
   const mutateReports = () =>
-    Promise.all([mutate(isFlightDetailsKey), mutate(PAYMENT_STATUS_KEY)]);
+    Promise.all([
+      mutate(isFlightDetailsKey),
+      mutate(PAYMENT_STATUS_KEY),
+      mutate(PURCHASES_KEY),
+    ]);
+
+  const {
+    createPurchase: createPurchaseMutation,
+    updatePurchase: updatePurchaseMutation,
+    deletePurchase: deletePurchaseMutation,
+    isSavingPurchase,
+    isDeletingPurchase,
+  } = usePurchaseMutations();
+
+  // A purchase changes which entries are paid, so entries and reports move too
+  const revalidateAfterPurchase = () =>
+    Promise.all([mutateEntries(), mutateReports()]);
+
+  const createPurchase = async (
+    payload: Parameters<typeof createPurchaseMutation>[0],
+  ) => {
+    await createPurchaseMutation(payload);
+    await revalidateAfterPurchase();
+  };
+
+  const updatePurchase = async (
+    arg: Parameters<typeof updatePurchaseMutation>[0],
+  ) => {
+    await updatePurchaseMutation(arg);
+    await revalidateAfterPurchase();
+  };
+
+  const deletePurchase = async (id: string) => {
+    await deletePurchaseMutation(id);
+    await revalidateAfterPurchase();
+  };
 
   const { createEntry: createEntryMutation, isCreatingEntry } =
     useCreateEntry();
@@ -108,6 +153,15 @@ export const DashboardDataProvider = ({
         isPaymentStatusLoading,
         paymentStatusError,
         refetchPaymentStatus,
+        purchases,
+        isPurchasesLoading,
+        purchasesError,
+        refetchPurchases,
+        createPurchase,
+        updatePurchase,
+        deletePurchase,
+        isSavingPurchase,
+        isDeletingPurchase,
         entries,
         isEntriesLoading,
         entriesError,

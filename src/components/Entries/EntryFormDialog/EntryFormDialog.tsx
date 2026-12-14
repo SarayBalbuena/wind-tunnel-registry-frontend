@@ -234,6 +234,31 @@ export const EntryFormDialog = ({
             )}
           </Field.Root>
 
+          <Field.Root invalid={!!errors.price}>
+            <Field.Label>
+              Price
+              <Text as="span" ml="2" fontWeight="normal" color="fg.muted">
+                optional
+              </Text>
+            </Field.Label>
+            <Input
+              type="number"
+              min={0}
+              step="any"
+              inputMode="decimal"
+              w="40"
+              aria-label="Price"
+              {...entryFieldStyles}
+              {...register('price', entryFormRules.price)}
+            />
+            <Field.HelperText>
+              Used for what you owe when a pack does not cover this flight.
+            </Field.HelperText>
+            {errors.price && (
+              <Field.ErrorText>{errors.price.message}</Field.ErrorText>
+            )}
+          </Field.Root>
+
           <Field.Root invalid={!!errors.note}>
             <Field.Label>Note</Field.Label>
             <Textarea

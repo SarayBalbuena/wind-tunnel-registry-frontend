@@ -2,6 +2,7 @@ import { CHECK_SESSION_MOCK } from '@tests/mocks/checkSession/checkSessionMock.t
 import { ENTRIES_MOCK } from '@tests/mocks/entries/entriesMock.ts';
 import { LOGOUT_MOCK } from '@tests/mocks/logout/checkSessionMock.ts';
 import { PAYMENT_STATUS_MOCK } from '@tests/mocks/payments/paymentStatusMock.ts';
+import { PURCHASES_MOCK } from '@tests/mocks/purchases/purchasesMock.ts';
 import { REPORTS_MOCK } from '@tests/mocks/reports/reportsMock.ts';
 import { HttpResponse, http } from 'msw';
 
@@ -26,6 +27,23 @@ export const handlers = [
   }),
   http.get(`${API_URL}/reports/payments`, () => {
     return HttpResponse.json(PAYMENT_STATUS_MOCK, { status: 200 });
+  }),
+  http.get(`${API_URL}/purchases`, () => {
+    return HttpResponse.json(PURCHASES_MOCK, { status: 200 });
+  }),
+  http.post(`${API_URL}/purchases`, async ({ request }) => {
+    const payload = (await request.json()) as Record<string, unknown>;
+    return HttpResponse.json(
+      { id: 'new-purchase-id', unit: 'MINUTES', ...payload },
+      { status: 201 },
+    );
+  }),
+  http.patch(`${API_URL}/purchases/:id`, async ({ request, params }) => {
+    const payload = (await request.json()) as Record<string, unknown>;
+    return HttpResponse.json({ id: params.id, ...payload }, { status: 200 });
+  }),
+  http.delete(`${API_URL}/purchases/:id`, () => {
+    return HttpResponse.json({ ok: true }, { status: 200 });
   }),
   // Mirrors the backend: exact `type` and exact `date` filters
   http.get(`${API_URL}/entries`, ({ request }) => {
