@@ -50,8 +50,8 @@
   align-items: center;
   justify-content: center;
   background: conic-gradient(
-    var(--chakra-colors-green-500) 0 var(--covered),
-    var(--chakra-colors-orange-400) var(--covered) 100%
+    var(--chakra-colors-green-600) 0 var(--covered),
+    var(--chakra-colors-orange-500) var(--covered) 100%
   );
 }
 

@@ -1,0 +1,227 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  --accent: var(--chakra-colors-session-total-accent);
+
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px 22px;
+  border-radius: var(--chakra-radii-card);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) 16%, var(--chakra-colors-surface-card)),
+    color-mix(in srgb, var(--accent) 4%, var(--chakra-colors-surface-card))
+  );
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: var(--chakra-shadows-card);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--accent);
+}
+
+.individual {
+  --accent: var(--chakra-colors-session-individual-accent);
+}
+
+.shared {
+  --accent: var(--chakra-colors-session-shared-accent);
+}
+
+.skeleton {
+  min-height: 220px;
+  opacity: 0.5;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--chakra-colors-fg);
+}
+
+.label::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.pill {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: color-mix(in srgb, currentcolor 14%, transparent);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.ring {
+  --covered: 0%;
+
+  flex: none;
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(
+    var(--chakra-colors-green-600) 0 var(--covered),
+    var(--chakra-colors-orange-500) var(--covered) 100%
+  );
+}
+
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: var(--chakra-colors-surface-card);
+}
+
+.ringValue {
+  position: relative;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--chakra-colors-fg);
+}
+
+.covered {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--chakra-colors-fg-subtle);
+}
+
+.covered strong {
+  display: block;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: var(--chakra-colors-fg);
+}
+
+.stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.stat dt {
+  font-size: 12px;
+  color: var(--chakra-colors-fg-subtle);
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--chakra-colors-fg);
+}
+
+.ok {
+  color: var(--chakra-colors-green-700);
+}
+
+.owed {
+  color: var(--chakra-colors-red-700);
+}
+
+.unknown {
+  color: var(--chakra-colors-orange-700);
+}
+
+:global(.dark) .ok {
+  color: var(--chakra-colors-green-300);
+}
+
+:global(.dark) .owed {
+  color: var(--chakra-colors-red-300);
+}
+
+:global(.dark) .unknown {
+  color: var(--chakra-colors-orange-300);
+}
+
+.muted {
+  margin: 0;
+  font-size: 13px;
+  color: var(--chakra-colors-fg-subtle);
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.link {
+  align-self: flex-start;
+  border: 0;
+  padding: 4px 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--chakra-colors-blue-600);
+}
+
+:global(.dark) .link {
+  color: var(--chakra-colors-blue-300);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--chakra-colors-blue-500);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}

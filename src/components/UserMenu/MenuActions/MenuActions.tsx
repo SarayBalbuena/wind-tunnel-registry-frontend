@@ -1,15 +1,22 @@
+import { useNavigate } from 'react-router-dom';
 import { Text } from '@chakra-ui/react';
 import { ColorModeIcon, useColorMode } from '@components/ui/color-mode';
 import { MenuItem, MenuSeparator } from '@components/ui/menu';
 import { useLogout } from '@hooks/useLogout/useLogout.ts';
-import { LuLogOut } from 'react-icons/lu';
+import { LuArrowLeftRight, LuLogOut } from 'react-icons/lu';
 
 export const MenuActions = () => {
   const { colorMode, toggleColorMode } = useColorMode();
   const { handleLogout } = useLogout();
+  const navigate = useNavigate();
 
   return (
     <>
+      <MenuItem value="data" onClick={() => navigate('/data')}>
+        <LuArrowLeftRight />
+        <Text>Import / export</Text>
+      </MenuItem>
+
       <MenuItem
         value="theme"
         onClick={(e) => {

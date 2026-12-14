@@ -12,7 +12,7 @@
         <Route path="/log" element={<FlightLog />} />
         <Route path="/stats" element={<Stats />} />
         <Route path="/payments" element={<Payments />} />
-        <Route path="/data" element={<Data />} />             // CSV import / export
+        <Route path="/data" element={<Data />} />             // CSV import / export (opened from the user menu, no tab)
       </Route>
     </Route>
   </Route>
