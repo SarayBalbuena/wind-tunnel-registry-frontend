@@ -33,6 +33,8 @@ export interface SyncResult {
   /** Flights waiting for confirmation. */
   pending: number;
   skipped: number;
+  /** Left alone: the logbook already had an entry for that day and type. */
+  alreadyLogged: number;
   /** Days that could not be read; the next sync retries them. */
   failedDays: string[];
 }
@@ -55,6 +57,10 @@ export interface ScheduleName {
 export interface SyncSettings {
   /** The server can read the tunnel schedule right now. */
   available: boolean;
+  /** Weekdays the server reads, 0 (Sunday) to 6 (Saturday). */
+  weekdays: number[];
+  /** Also read every morning; when false, only on request. */
+  autoSync: boolean;
   firstName: string;
   lastName: string;
   /** False when the value comes from the account and is locked. */
@@ -75,4 +81,23 @@ export interface UpdateSyncSettingsPayload {
   aliases?: string[];
   names?: string[];
   trustFirstName?: boolean;
+}
+
+/** Progress of the scan of the whole schedule history. */
+export interface SyncHistoryStatus {
+  running: boolean;
+  /** YYYY-MM-DD; absent until a scan was started. */
+  from?: string;
+  to?: string;
+  /** Ranges of up to 31 days the scan is split in. */
+  chunks: number;
+  done: number;
+  imported: number;
+  pending: number;
+  alreadyLogged: number;
+  skipped: number;
+  /** Days the tunnel could not be read for; running the scan again retries them. */
+  failedDays: number;
+  /** Why it ended early: the user stopped it, or the tunnel stopped answering. */
+  stopped?: 'CANCELLED' | 'UNREACHABLE';
 }

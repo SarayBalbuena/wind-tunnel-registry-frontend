@@ -2,12 +2,15 @@ import { fireEvent, within } from '@testing-library/react';
 import { server } from '@tests/mocks/server.ts';
 import {
   PENDING_SLOTS_MOCK,
+  SYNC_HISTORY_IDLE_MOCK,
   SYNC_SETTINGS_MOCK,
 } from '@tests/mocks/sync/syncMock.ts';
 import { render, screen, waitFor } from '@tests/testing.tsx';
 import { HttpResponse, http } from 'msw';
 import { describe, expect, it } from 'vitest';
 import {
+  describeHistory,
+  describeSchedule,
   describeSlot,
   describeSync,
   formatSlotDate,
@@ -36,6 +39,25 @@ describe('PendingSessions', () => {
       expect(
         queries.getByText('1-on-1 · 30 min · Found with your first name only'),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe('when telling how the sync works', () => {
+    it('should say the sync is manual and reads Thursdays', async () => {
+      render(<PendingSessions />);
+
+      expect(await screen.findByTestId('sync-schedule')).toHaveTextContent(
+        'Only Thursdays are read. Nothing syncs by itself: press Sync now after you fly.',
+      );
+    });
+
+    it('should say so when it also runs every morning', async () => {
+      useSettings({ autoSync: true, weekdays: [1, 4] });
+      render(<PendingSessions />);
+
+      expect(await screen.findByTestId('sync-schedule')).toHaveTextContent(
+        'Only Mondays and Thursdays are read. It also syncs by itself every morning.',
+      );
     });
   });
 
@@ -121,6 +143,143 @@ describe('PendingSessions', () => {
         await screen.findByText('No flights waiting for you.'),
       ).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Sync now' })).toBeVisible();
+    });
+  });
+
+  describe('when scanning the full history', () => {
+    it('should start the scan and show its progress', async () => {
+      let started = 0;
+      let polls = 0;
+      server.use(
+        http.post(`${API_URL}/sync/windoor/history`, () => {
+          started += 1;
+          return HttpResponse.json(
+            { ...SYNC_HISTORY_IDLE_MOCK, running: true, chunks: 38, done: 1 },
+            { status: 202 },
+          );
+        }),
+        http.get(`${API_URL}/sync/windoor/history`, () => {
+          polls += 1;
+          return HttpResponse.json(SYNC_HISTORY_IDLE_MOCK);
+        }),
+      );
+      render(<PendingSessions />);
+
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Scan full history' }),
+      );
+
+      expect(
+        await screen.findByText('Scanning the schedule… 1 of 38'),
+      ).toBeInTheDocument();
+      expect(started).toBe(1);
+      expect(polls).toBeGreaterThan(0);
+      expect(screen.getByRole('button', { name: 'Stop scan' })).toBeEnabled();
+    });
+
+    it('should stop a running scan', async () => {
+      let stopped = 0;
+      server.use(
+        http.get(`${API_URL}/sync/windoor/history`, () =>
+          HttpResponse.json({
+            ...SYNC_HISTORY_IDLE_MOCK,
+            running: true,
+            chunks: 38,
+            done: 4,
+          }),
+        ),
+        http.delete(`${API_URL}/sync/windoor/history`, () => {
+          stopped += 1;
+          return HttpResponse.json({
+            ...SYNC_HISTORY_IDLE_MOCK,
+            chunks: 38,
+            done: 4,
+            stopped: 'CANCELLED',
+          });
+        }),
+      );
+      render(<PendingSessions />);
+
+      fireEvent.click(await screen.findByRole('button', { name: 'Stop scan' }));
+
+      expect(
+        await screen.findByText('Scan stopped at 4 of 38: nothing new found'),
+      ).toBeInTheDocument();
+      expect(stopped).toBe(1);
+      expect(
+        screen.getByRole('button', { name: 'Scan full history' }),
+      ).toBeInTheDocument();
+    });
+
+    it('should show a scan that is already running when the page opens', async () => {
+      server.use(
+        http.get(`${API_URL}/sync/windoor/history`, () =>
+          HttpResponse.json({
+            ...SYNC_HISTORY_IDLE_MOCK,
+            running: true,
+            chunks: 38,
+            done: 12,
+          }),
+        ),
+      );
+      render(<PendingSessions />);
+
+      expect(
+        await screen.findByText('Scanning the schedule… 12 of 38'),
+      ).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Stop scan' })).toBeVisible();
+    });
+
+    it('should show what the last scan did', async () => {
+      server.use(
+        http.get(`${API_URL}/sync/windoor/history`, () =>
+          HttpResponse.json({
+            ...SYNC_HISTORY_IDLE_MOCK,
+            chunks: 38,
+            done: 38,
+            imported: 12,
+            pending: 3,
+            alreadyLogged: 40,
+          }),
+        ),
+      );
+      render(<PendingSessions />);
+
+      expect(
+        await screen.findByText(
+          'Full scan finished: 12 flights added · 3 to confirm · 40 already in your logbook',
+        ),
+      ).toBeInTheDocument();
+    });
+
+    it('should show why the scan could not start', async () => {
+      server.use(
+        http.post(`${API_URL}/sync/windoor/history`, () =>
+          HttpResponse.json(
+            { message: 'A history scan is already running' },
+            { status: 409 },
+          ),
+        ),
+      );
+      render(<PendingSessions />);
+
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Scan full history' }),
+      );
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(
+        'A history scan is already running',
+      );
+    });
+
+    it('should not offer it until a name is chosen', async () => {
+      useSettings({ names: [] });
+      render(<PendingSessions />);
+
+      await screen.findByText(/Choose the name you appear under/);
+      expect(
+        screen.queryByRole('button', { name: 'Scan full history' }),
+      ).not.toBeInTheDocument();
     });
   });
 
@@ -214,6 +373,31 @@ describe('PendingSessions helpers', () => {
     );
   });
 
+  it('should describe which days are read, in order', () => {
+    expect(describeSchedule([4, 1, 4], false)).toBe(
+      'Only Mondays and Thursdays are read. Nothing syncs by itself: press Sync now after you fly.',
+    );
+    expect(describeSchedule([0, 1, 2, 3, 4, 5, 6], true)).toBe(
+      'Every day is read. It also syncs by itself every morning.',
+    );
+  });
+
+  it('should describe the progress and the end of a full scan', () => {
+    const base = { ...SYNC_HISTORY_IDLE_MOCK, chunks: 38 };
+    expect(describeHistory({ ...base, running: true, done: 5 })).toBe(
+      'Scanning the schedule… 5 of 38',
+    );
+    expect(describeHistory({ ...base, done: 38 })).toBe(
+      'Full scan finished: nothing new found',
+    );
+    expect(describeHistory({ ...base, done: 9, stopped: 'UNREACHABLE' })).toBe(
+      'The tunnel stopped answering, scan paused at 9 of 38: nothing new found',
+    );
+    expect(describeHistory({ ...base, done: 38, failedDays: 3 })).toBe(
+      'Full scan finished: 3 days could not be read, scan again to retry',
+    );
+  });
+
   it('should describe an up-to-date sync', () => {
     expect(
       describeSync({
@@ -224,6 +408,7 @@ describe('PendingSessions helpers', () => {
         imported: 0,
         pending: 0,
         skipped: 4,
+        alreadyLogged: 0,
         failedDays: [],
       }),
     ).toBe('Everything is up to date');
@@ -239,6 +424,7 @@ describe('PendingSessions helpers', () => {
         imported: 1,
         pending: 0,
         skipped: 0,
+        alreadyLogged: 0,
         failedDays: ['2026-12-01', '2026-12-02'],
       }),
     ).toBe('1 flight added · 2 days could not be read');

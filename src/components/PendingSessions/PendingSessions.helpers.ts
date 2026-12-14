@@ -1,6 +1,7 @@
 import {
   type ConfirmReason,
   type PendingSlot,
+  type SyncHistoryStatus,
   type SyncResult,
 } from '@services/syncService/sync.service.types.ts';
 
@@ -27,6 +28,69 @@ export const describeSync = ({ imported, pending, failedDays }: SyncResult) => {
   ].filter(Boolean);
 
   return parts.length ? parts.join(' · ') : 'Everything is up to date';
+};
+
+/** "Scanning the schedule… 12 of 38" while running; the totals once done. */
+export const describeHistory = ({
+  running,
+  chunks,
+  done,
+  imported,
+  pending,
+  alreadyLogged,
+  failedDays,
+  stopped,
+}: SyncHistoryStatus) => {
+  if (running) return `Scanning the schedule… ${done} of ${chunks}`;
+
+  const parts = [
+    imported
+      ? `${imported} ${imported === 1 ? 'flight' : 'flights'} added`
+      : '',
+    pending ? `${pending} to confirm` : '',
+    alreadyLogged ? `${alreadyLogged} already in your logbook` : '',
+    failedDays
+      ? `${failedDays} ${failedDays === 1 ? 'day' : 'days'} could not be read, scan again to retry`
+      : '',
+  ].filter(Boolean);
+
+  const summary = parts.length ? parts.join(' · ') : 'nothing new found';
+  if (stopped === 'CANCELLED') {
+    return `Scan stopped at ${done} of ${chunks}: ${summary}`;
+  }
+  if (stopped === 'UNREACHABLE') {
+    return `The tunnel stopped answering, scan paused at ${done} of ${chunks}: ${summary}`;
+  }
+  return `Full scan finished: ${summary}`;
+};
+
+const WEEKDAYS = [
+  'Sundays',
+  'Mondays',
+  'Tuesdays',
+  'Wednesdays',
+  'Thursdays',
+  'Fridays',
+  'Saturdays',
+];
+
+/**
+ * What the sync does and does not do, in one sentence per fact:
+ * "Only Thursdays are read. Nothing syncs by itself: press Sync now after you fly."
+ */
+export const describeSchedule = (weekdays: number[], autoSync: boolean) => {
+  const names = [...new Set(weekdays)]
+    .sort((a, b) => a - b)
+    .map((day) => WEEKDAYS[day])
+    .filter(Boolean);
+  const days =
+    names.length === 0 || names.length === 7
+      ? 'Every day is read.'
+      : `Only ${names.join(' and ')} are read.`;
+
+  return autoSync
+    ? `${days} It also syncs by itself every morning.`
+    : `${days} Nothing syncs by itself: press Sync now after you fly.`;
 };
 
 const REASON_LABELS: Record<ConfirmReason, string> = {

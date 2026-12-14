@@ -1,6 +1,7 @@
 import { apiFetch } from '@services/utils/apiFetch';
 import {
   type PendingSlotsResponse,
+  type SyncHistoryStatus,
   type SyncResult,
   type SyncSettings,
   type UpdateSyncSettingsPayload,
@@ -12,6 +13,17 @@ export const getPendingSlots = async (): Promise<PendingSlotsResponse> =>
 /** Syncs the last two weeks (the backend default). */
 export const syncWindoor = async (): Promise<SyncResult> =>
   await apiFetch('/sync/windoor', { method: 'POST', body: '{}' });
+
+/** Starts the background scan from the first day of the logbook. */
+export const startSyncHistory = async (): Promise<SyncHistoryStatus> =>
+  await apiFetch('/sync/windoor/history', { method: 'POST', body: '{}' });
+
+/** Stops a running scan; it ends after the day it is reading. */
+export const cancelSyncHistory = async (): Promise<SyncHistoryStatus> =>
+  await apiFetch('/sync/windoor/history', { method: 'DELETE' });
+
+export const getSyncHistory = async (): Promise<SyncHistoryStatus> =>
+  await apiFetch('/sync/windoor/history');
 
 export const confirmPendingSlot = async (id: string): Promise<void> =>
   await apiFetch(`/sync/pending/${id}/confirm`, { method: 'POST' });
