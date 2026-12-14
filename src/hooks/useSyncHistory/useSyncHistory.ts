@@ -8,10 +8,9 @@ import {
 } from '@services/syncService/sync.service.ts';
 import { ApiError } from '@services/utils/apiFetch.ts';
 import useSWR from 'swr';
+import { POLL_MS } from './useSyncHistory.constants.ts';
 
 export const SYNC_HISTORY_KEY = 'sync-history';
-
-const POLL_MS = 2000;
 
 /**
  * The scan of the whole schedule history. The server runs it in the
