@@ -4,7 +4,11 @@ import { SYNC_SETTINGS_MOCK } from '@tests/mocks/sync/syncMock.ts';
 import { render, screen, waitFor } from '@tests/testing.tsx';
 import { HttpResponse, http } from 'msw';
 import { describe, expect, it, vi } from 'vitest';
-import { previewNames, toggleName } from './SyncSettings.helpers.ts';
+import {
+  aliasError,
+  previewNames,
+  toggleName,
+} from './SyncSettings.helpers.ts';
 import { SyncSettingsDialog } from './SyncSettingsDialog.tsx';
 
 const openDialog = (onOpenChange = vi.fn()) => {
@@ -79,7 +83,11 @@ describe('SyncSettingsDialog', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 
       await waitFor(() =>
-        expect(saved.body).toEqual({ names: ['Alex'], trustFirstName: false }),
+        expect(saved.body).toEqual({
+          aliases: [],
+          names: ['Alex'],
+          trustFirstName: false,
+        }),
       );
     });
   });
@@ -89,7 +97,9 @@ describe('SyncSettingsDialog', () => {
       useSettings({
         lastName: '',
         lastNameEditable: true,
-        allowedNames: [{ name: 'Alex', kind: 'FIRST', verified: true }],
+        allowedNames: [
+          { name: 'Alex', kind: 'FIRST', origin: 'ACCOUNT', verified: true },
+        ],
       });
       const saved = captureSave();
       openDialog();
@@ -112,6 +122,7 @@ describe('SyncSettingsDialog', () => {
       await waitFor(() =>
         expect(saved.body).toEqual({
           lastName: 'Rivera',
+          aliases: [],
           names: ['Alex', 'Alex Rivera'],
           trustFirstName: false,
         }),
@@ -129,6 +140,86 @@ describe('SyncSettingsDialog', () => {
 
       expect(await dialog.findByText('Use letters only')).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+    });
+  });
+
+  describe('when adding an alias', () => {
+    it('should offer it as a name that always asks first, and save both', async () => {
+      const saved = captureSave();
+      openDialog();
+      const dialog = await findLoaded();
+
+      fireEvent.change(
+        dialog.getByPlaceholderText('A nickname on the schedule'),
+        { target: { value: ' Lexi ' } },
+      );
+      fireEvent.click(dialog.getByRole('button', { name: 'Add' }));
+
+      const alias = await dialog.findByRole('checkbox', { name: 'Lexi' });
+      expect(alias).toHaveAccessibleDescription('Alias · always asks first');
+      fireEvent.click(alias);
+      await waitFor(() => expect(alias).toBeChecked());
+      fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+      await waitFor(() =>
+        expect(saved.body).toEqual({
+          aliases: ['Lexi'],
+          names: ['Alex', 'Lexi'],
+          trustFirstName: false,
+        }),
+      );
+    });
+
+    it('should refuse an alias already added', async () => {
+      useSettings({ aliases: ['Lexi'] });
+      openDialog();
+      const dialog = await findLoaded();
+
+      fireEvent.change(
+        dialog.getByPlaceholderText('A nickname on the schedule'),
+        { target: { value: 'lexi' } },
+      );
+      fireEvent.click(dialog.getByRole('button', { name: 'Add' }));
+
+      expect(await dialog.findByText('Already added')).toBeInTheDocument();
+    });
+
+    it('should remove an alias and stop looking for it', async () => {
+      useSettings({
+        aliases: ['Lexi'],
+        allowedNames: [
+          ...SYNC_SETTINGS_MOCK.allowedNames,
+          { name: 'Lexi', kind: 'FIRST', origin: 'ALIAS', verified: false },
+        ],
+        names: ['Alex', 'Lexi'],
+      });
+      const saved = captureSave();
+      openDialog();
+      const dialog = await findLoaded();
+
+      fireEvent.click(
+        dialog.getByRole('button', { name: 'Remove alias Lexi' }),
+      );
+      await waitFor(() =>
+        expect(
+          dialog.queryByRole('checkbox', { name: 'Lexi' }),
+        ).not.toBeInTheDocument(),
+      );
+      fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+      await waitFor(() =>
+        expect(saved.body).toMatchObject({ aliases: [], names: ['Alex'] }),
+      );
+    });
+
+    it('should stop offering a new alias after three', async () => {
+      useSettings({ aliases: ['Lexi', 'Al', 'Alex R.'] });
+      openDialog();
+      const dialog = await findLoaded();
+
+      expect(
+        dialog.queryByPlaceholderText('A nickname on the schedule'),
+      ).not.toBeInTheDocument();
     });
   });
 
@@ -209,14 +300,19 @@ describe('SyncSettings helpers', () => {
   it('should add the names a typed surname allows, unverified', () => {
     expect(
       previewNames(
-        [{ name: 'Alex', kind: 'FIRST', verified: true }],
+        [{ name: 'Alex', kind: 'FIRST', origin: 'ACCOUNT', verified: true }],
         'Alex',
         'Rivera Gómez',
       ),
     ).toEqual([
-      { name: 'Alex', kind: 'FIRST', verified: true },
-      { name: 'Alex Rivera Gómez', kind: 'FULL', verified: false },
-      { name: 'Alex Rivera', kind: 'FULL', verified: false },
+      { name: 'Alex', kind: 'FIRST', origin: 'ACCOUNT', verified: true },
+      {
+        name: 'Alex Rivera Gómez',
+        kind: 'FULL',
+        origin: 'PROFILE',
+        verified: false,
+      },
+      { name: 'Alex Rivera', kind: 'FULL', origin: 'PROFILE', verified: false },
     ]);
   });
 
@@ -226,6 +322,22 @@ describe('SyncSettings helpers', () => {
 
   it('should not duplicate names the account already verifies', () => {
     expect(previewNames(verified, 'Alex', 'Rivera')).toEqual(verified);
+  });
+
+  it('should add aliases after the other names, skipping repeated ones', () => {
+    expect(previewNames(verified, 'Alex', '', ['Lexi', 'alex'])).toEqual([
+      ...verified,
+      { name: 'Lexi', kind: 'FIRST', origin: 'ALIAS', verified: false },
+    ]);
+  });
+
+  it('should explain why an alias cannot be added', () => {
+    expect(aliasError('Alex R.', [])).toBeNull();
+    expect(aliasError('A', [])).toBe('Use 2 to 40 characters');
+    expect(aliasError('<b>', [])).toBe(
+      'Use letters, numbers, spaces, dots or hyphens',
+    );
+    expect(aliasError('LEXI', ['Lexi'])).toBe('Already added');
   });
 
   it('should toggle a name keeping the account order', () => {

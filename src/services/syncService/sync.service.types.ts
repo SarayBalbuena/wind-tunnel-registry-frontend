@@ -40,9 +40,13 @@ export interface SyncResult {
 /** FIRST is a first name alone, which several people can share. */
 export type NameKind = 'FULL' | 'FIRST';
 
+/** Where a name comes from: the account, a surname the user added, or an alias. */
+export type NameOrigin = 'ACCOUNT' | 'PROFILE' | 'ALIAS';
+
 export interface ScheduleName {
   name: string;
   kind: NameKind;
+  origin: NameOrigin;
   /** Comes from the account name. Unverified names always need confirmation. */
   verified: boolean;
 }
@@ -56,6 +60,8 @@ export interface SyncSettings {
   /** False when the value comes from the account and is locked. */
   firstNameEditable: boolean;
   lastNameEditable: boolean;
+  /** Nicknames the tunnel registers the user under. Matches always ask first. */
+  aliases: string[];
   /** Import first-name-only matches of verified names without asking. */
   trustFirstName: boolean;
   allowedNames: ScheduleName[];
@@ -66,6 +72,7 @@ export interface SyncSettings {
 export interface UpdateSyncSettingsPayload {
   firstName?: string;
   lastName?: string;
+  aliases?: string[];
   names?: string[];
   trustFirstName?: boolean;
 }

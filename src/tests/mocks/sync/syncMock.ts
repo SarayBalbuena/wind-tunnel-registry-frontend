@@ -42,10 +42,11 @@ export const SYNC_SETTINGS_MOCK: SyncSettings = {
   lastName: 'Rivera',
   firstNameEditable: false,
   lastNameEditable: false,
+  aliases: [],
   trustFirstName: false,
   allowedNames: [
-    { name: 'Alex Rivera', kind: 'FULL', verified: true },
-    { name: 'Alex', kind: 'FIRST', verified: true },
+    { name: 'Alex Rivera', kind: 'FULL', origin: 'ACCOUNT', verified: true },
+    { name: 'Alex', kind: 'FIRST', origin: 'ACCOUNT', verified: true },
   ],
   names: ['Alex'],
 };

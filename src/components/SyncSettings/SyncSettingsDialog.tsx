@@ -1,5 +1,16 @@
 import { type FormEvent, useEffect, useState } from 'react';
-import { Checkbox, Field, Flex, Input, Text, VStack } from '@chakra-ui/react';
+import {
+  Button,
+  Checkbox,
+  Field,
+  Flex,
+  HStack,
+  IconButton,
+  Input,
+  Tag,
+  Text,
+  VStack,
+} from '@chakra-ui/react';
 import {
   entryDialogBackdropStyles,
   entryDialogCancelButtonStyles,
@@ -12,8 +23,12 @@ import {
 import { FormDialog } from '@components/ui/form-dialog.tsx';
 import { toaster } from '@components/ui/toaster.tsx';
 import { useSyncSettings } from '@hooks/useSyncSettings/useSyncSettings.ts';
+import { LuX } from 'react-icons/lu';
 import {
+  aliasError,
   describeName,
+  MAX_ALIASES,
+  NAME_PATTERN,
   previewNames,
   SYNC_SETTINGS_FORM_ID,
   toggleName,
@@ -23,9 +38,6 @@ interface SyncSettingsDialogProps {
   open: boolean;
   onOpenChange: (details: { open: boolean }) => void;
 }
-
-/** Letters, spaces, hyphens and apostrophes, like the backend accepts. */
-const NAME_PATTERN = /^$|^[\p{L}][\p{L} '’-]*$/u;
 
 /**
  * The user's name as the tunnel schedule writes it. First name and surname
@@ -39,6 +51,9 @@ export const SyncSettingsDialog = ({
   const { settings, saveSettings } = useSyncSettings();
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
+  const [aliases, setAliases] = useState<string[]>([]);
+  const [aliasDraft, setAliasDraft] = useState('');
+  const [aliasMessage, setAliasMessage] = useState<string | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
   const [trustFirstName, setTrustFirstName] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -47,16 +62,40 @@ export const SyncSettingsDialog = ({
     if (!open || !settings) return;
     setFirstName(settings.firstName);
     setLastName(settings.lastName);
+    setAliases(settings.aliases);
+    setAliasDraft('');
+    setAliasMessage(null);
     setSelected(settings.names);
     setTrustFirstName(settings.trustFirstName);
   }, [open, settings]);
 
   const firstNameEditable = settings?.firstNameEditable ?? false;
   const lastNameEditable = settings?.lastNameEditable ?? false;
-  const names = previewNames(settings?.allowedNames ?? [], firstName, lastName);
+  const names = previewNames(
+    settings?.allowedNames ?? [],
+    firstName,
+    lastName,
+    aliases,
+  );
   const nameList = names.map((entry) => entry.name);
   const firstNameError = !NAME_PATTERN.test(firstName.trim());
   const lastNameError = !NAME_PATTERN.test(lastName.trim());
+
+  const addAlias = () => {
+    const error = aliasError(aliasDraft, aliases);
+    setAliasMessage(error);
+    if (error) return;
+    setAliases((current) => [
+      ...current,
+      aliasDraft.replace(/\s+/g, ' ').trim(),
+    ]);
+    setAliasDraft('');
+  };
+
+  const removeAlias = (alias: string) => {
+    setAliases((current) => current.filter((saved) => saved !== alias));
+    setSelected((current) => current.filter((name) => name !== alias));
+  };
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -67,6 +106,7 @@ export const SyncSettingsDialog = ({
       await saveSettings({
         ...(firstNameEditable && { firstName: firstName.trim() }),
         ...(lastNameEditable && { lastName: lastName.trim() }),
+        aliases,
         names: selected.filter((name) => nameList.includes(name)),
         trustFirstName,
       });
@@ -166,6 +206,62 @@ export const SyncSettingsDialog = ({
               )}
             </Field.Root>
           </Flex>
+
+          <Field.Root invalid={Boolean(aliasMessage)}>
+            <Field.Label>Aliases</Field.Label>
+            {aliases.length > 0 && (
+              <HStack gap="2" wrap="wrap" mb="2">
+                {aliases.map((alias) => (
+                  <Tag.Root key={alias} size="lg" variant="subtle">
+                    <Tag.Label>{alias}</Tag.Label>
+                    <Tag.EndElement>
+                      <IconButton
+                        variant="ghost"
+                        size="2xs"
+                        aria-label={`Remove alias ${alias}`}
+                        onClick={() => removeAlias(alias)}
+                      >
+                        <LuX />
+                      </IconButton>
+                    </Tag.EndElement>
+                  </Tag.Root>
+                ))}
+              </HStack>
+            )}
+            {aliases.length < MAX_ALIASES && (
+              <HStack gap="2" w="full">
+                <Input
+                  value={aliasDraft}
+                  onChange={(event) => {
+                    setAliasDraft(event.target.value);
+                    setAliasMessage(null);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key !== 'Enter') return;
+                    event.preventDefault();
+                    addAlias();
+                  }}
+                  placeholder="A nickname on the schedule"
+                  {...entryFieldStyles}
+                />
+                <Button
+                  variant="outline"
+                  onClick={addAlias}
+                  disabled={!aliasDraft.trim()}
+                >
+                  Add
+                </Button>
+              </HStack>
+            )}
+            {aliasMessage ? (
+              <Field.ErrorText>{aliasMessage}</Field.ErrorText>
+            ) : (
+              <Field.HelperText>
+                If the tunnel writes you under a nickname. Flights found with it
+                always ask you first.
+              </Field.HelperText>
+            )}
+          </Field.Root>
 
           <VStack
             gap="3"

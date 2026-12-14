@@ -207,7 +207,7 @@ describe('PendingSessions helpers', () => {
       '1-on-1 · 30 min · Your name appears twice in this slot',
     );
     expect(describeSlot({ ...base, reason: 'UNVERIFIED' })).toBe(
-      '1-on-1 · 30 min · Found with the surname you added',
+      '1-on-1 · 30 min · Found with a surname or alias you added',
     );
     expect(describeSlot({ ...base, reason: undefined })).toBe(
       '1-on-1 · 30 min',

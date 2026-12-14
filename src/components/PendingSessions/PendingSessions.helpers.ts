@@ -30,7 +30,7 @@ export const describeSync = ({ imported, pending, failedDays }: SyncResult) => {
 };
 
 const REASON_LABELS: Record<ConfirmReason, string> = {
-  UNVERIFIED: 'Found with the surname you added',
+  UNVERIFIED: 'Found with a surname or alias you added',
   OTHER_USER: 'Another account has the same name',
   DUPLICATE_NAME: 'Your name appears twice in this slot',
   FIRST_NAME: 'Found with your first name only',
