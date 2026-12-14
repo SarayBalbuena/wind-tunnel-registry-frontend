@@ -130,8 +130,10 @@ describe('Purchases', () => {
       const [first] = await screen.findAllByTestId('purchase-card');
       fireEvent.click(within(first).getByRole('button', { name: 'Delete' }));
 
-      expect(await screen.findByText('Delete purchase?')).toBeInTheDocument();
-      fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+      // Scope to the dialog: the cards also have a "Delete" button
+      const dialog = await screen.findByRole('dialog');
+      expect(within(dialog).getByText('Delete purchase?')).toBeInTheDocument();
+      fireEvent.click(within(dialog).getByRole('button', { name: 'Delete' }));
 
       await waitFor(() => expect(deletedId).toBe('purchase-bundle'));
     });
