@@ -1,0 +1,160 @@
+/* Same card language as PaymentOverview. Shared sessions use the shared (purple) accent. */
+.panel {
+  --accent: var(--chakra-colors-session-shared-accent);
+
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 22px;
+  border-radius: var(--chakra-radii-card);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) 16%, var(--chakra-colors-surface-card)),
+    color-mix(in srgb, var(--accent) 4%, var(--chakra-colors-surface-card))
+  );
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: var(--chakra-shadows-card);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--accent);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--chakra-colors-fg);
+}
+
+.title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rowTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--chakra-colors-fg);
+}
+
+.muted {
+  margin: 0;
+  font-size: 13px;
+  color: var(--chakra-colors-fg-subtle);
+}
+
+.errorText {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--chakra-colors-red-700);
+}
+
+.actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.primary {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  background: var(--chakra-colors-blue-600);
+}
+
+.link {
+  border: 0;
+  padding: 4px 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--chakra-colors-blue-600);
+}
+
+.primary:disabled,
+.link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primary:focus-visible,
+.link:focus-visible {
+  outline: 2px solid var(--chakra-colors-blue-500);
+  outline-offset: 2px;
+}
+
+:global(.dark) .link {
+  color: var(--chakra-colors-blue-300);
+}
+
+:global(.dark) .errorText {
+  color: var(--chakra-colors-red-300);
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: 16px 16px 16px 20px;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

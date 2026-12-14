@@ -87,6 +87,10 @@ const createEntry = async (payload) => {
 
 When adding a new mutation that affects other resources, wire the invalidation here (or in the hook), not in the component.
 
+### Schedule sync (outside the context)
+
+`PendingSessions` (dashboard summary) reads `usePendingSlots` (`GET /sync/pending`) and acts through `useSyncActions` (confirm, dismiss, "Sync now"), calling the hooks directly instead of `DashboardDataContext`. The backend syncs the tunnel schedule daily and only creates individual flights on its own; shared sessions (Thursday from 20:30) arrive as pending slots the user confirms. Because confirming or syncing can create entries, `useSyncActions` revalidates entries, reports, payment status and purchases itself. The component renders nothing when the endpoint is unavailable.
+
 ## 5. Components
 
 Components read from `useDashboardData()` (dashboard data) or call a hook directly for isolated features. They handle three states explicitly, in this order:

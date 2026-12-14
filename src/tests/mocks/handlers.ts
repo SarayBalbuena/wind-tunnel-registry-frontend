@@ -4,6 +4,10 @@ import { LOGOUT_MOCK } from '@tests/mocks/logout/checkSessionMock.ts';
 import { PAYMENT_STATUS_MOCK } from '@tests/mocks/payments/paymentStatusMock.ts';
 import { PURCHASES_MOCK } from '@tests/mocks/purchases/purchasesMock.ts';
 import { REPORTS_MOCK } from '@tests/mocks/reports/reportsMock.ts';
+import {
+  PENDING_SLOTS_MOCK,
+  SYNC_RESULT_MOCK,
+} from '@tests/mocks/sync/syncMock.ts';
 import { HttpResponse, http } from 'msw';
 
 export const handlers = [
@@ -75,6 +79,18 @@ export const handlers = [
     );
   }),
   http.delete(`${API_URL}/entries/:id`, () => {
+    return HttpResponse.json({ ok: true }, { status: 200 });
+  }),
+  http.get(`${API_URL}/sync/pending`, () => {
+    return HttpResponse.json(PENDING_SLOTS_MOCK, { status: 200 });
+  }),
+  http.post(`${API_URL}/sync/windoor`, () => {
+    return HttpResponse.json(SYNC_RESULT_MOCK, { status: 200 });
+  }),
+  http.post(`${API_URL}/sync/pending/:id/confirm`, () => {
+    return HttpResponse.json({ ok: true }, { status: 200 });
+  }),
+  http.post(`${API_URL}/sync/pending/:id/dismiss`, () => {
     return HttpResponse.json({ ok: true }, { status: 200 });
   }),
 ];

@@ -1,5 +1,6 @@
 import { ActivityHeatmap } from '@components/ActivityHeatmap/ActivityHeatmap';
 import { PaymentStatus } from '@components/PaymentStatus/PaymentStatus';
+import { PendingSessions } from '@components/PendingSessions/PendingSessions';
 import { Reports } from '@components/Reports/Reports';
 import styles from './Dashboard.module.css';
 
@@ -8,6 +9,7 @@ export const Dashboard = () => {
   return (
     <div className={styles.summary} data-testid="dashboard-page">
       <Reports />
+      <PendingSessions />
       <PaymentStatus hideWhenUnavailable />
       <ActivityHeatmap />
     </div>
