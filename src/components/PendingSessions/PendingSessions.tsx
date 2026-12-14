@@ -1,0 +1,137 @@
+import { useState } from 'react';
+import { SyncSettingsDialog } from '@components/SyncSettings/SyncSettingsDialog';
+import { usePendingSlots } from '@hooks/usePendingSlots/usePendingSlots';
+import { useSyncActions } from '@hooks/useSyncActions/useSyncActions';
+import { useSyncSettings } from '@hooks/useSyncSettings/useSyncSettings';
+import {
+  describeSlot,
+  describeSync,
+  formatSlotDate,
+} from './PendingSessions.helpers.ts';
+import styles from './PendingSessions.module.css';
+
+/**
+ * Flights found on the tunnel schedule that could not be imported for sure
+ * (shared session, first name only, same name twice...). The user confirms
+ * the ones they flew. Renders nothing when the sync API is not
+ * available, so the summary never shows a broken or useless card.
+ */
+export const PendingSessions = () => {
+  const {
+    settings,
+    isLoading: isSettingsLoading,
+    error: settingsError,
+  } = useSyncSettings();
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const { pendingSlots, isLoading, error } = usePendingSlots();
+  const {
+    confirm,
+    dismiss,
+    syncNow,
+    busyId,
+    isSyncing,
+    lastResult,
+    error: actionError,
+  } = useSyncActions();
+
+  if (isSettingsLoading || settingsError || !settings?.available) return null;
+  if (isLoading || error || !pendingSlots) return null;
+
+  const hasNames = settings.names.length > 0;
+
+  return (
+    <section className={styles.panel} data-testid="pending-sessions">
+      <header className={styles.header}>
+        <h2 className={styles.title}>Flights to confirm</h2>
+        <div className={styles.actions}>
+          {hasNames && (
+            <button
+              type="button"
+              className={styles.link}
+              onClick={() => setIsSettingsOpen(true)}
+            >
+              My name
+            </button>
+          )}
+          <button
+            type="button"
+            className={styles.link}
+            onClick={syncNow}
+            disabled={isSyncing || !hasNames}
+          >
+            {isSyncing ? 'Syncing…' : 'Sync now'}
+          </button>
+        </div>
+      </header>
+
+      {!hasNames ? (
+        <div className={styles.setup}>
+          <p className={styles.muted}>
+            Choose the name you appear under on the tunnel schedule to start
+            importing your flights.
+          </p>
+          <button
+            type="button"
+            className={styles.primary}
+            onClick={() => setIsSettingsOpen(true)}
+          >
+            Choose my name
+          </button>
+        </div>
+      ) : pendingSlots.length === 0 ? (
+        <p className={styles.muted}>No flights waiting for you.</p>
+      ) : (
+        <ul className={styles.rows}>
+          {pendingSlots.map((slot) => {
+            const label = `${formatSlotDate(slot.date)}, ${slot.time}`;
+            const busy = busyId === slot.id;
+
+            return (
+              <li key={slot.id} className={styles.row}>
+                <div className={styles.text}>
+                  <span className={styles.rowTitle}>{label}</span>
+                  <span className={styles.muted}>{describeSlot(slot)}</span>
+                </div>
+                <div className={styles.actions}>
+                  <button
+                    type="button"
+                    className={styles.primary}
+                    onClick={() => confirm(slot.id)}
+                    disabled={busy}
+                    aria-label={`I flew ${label}`}
+                  >
+                    I flew it
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.link}
+                    onClick={() => dismiss(slot.id)}
+                    disabled={busy}
+                    aria-label={`Dismiss ${label}`}
+                  >
+                    Dismiss
+                  </button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      {actionError && (
+        <p className={styles.errorText} role="alert">
+          Something went wrong. Try again in a moment.
+        </p>
+      )}
+      {lastResult && !actionError && (
+        <p className={styles.muted} role="status">
+          {describeSync(lastResult)}
+        </p>
+      )}
+      <SyncSettingsDialog
+        open={isSettingsOpen}
+        onOpenChange={({ open }) => setIsSettingsOpen(open)}
+      />
+    </section>
+  );
+};

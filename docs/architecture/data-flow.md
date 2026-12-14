@@ -87,6 +87,10 @@ const createEntry = async (payload) => {
 
 When adding a new mutation that affects other resources, wire the invalidation here (or in the hook), not in the component.
 
+### Schedule sync (outside the context)
+
+`PendingSessions` (dashboard summary) reads `usePendingSlots` (`GET /sync/pending`) and acts through `useSyncActions` (confirm, dismiss, "Sync now"), calling the hooks directly instead of `DashboardDataContext`. The backend syncs the tunnel schedule daily and only creates individual flights on its own; shared sessions (Thursday from 20:30) arrive as pending slots the user confirms. Because confirming or syncing can create entries, `useSyncActions` revalidates entries, reports, payment status and purchases itself. Any signed-in user can sync, but only for their own name. `useSyncSettings` (`GET/PUT /sync/settings`) returns the first name and surname (locked when they come from the account; only a missing part is editable), the `aliases` (up to 3 nicknames), `trustFirstName`, the `allowedNames` (each `FULL`/`FIRST`, with its `origin` `ACCOUNT`/`PROFILE`/`ALIAS` and `verified`) and the chosen `names`. `SyncSettingsDialog` shows them as checkboxes (no free text); names built from a typed surname or an alias are unverified. Only unambiguous full-name matches are imported; the rest arrive as pending slots with a `reason` (`SHARED`, `FIRST_NAME`, `DUPLICATE_NAME`, `OTHER_USER`, `UNVERIFIED`) that the card explains. The card and the "Schedule sync" user-menu entry show when `available` is true. The component renders nothing when the endpoint is unavailable.
+
 ## 5. Components
 
 Components read from `useDashboardData()` (dashboard data) or call a hook directly for isolated features. They handle three states explicitly, in this order:

@@ -1,0 +1,52 @@
+import {
+  type PendingSlotsResponse,
+  type SyncResult,
+  type SyncSettings,
+} from '@services/syncService/sync.service.types.ts';
+
+export const PENDING_SLOTS_MOCK: PendingSlotsResponse = [
+  {
+    id: 'slot-1',
+    date: '2026-10-29',
+    time: '20:30',
+    minutes: 5,
+    type: 'SHARED',
+    note: '20:30 · Reserved - SOUTH',
+    reason: 'SHARED',
+  },
+  {
+    id: 'slot-2',
+    date: '2026-10-22',
+    time: '18:30',
+    minutes: 30,
+    type: 'INDIVIDUAL',
+    reason: 'FIRST_NAME',
+  },
+];
+
+export const SYNC_RESULT_MOCK: SyncResult = {
+  from: '2026-12-01',
+  to: '2026-12-14',
+  dryRun: false,
+  daysScanned: 14,
+  imported: 2,
+  pending: 1,
+  skipped: 3,
+  failedDays: [],
+};
+
+/** Fictional account "Alex Rivera": both parts locked, first name chosen. */
+export const SYNC_SETTINGS_MOCK: SyncSettings = {
+  available: true,
+  firstName: 'Alex',
+  lastName: 'Rivera',
+  firstNameEditable: false,
+  lastNameEditable: false,
+  aliases: [],
+  trustFirstName: false,
+  allowedNames: [
+    { name: 'Alex Rivera', kind: 'FULL', origin: 'ACCOUNT', verified: true },
+    { name: 'Alex', kind: 'FIRST', origin: 'ACCOUNT', verified: true },
+  ],
+  names: ['Alex'],
+};
