@@ -50,6 +50,8 @@ Examples from history: `feat/delete-entry`, `feat/user-menu-redesign`, `fix/css-
 - If the branch name already exists locally or on `origin`, add a suffix (`-2`) or pick a more specific name.
 - Already on a feature branch → stay on it.
 
+Keep PRs small: before opening, run `git diff --stat main...HEAD`. If it mixes unrelated concerns (say tests, tooling, docs and a feature) or passes roughly 500 changed lines (lockfiles do not count), stop and propose a split (stacked PRs when one depends on the other), and ask before splitting.
+
 ## 3. Verify before committing
 
 Invoke the `verify-code` skill first (Biome, import rules, build, tests); it is mandatory before every commit/PR. The commands below are what it runs.
@@ -119,6 +121,14 @@ git push -u origin HEAD
 ## List of changes
 
 - <grouped by area: services, hooks, components, styles, tests, docs>
+
+## Testing
+
+<How it was verified: commands run and manual steps.>
+
+## Risk and how to revert
+
+<What could break; whether reverting the squash commit is enough.>
 
 # Type of change
 

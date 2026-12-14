@@ -67,10 +67,29 @@ Deeper docs:
 
 ## Claude tooling in this repo
 
-- Skills (`.claude/skills/`): `new-component`, `new-api-resource`, `new-page`, `testing`, `verify-code` (run before create/refactor and before every PR), `create-pull-request`, `consolidate-dependabot`, plus Bluebox skills.
-- Git hook (`.githooks/pre-commit`, enabled by `pnpm install` through the `prepare` script): runs `biome check --write --staged` and re-stages the result, so commits are always formatted. Skip once with `--no-verify`.
-- Hooks (`.claude/settings.json`): `PostToolUse` on `Edit|Write` runs `biome check --write` on the edited file (format, safe fixes, import order). It does not replace `verify-code` (build + tests).
+- Skills (`.claude/skills/`): `new-component`, `new-api-resource`, `new-page`, `testing`, `verify-code` (run before create/refactor and before every PR), `create-pull-request`, `consolidate-dependabot`, plus Bluebox skills. Commands (`.claude/commands/`): `verify`.
+- Git hooks (`.githooks/`, enabled by `pnpm install` through the `prepare` script):
+  - `pre-commit`: refuses commits on `main`, then runs `biome check --write --staged` and re-stages the result.
+  - `pre-push`: refuses pushes from `main` and runs lint → build → tests, the same as CI. Skip once with `--no-verify`.
+- Claude hooks (`.claude/settings.json`, scripts in `.claude/hooks/`):
+  - `PostToolUse` on `Edit|Write`: `format-edited-file.sh` runs `biome check --write` on the edited file and reports what it cannot fix.
+  - `PreToolUse` on `Bash`: `block-main-commit.sh` blocks `git commit` while on `main`.
+  - `Stop`: `verify-on-stop.sh` runs `tsc -b` and `vitest related` on the changed `src/` files before Claude can finish, and sends failures back so they get fixed. Skipped when no `src/` file changed.
+- Permissions: plain `pnpm test` (watch mode), pushes to `main` and force pushes are denied; use `pnpm test -- --run`.
+- Command `/verify`: lint, build, tests and `pnpm audit` in one pass, with a per-step report.
+- CI also runs `pnpm audit --prod --audit-level=high`. Fix a vulnerable transitive dependency with an `overrides` entry in `pnpm-workspace.yaml` (comment the advisory).
+- Commands (`.claude/commands/`) also include `sync-docs` (check the docs against the code). `REVIEW.md` says what a review should and should not report.
 - Agents (`.claude/agents/`): `feature-builder`, `test-writer`, `code-reviewer`, `ui-stylist`.
+
+## Working rules
+
+- **Check it still works after every create or refactor.** Run `/verify` (or at least `pnpm lint`, `pnpm build`, `pnpm test -- --run`) before calling work done, and report failures with their output. Never say it works without having run them.
+- **Look at UI changes.** Tests and `tsc` do not see layout: use the `check-visual` skill for any change to markup, CSS or Chakra components, and say plainly if you could not view it.
+- **New or refactored components ship with tests** in the same change (see the `testing` skill).
+- **Keep PRs small.** One logical change per PR. Before opening one, check `git diff --stat main...HEAD`; if it mixes unrelated concerns or passes about 500 changed lines, propose a split first. Say early when a task is outgrowing that.
+- **Docs move with the code.** Changing routes, state, hooks, tooling or conventions means updating `docs/` and `CLAUDE.md` in the same change (`/sync-docs` finds drift).
+- **Review before the PR** with the `code-reviewer` agent or `/code-review`, guided by `REVIEW.md`.
+- **Dependency and security work** follows the `update-dependencies` skill (overrides live in `pnpm-workspace.yaml`).
 
 ## Git
 
