@@ -1,3 +1,4 @@
+import { toaster } from '@components/ui/toaster.tsx';
 import { fireEvent, within } from '@testing-library/react';
 import { server } from '@tests/mocks/server.ts';
 import { SYNC_SETTINGS_MOCK } from '@tests/mocks/sync/syncMock.ts';
@@ -10,6 +11,10 @@ import {
   toggleName,
 } from './SyncSettings.helpers.ts';
 import { SyncSettingsDialog } from './SyncSettingsDialog.tsx';
+
+vi.mock('@components/ui/toaster.tsx', () => ({
+  toaster: { create: vi.fn() },
+}));
 
 const openDialog = (onOpenChange = vi.fn()) => {
   render(<SyncSettingsDialog open onOpenChange={onOpenChange} />);
@@ -290,6 +295,34 @@ describe('SyncSettingsDialog', () => {
         expect(screen.getByRole('button', { name: 'Save' })).toBeEnabled(),
       );
       expect(onOpenChange).not.toHaveBeenCalled();
+    });
+
+    it('should show the reason the server gave when it refuses', async () => {
+      server.use(
+        http.put(`${API_URL}/sync/settings`, () =>
+          HttpResponse.json(
+            {
+              message: 'The alias "Sam Torres" is the name of another account',
+            },
+            { status: 400 },
+          ),
+        ),
+      );
+      openDialog();
+      await findLoaded();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+      await waitFor(() =>
+        expect(toaster.create).toHaveBeenCalledWith(
+          expect.objectContaining({
+            type: 'error',
+            title: 'Could not save',
+            description:
+              'The alias "Sam Torres" is the name of another account',
+          }),
+        ),
+      );
     });
   });
 });

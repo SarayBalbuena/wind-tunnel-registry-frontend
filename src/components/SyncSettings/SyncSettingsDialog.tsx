@@ -23,6 +23,7 @@ import {
 import { FormDialog } from '@components/ui/form-dialog.tsx';
 import { toaster } from '@components/ui/toaster.tsx';
 import { useSyncSettings } from '@hooks/useSyncSettings/useSyncSettings.ts';
+import { ApiError } from '@services/utils/apiFetch.ts';
 import { LuX } from 'react-icons/lu';
 import {
   aliasError,
@@ -117,10 +118,11 @@ export const SyncSettingsDialog = ({
         description: 'Used the next time the schedule syncs.',
         closable: true,
       });
-    } catch {
+    } catch (error) {
       toaster.create({
         type: 'error',
         title: 'Could not save',
+        description: error instanceof ApiError ? error.details : undefined,
         closable: true,
       });
     } finally {
