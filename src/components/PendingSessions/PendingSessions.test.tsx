@@ -104,6 +104,42 @@ describe('PendingSessions', () => {
     });
   });
 
+  describe('when the sync is not enabled for the user', () => {
+    it('should render nothing', async () => {
+      server.use(
+        http.get(`${API_URL}/sync/settings`, () =>
+          HttpResponse.json({ enabled: false, names: [] }),
+        ),
+      );
+      render(<PendingSessions />);
+
+      await waitFor(() =>
+        expect(
+          screen.queryByTestId('pending-sessions'),
+        ).not.toBeInTheDocument(),
+      );
+      // Give the pending request time to land: it must still not show up
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      expect(screen.queryByTestId('pending-sessions')).not.toBeInTheDocument();
+    });
+  });
+
+  describe('when the user has not set any names', () => {
+    it('should ask for them and disable the sync', async () => {
+      server.use(
+        http.get(`${API_URL}/sync/settings`, () =>
+          HttpResponse.json({ enabled: true, names: [] }),
+        ),
+      );
+      render(<PendingSessions />);
+
+      expect(
+        await screen.findByText(/Add the names you appear under/),
+      ).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Sync now' })).toBeDisabled();
+    });
+  });
+
   describe('when the sync API is not available', () => {
     it('should render nothing', async () => {
       server.use(

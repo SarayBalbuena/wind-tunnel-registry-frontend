@@ -3,12 +3,18 @@ import { Text } from '@chakra-ui/react';
 import { ColorModeIcon, useColorMode } from '@components/ui/color-mode';
 import { MenuItem, MenuSeparator } from '@components/ui/menu';
 import { useLogout } from '@hooks/useLogout/useLogout.ts';
-import { LuArrowLeftRight, LuLogOut } from 'react-icons/lu';
+import { useSyncSettings } from '@hooks/useSyncSettings/useSyncSettings.ts';
+import { LuArrowLeftRight, LuCalendarSync, LuLogOut } from 'react-icons/lu';
 
-export const MenuActions = () => {
+interface MenuActionsProps {
+  onOpenSyncSettings: () => void;
+}
+
+export const MenuActions = ({ onOpenSyncSettings }: MenuActionsProps) => {
   const { colorMode, toggleColorMode } = useColorMode();
   const { handleLogout } = useLogout();
   const navigate = useNavigate();
+  const { settings } = useSyncSettings();
 
   return (
     <>
@@ -16,6 +22,13 @@ export const MenuActions = () => {
         <LuArrowLeftRight />
         <Text>Import / export</Text>
       </MenuItem>
+
+      {settings?.enabled && (
+        <MenuItem value="sync" onClick={onOpenSyncSettings}>
+          <LuCalendarSync />
+          <Text>Schedule sync</Text>
+        </MenuItem>
+      )}
 
       <MenuItem
         value="theme"

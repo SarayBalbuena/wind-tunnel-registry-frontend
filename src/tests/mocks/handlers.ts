@@ -7,6 +7,7 @@ import { REPORTS_MOCK } from '@tests/mocks/reports/reportsMock.ts';
 import {
   PENDING_SLOTS_MOCK,
   SYNC_RESULT_MOCK,
+  SYNC_SETTINGS_MOCK,
 } from '@tests/mocks/sync/syncMock.ts';
 import { HttpResponse, http } from 'msw';
 
@@ -80,6 +81,13 @@ export const handlers = [
   }),
   http.delete(`${API_URL}/entries/:id`, () => {
     return HttpResponse.json({ ok: true }, { status: 200 });
+  }),
+  http.get(`${API_URL}/sync/settings`, () => {
+    return HttpResponse.json(SYNC_SETTINGS_MOCK, { status: 200 });
+  }),
+  http.put(`${API_URL}/sync/settings`, async ({ request }) => {
+    const { names } = (await request.json()) as { names: string[] };
+    return HttpResponse.json({ enabled: true, names }, { status: 200 });
   }),
   http.get(`${API_URL}/sync/pending`, () => {
     return HttpResponse.json(PENDING_SLOTS_MOCK, { status: 200 });

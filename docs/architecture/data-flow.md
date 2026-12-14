@@ -89,7 +89,7 @@ When adding a new mutation that affects other resources, wire the invalidation h
 
 ### Schedule sync (outside the context)
 
-`PendingSessions` (dashboard summary) reads `usePendingSlots` (`GET /sync/pending`) and acts through `useSyncActions` (confirm, dismiss, "Sync now"), calling the hooks directly instead of `DashboardDataContext`. The backend syncs the tunnel schedule daily and only creates individual flights on its own; shared sessions (Thursday from 20:30) arrive as pending slots the user confirms. Because confirming or syncing can create entries, `useSyncActions` revalidates entries, reports, payment status and purchases itself. The component renders nothing when the endpoint is unavailable.
+`PendingSessions` (dashboard summary) reads `usePendingSlots` (`GET /sync/pending`) and acts through `useSyncActions` (confirm, dismiss, "Sync now"), calling the hooks directly instead of `DashboardDataContext`. The backend syncs the tunnel schedule daily and only creates individual flights on its own; shared sessions (Thursday from 20:30) arrive as pending slots the user confirms. Because confirming or syncing can create entries, `useSyncActions` revalidates entries, reports, payment status and purchases itself. Sync is opt-in per user: an operator enables it in the backend, and `useSyncSettings` (`GET/PUT /sync/settings`) exposes `enabled` and the names the user appears under. The card and the "Schedule sync" user-menu entry (`SyncSettingsDialog`) only appear when `enabled` is true; with no names set the card asks for them. The component renders nothing when the endpoint is unavailable.
 
 ## 5. Components
 

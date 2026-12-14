@@ -2,6 +2,7 @@ import { apiFetch } from '@services/utils/apiFetch';
 import {
   type PendingSlotsResponse,
   type SyncResult,
+  type SyncSettings,
 } from './sync.service.types';
 
 export const getPendingSlots = async (): Promise<PendingSlotsResponse> =>
@@ -16,3 +17,14 @@ export const confirmPendingSlot = async (id: string): Promise<void> =>
 
 export const dismissPendingSlot = async (id: string): Promise<void> =>
   await apiFetch(`/sync/pending/${id}/dismiss`, { method: 'POST' });
+
+export const getSyncSettings = async (): Promise<SyncSettings> =>
+  await apiFetch('/sync/settings');
+
+export const updateSyncSettings = async (
+  names: string[],
+): Promise<SyncSettings> =>
+  await apiFetch('/sync/settings', {
+    method: 'PUT',
+    body: JSON.stringify({ names }),
+  });

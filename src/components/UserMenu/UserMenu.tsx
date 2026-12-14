@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { HStack, IconButton, Text, VStack } from '@chakra-ui/react';
+import { SyncSettingsDialog } from '@components/SyncSettings/SyncSettingsDialog.tsx';
 import { MenuActions } from '@components/UserMenu/MenuActions/MenuActions.tsx';
 import { UserAvatar } from '@components/UserMenu/userAvatar/userAvatar.tsx';
 import {
@@ -13,6 +15,7 @@ import styles from './UserMenu.module.css';
 
 export const UserMenu = () => {
   const { name } = useAuth();
+  const [isSyncSettingsOpen, setIsSyncSettingsOpen] = useState(false);
 
   return (
     <div className={styles.userMenuContainer}>
@@ -45,9 +48,14 @@ export const UserMenu = () => {
 
           <MenuSeparator />
 
-          <MenuActions />
+          <MenuActions onOpenSyncSettings={() => setIsSyncSettingsOpen(true)} />
         </MenuContent>
       </MenuRoot>
+
+      <SyncSettingsDialog
+        open={isSyncSettingsOpen}
+        onOpenChange={({ open }) => setIsSyncSettingsOpen(open)}
+      />
     </div>
   );
 };

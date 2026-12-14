@@ -1,6 +1,7 @@
 import {
   type PendingSlotsResponse,
   type SyncResult,
+  type SyncSettings,
 } from '@services/syncService/sync.service.types.ts';
 
 export const PENDING_SLOTS_MOCK: PendingSlotsResponse = [
@@ -23,4 +24,9 @@ export const SYNC_RESULT_MOCK: SyncResult = {
   pending: 1,
   skipped: 3,
   failedDays: [],
+};
+
+export const SYNC_SETTINGS_MOCK: SyncSettings = {
+  enabled: true,
+  names: ['Saray', 'Saray Balbuena'],
 };

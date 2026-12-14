@@ -24,3 +24,10 @@ export interface SyncResult {
   /** Days that could not be read; the next sync retries them. */
   failedDays: string[];
 }
+
+/** Per-user schedule sync settings. `enabled` is switched on by an operator. */
+export interface SyncSettings {
+  enabled: boolean;
+  /** Names the user appears under on the tunnel schedule. */
+  names: string[];
+}

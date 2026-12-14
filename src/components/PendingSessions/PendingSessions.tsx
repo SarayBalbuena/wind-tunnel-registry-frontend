@@ -1,14 +1,21 @@
 import { usePendingSlots } from '@hooks/usePendingSlots/usePendingSlots';
 import { useSyncActions } from '@hooks/useSyncActions/useSyncActions';
+import { useSyncSettings } from '@hooks/useSyncSettings/useSyncSettings';
 import { describeSync, formatSlotDate } from './PendingSessions.helpers.ts';
 import styles from './PendingSessions.module.css';
 
 /**
  * Shared sessions found on the tunnel schedule. They are only proposed: the
  * user confirms the ones they flew. Renders nothing when the sync API is not
- * available, so the summary never shows a broken card.
+ * available or is not enabled for the user, so the summary never shows a
+ * broken or useless card.
  */
 export const PendingSessions = () => {
+  const {
+    settings,
+    isLoading: isSettingsLoading,
+    error: settingsError,
+  } = useSyncSettings();
   const { pendingSlots, isLoading, error } = usePendingSlots();
   const {
     confirm,
@@ -20,7 +27,10 @@ export const PendingSessions = () => {
     error: actionError,
   } = useSyncActions();
 
+  if (isSettingsLoading || settingsError || !settings?.enabled) return null;
   if (isLoading || error || !pendingSlots) return null;
+
+  const hasNames = settings.names.length > 0;
 
   return (
     <section className={styles.panel} data-testid="pending-sessions">
@@ -30,13 +40,18 @@ export const PendingSessions = () => {
           type="button"
           className={styles.link}
           onClick={syncNow}
-          disabled={isSyncing}
+          disabled={isSyncing || !hasNames}
         >
           {isSyncing ? 'Syncing…' : 'Sync now'}
         </button>
       </header>
 
-      {pendingSlots.length === 0 ? (
+      {!hasNames ? (
+        <p className={styles.muted}>
+          Add the names you appear under on the schedule (user menu → Schedule
+          sync) to start importing your flights.
+        </p>
+      ) : pendingSlots.length === 0 ? (
         <p className={styles.muted}>No shared sessions waiting for you.</p>
       ) : (
         <ul className={styles.rows}>
