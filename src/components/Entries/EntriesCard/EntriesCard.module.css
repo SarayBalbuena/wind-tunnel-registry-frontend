@@ -142,18 +142,19 @@
   }
 }
 
-/* Narrow screens: time and actions share the first row, the payment pill gets its own */
+/* Narrow screens: the time, then the payment pill on its own row. A one-column
+   grid keeps the pill as wide as its text (a flex-basis of 100% stretched it
+   into a full-width bar) and still lets a long label truncate. */
 @media (max-width: 480px) {
   .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
     gap: 8px;
   }
 
   .payment {
-    order: 3;
-    flex: 1 0 100%;
     margin-right: 0;
-    width: fit-content;
-    max-width: 100%;
   }
 }
 
