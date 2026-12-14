@@ -9,6 +9,7 @@ import {
   aliasError,
   previewNames,
   toggleName,
+  toggleWeekday,
 } from './SyncSettings.helpers.ts';
 import { SyncSettingsDialog } from './SyncSettingsDialog.tsx';
 
@@ -89,6 +90,7 @@ describe('SyncSettingsDialog', () => {
 
       await waitFor(() =>
         expect(saved.body).toEqual({
+          weekdays: [4],
           aliases: [],
           names: ['Alex'],
           trustFirstName: false,
@@ -127,6 +129,7 @@ describe('SyncSettingsDialog', () => {
       await waitFor(() =>
         expect(saved.body).toEqual({
           lastName: 'Rivera',
+          weekdays: [4],
           aliases: [],
           names: ['Alex', 'Alex Rivera'],
           trustFirstName: false,
@@ -145,6 +148,78 @@ describe('SyncSettingsDialog', () => {
 
       expect(await dialog.findByText('Use letters only')).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+    });
+  });
+
+  describe('when choosing the days', () => {
+    it('should show the days read for the user, Thursday by default', async () => {
+      openDialog();
+      const dialog = await findLoaded();
+
+      expect(dialog.getByRole('checkbox', { name: 'Thursday' })).toBeChecked();
+      expect(
+        dialog.getByRole('checkbox', { name: 'Tuesday' }),
+      ).not.toBeChecked();
+      // Monday first, Sunday last, as the week reads
+      const boxes = [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ].map((name) => dialog.getByRole('checkbox', { name }));
+      boxes.slice(1).forEach((box, index) => {
+        expect(
+          boxes[index].compareDocumentPosition(box) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy();
+      });
+    });
+
+    it('should save the days picked, sorted', async () => {
+      const saved = captureSave();
+      openDialog();
+      const dialog = await findLoaded();
+
+      const sunday = dialog.getByRole('checkbox', { name: 'Sunday' });
+      const tuesday = dialog.getByRole('checkbox', { name: 'Tuesday' });
+      fireEvent.click(sunday);
+      fireEvent.click(tuesday);
+      await waitFor(() => expect(sunday).toBeChecked());
+      await waitFor(() => expect(tuesday).toBeChecked());
+      fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+      await waitFor(() =>
+        expect(saved.body).toMatchObject({ weekdays: [0, 2, 4] }),
+      );
+    });
+
+    it('should not let the user save without any day', async () => {
+      openDialog();
+      const dialog = await findLoaded();
+
+      const thursday = dialog.getByRole('checkbox', { name: 'Thursday' });
+      fireEvent.click(thursday);
+      await waitFor(() => expect(thursday).not.toBeChecked());
+
+      expect(
+        await dialog.findByText('Pick at least one day'),
+      ).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+    });
+
+    it('should use the days the server reports for the user', async () => {
+      useSettings({ weekdays: [2, 6] });
+      openDialog();
+      const dialog = await findLoaded();
+
+      expect(dialog.getByRole('checkbox', { name: 'Tuesday' })).toBeChecked();
+      expect(dialog.getByRole('checkbox', { name: 'Saturday' })).toBeChecked();
+      expect(
+        dialog.getByRole('checkbox', { name: 'Thursday' }),
+      ).not.toBeChecked();
     });
   });
 
@@ -168,6 +243,7 @@ describe('SyncSettingsDialog', () => {
 
       await waitFor(() =>
         expect(saved.body).toEqual({
+          weekdays: [4],
           aliases: ['Lexi'],
           names: ['Alex', 'Lexi'],
           trustFirstName: false,
@@ -371,6 +447,12 @@ describe('SyncSettings helpers', () => {
       'Use letters, numbers, spaces, dots or hyphens',
     );
     expect(aliasError('LEXI', ['Lexi'])).toBe('Already added');
+  });
+
+  it('should toggle a weekday keeping the list sorted', () => {
+    expect(toggleWeekday([4], 1)).toEqual([1, 4]);
+    expect(toggleWeekday([1, 4], 4)).toEqual([1]);
+    expect(toggleWeekday([], 0)).toEqual([0]);
   });
 
   it('should toggle a name keeping the account order', () => {

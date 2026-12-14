@@ -33,6 +33,8 @@ import {
   previewNames,
   SYNC_SETTINGS_FORM_ID,
   toggleName,
+  toggleWeekday,
+  WEEKDAY_OPTIONS,
 } from './SyncSettings.helpers.ts';
 
 interface SyncSettingsDialogProps {
@@ -57,6 +59,7 @@ export const SyncSettingsDialog = ({
   const [aliasMessage, setAliasMessage] = useState<string | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
   const [trustFirstName, setTrustFirstName] = useState(false);
+  const [weekdays, setWeekdays] = useState<number[]>([]);
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
@@ -68,6 +71,7 @@ export const SyncSettingsDialog = ({
     setAliasMessage(null);
     setSelected(settings.names);
     setTrustFirstName(settings.trustFirstName);
+    setWeekdays(settings.weekdays);
   }, [open, settings]);
 
   const firstNameEditable = settings?.firstNameEditable ?? false;
@@ -107,6 +111,7 @@ export const SyncSettingsDialog = ({
       await saveSettings({
         ...(firstNameEditable && { firstName: firstName.trim() }),
         ...(lastNameEditable && { lastName: lastName.trim() }),
+        weekdays,
         aliases,
         names: selected.filter((name) => nameList.includes(name)),
         trustFirstName,
@@ -141,7 +146,9 @@ export const SyncSettingsDialog = ({
       submitText="Save"
       cancelText="Cancel"
       isLoading={isSaving}
-      isSubmitDisabled={firstNameError || lastNameError}
+      isSubmitDisabled={
+        firstNameError || lastNameError || weekdays.length === 0
+      }
       submitFormId={SYNC_SETTINGS_FORM_ID}
       backdropProps={entryDialogBackdropStyles}
       contentProps={entryDialogContentStyles}
@@ -264,6 +271,42 @@ export const SyncSettingsDialog = ({
               </Field.HelperText>
             )}
           </Field.Root>
+
+          <VStack
+            gap="2"
+            align="stretch"
+            role="group"
+            aria-labelledby="sync-days"
+          >
+            <Text id="sync-days" fontSize="sm" fontWeight="medium">
+              Days you fly
+            </Text>
+            <Flex wrap="wrap" columnGap="4" rowGap="2">
+              {WEEKDAY_OPTIONS.map((day) => (
+                <Checkbox.Root
+                  key={day.value}
+                  checked={weekdays.includes(day.value)}
+                  onCheckedChange={() =>
+                    setWeekdays((current) => toggleWeekday(current, day.value))
+                  }
+                >
+                  <Checkbox.HiddenInput />
+                  <Checkbox.Control />
+                  <Checkbox.Label>{day.label}</Checkbox.Label>
+                </Checkbox.Root>
+              ))}
+            </Flex>
+            {weekdays.length === 0 ? (
+              <Text fontSize="xs" color="red.500" role="alert">
+                Pick at least one day
+              </Text>
+            ) : (
+              <Text fontSize="xs" color="fg.muted">
+                Only these days are read from the tunnel for you. Each extra day
+                means more requests to the centre's system.
+              </Text>
+            )}
+          </VStack>
 
           <VStack
             gap="3"

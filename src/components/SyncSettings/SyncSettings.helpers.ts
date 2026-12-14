@@ -109,3 +109,21 @@ export const describeName = ({ kind, origin }: ScheduleName) => {
     return 'From the surname you added · always asks first';
   return kind === 'FULL' ? 'Full name' : 'First name only';
 };
+
+/** Monday first, as the week reads; the value is the weekday number the server uses. */
+export const WEEKDAY_OPTIONS = [
+  { value: 1, label: 'Monday' },
+  { value: 2, label: 'Tuesday' },
+  { value: 3, label: 'Wednesday' },
+  { value: 4, label: 'Thursday' },
+  { value: 5, label: 'Friday' },
+  { value: 6, label: 'Saturday' },
+  { value: 0, label: 'Sunday' },
+] as const;
+
+/** Adds or removes a weekday, keeping the list sorted like the server stores it. */
+export const toggleWeekday = (selected: number[], day: number): number[] =>
+  (selected.includes(day)
+    ? selected.filter((value) => value !== day)
+    : [...selected, day]
+  ).sort((a, b) => a - b);

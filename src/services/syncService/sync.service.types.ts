@@ -57,7 +57,7 @@ export interface ScheduleName {
 export interface SyncSettings {
   /** The server can read the tunnel schedule right now. */
   available: boolean;
-  /** Weekdays the server reads, 0 (Sunday) to 6 (Saturday). */
+  /** Weekdays read for the user, 0 (Sunday) to 6 (Saturday). */
   weekdays: number[];
   /** Also read every morning; when false, only on request. */
   autoSync: boolean;
@@ -76,6 +76,8 @@ export interface SyncSettings {
 }
 
 export interface UpdateSyncSettingsPayload {
+  /** Weekdays the user flies, 0 (Sunday) to 6 (Saturday); at least one. */
+  weekdays?: number[];
   firstName?: string;
   lastName?: string;
   aliases?: string[];
