@@ -51,7 +51,7 @@ export const useEntryForm = ({
   }, [open, mode, entry, reset, trigger]);
 
   const submitForm = handleSubmit(async (values) => {
-    const payload = buildEntryPayload(values);
+    const payload = buildEntryPayload(values, { clearPrice: mode === 'edit' });
     await onSubmit(payload);
 
     if (mode === 'create') saveLastEntryType(payload.type);

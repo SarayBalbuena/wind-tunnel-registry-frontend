@@ -52,6 +52,7 @@ export const getDefaultEntryFormValues = (
   date: getLocalDateISO(),
   minutes: 15,
   note: '',
+  price: '',
 });
 
 export const getEntryFormValues = (
@@ -65,15 +66,29 @@ export const getEntryFormValues = (
     date: entry.date,
     minutes: entry.minutes,
     note: entry.note ?? '',
+    price: entry.price !== undefined ? String(entry.price) : '',
   };
 };
 
-export const buildEntryPayload = (values: EntryFormValues) => ({
-  type: values.type,
-  date: values.date,
-  minutes: Number(values.minutes),
-  note: values.note.trim(),
-});
+/**
+ * `clearPrice` is for edits: an emptied price field then sends `null` so the
+ * backend drops the manual price; a new entry just leaves it out.
+ */
+export const buildEntryPayload = (
+  values: EntryFormValues,
+  { clearPrice = false }: { clearPrice?: boolean } = {},
+) => {
+  const hasPrice = values.price.trim() !== '';
+
+  return {
+    type: values.type,
+    date: values.date,
+    minutes: Number(values.minutes),
+    note: values.note.trim(),
+    ...(hasPrice && { price: Number(values.price) }),
+    ...(!hasPrice && clearPrice && { price: null }),
+  };
+};
 
 export const entryFormRules = {
   type: {
@@ -99,5 +114,9 @@ export const entryFormRules = {
       value: 300,
       message: 'Note cannot exceed 300 characters',
     },
+  },
+  price: {
+    validate: (value: string) =>
+      value.trim() === '' || Number(value) >= 0 || 'Price cannot be negative',
   },
 } as const;

@@ -10,6 +10,8 @@ export type EntryFormValues = {
   date: string;
   minutes: number;
   note: string;
+  /** Manual price; empty when the flight has none. */
+  price: string;
 };
 
 export interface EntryFormDialogProps {

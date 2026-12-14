@@ -4,6 +4,11 @@ import {
   type UpdateEntryPayload,
 } from '@services/entriesService/entries.service.types.ts';
 import {
+  type CreatePurchasePayload,
+  type PurchasesResponse,
+  type UpdatePurchasePayload,
+} from '@services/purchasesService/purchases.service.types.ts';
+import {
   type MappedFlightDetailsResponse,
   type PaymentStatusResponse,
 } from '@services/reportsService/reports.service.types.ts';
@@ -16,6 +21,18 @@ export interface DashboardDataContextType {
   isPaymentStatusLoading: boolean;
   paymentStatusError: unknown;
   refetchPaymentStatus: () => Promise<unknown>;
+  purchases: PurchasesResponse | undefined;
+  isPurchasesLoading: boolean;
+  purchasesError: unknown;
+  refetchPurchases: () => Promise<unknown>;
+  createPurchase: (payload: CreatePurchasePayload) => Promise<void>;
+  updatePurchase: (arg: {
+    id: string;
+    payload: UpdatePurchasePayload;
+  }) => Promise<void>;
+  deletePurchase: (id: string) => Promise<void>;
+  isSavingPurchase: boolean;
+  isDeletingPurchase: boolean;
   entries: EntriesResponse | undefined;
   isEntriesLoading: boolean;
   entriesError: unknown;

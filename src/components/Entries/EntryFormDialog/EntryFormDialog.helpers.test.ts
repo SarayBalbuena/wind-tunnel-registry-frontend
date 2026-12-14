@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  buildEntryPayload,
   entryFormRules,
   getDefaultEntryFormValues,
   getEntryFormValues,
@@ -39,6 +40,7 @@ describe('EntryFormDialog helpers', () => {
         date: '2026-03-01',
         minutes: 15,
         note: '',
+        price: '',
       });
     });
 
@@ -56,7 +58,47 @@ describe('EntryFormDialog helpers', () => {
         date: '2025-01-02',
         minutes: 40,
         note: 'sit',
+        price: '',
       });
+    });
+
+    it('should show the manual price of the entry', () => {
+      const entry = {
+        id: '1',
+        type: 'SHARED' as const,
+        date: '2025-01-02',
+        minutes: 15,
+        price: 75,
+      };
+
+      expect(getEntryFormValues(entry).price).toBe('75');
+    });
+  });
+
+  describe('when building the payload', () => {
+    const values = {
+      type: 'SHARED' as const,
+      date: '2025-01-02',
+      minutes: 15,
+      note: ' hi ',
+      price: '',
+    };
+
+    it('should leave the price out when it is empty', () => {
+      expect(buildEntryPayload(values)).toEqual({
+        type: 'SHARED',
+        date: '2025-01-02',
+        minutes: 15,
+        note: 'hi',
+      });
+    });
+
+    it('should send the manual price as a number', () => {
+      expect(buildEntryPayload({ ...values, price: '75.5' }).price).toBe(75.5);
+    });
+
+    it('should send null when an edit empties the price, to clear it', () => {
+      expect(buildEntryPayload(values, { clearPrice: true }).price).toBeNull();
     });
   });
 
