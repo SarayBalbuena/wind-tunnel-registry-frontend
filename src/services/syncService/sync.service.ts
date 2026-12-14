@@ -18,6 +18,10 @@ export const syncWindoor = async (): Promise<SyncResult> =>
 export const startSyncHistory = async (): Promise<SyncHistoryStatus> =>
   await apiFetch('/sync/windoor/history', { method: 'POST', body: '{}' });
 
+/** Stops a running scan; it ends after the day it is reading. */
+export const cancelSyncHistory = async (): Promise<SyncHistoryStatus> =>
+  await apiFetch('/sync/windoor/history', { method: 'DELETE' });
+
 export const getSyncHistory = async (): Promise<SyncHistoryStatus> =>
   await apiFetch('/sync/windoor/history');
 

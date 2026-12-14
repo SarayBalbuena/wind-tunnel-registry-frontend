@@ -26,7 +26,7 @@ export const PendingSessions = () => {
   } = useSyncSettings();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const { pendingSlots, isLoading, error } = usePendingSlots();
-  const { history, isRunning, start, startError } = useSyncHistory();
+  const { history, isRunning, start, stop, startError } = useSyncHistory();
   const {
     confirm,
     dismiss,
@@ -60,10 +60,9 @@ export const PendingSessions = () => {
             <button
               type="button"
               className={styles.link}
-              onClick={start}
-              disabled={isRunning}
+              onClick={isRunning ? stop : start}
             >
-              Scan full history
+              {isRunning ? 'Stop scan' : 'Scan full history'}
             </button>
           )}
           <button

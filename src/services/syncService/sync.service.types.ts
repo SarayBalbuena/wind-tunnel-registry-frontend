@@ -94,4 +94,6 @@ export interface SyncHistoryStatus {
   skipped: number;
   /** Days the tunnel could not be read for; running the scan again retries them. */
   failedDays: number;
+  /** Why it ended early: the user stopped it, or the tunnel stopped answering. */
+  stopped?: 'CANCELLED' | 'UNREACHABLE';
 }

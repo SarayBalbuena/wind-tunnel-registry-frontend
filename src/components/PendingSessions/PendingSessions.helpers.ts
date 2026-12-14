@@ -39,6 +39,7 @@ export const describeHistory = ({
   pending,
   alreadyLogged,
   failedDays,
+  stopped,
 }: SyncHistoryStatus) => {
   if (running) return `Scanning the schedule… ${done} of ${chunks}`;
 
@@ -53,7 +54,14 @@ export const describeHistory = ({
       : '',
   ].filter(Boolean);
 
-  return `Full scan finished: ${parts.length ? parts.join(' · ') : 'nothing new found'}`;
+  const summary = parts.length ? parts.join(' · ') : 'nothing new found';
+  if (stopped === 'CANCELLED') {
+    return `Scan stopped at ${done} of ${chunks}: ${summary}`;
+  }
+  if (stopped === 'UNREACHABLE') {
+    return `The tunnel stopped answering, scan paused at ${done} of ${chunks}: ${summary}`;
+  }
+  return `Full scan finished: ${summary}`;
 };
 
 const REASON_LABELS: Record<ConfirmReason, string> = {

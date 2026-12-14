@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@hooks/useAuth/useAuth.ts';
 import { useRevalidateEntries } from '@hooks/useRevalidateEntries/useRevalidateEntries.ts';
 import {
+  cancelSyncHistory,
   getSyncHistory,
   startSyncHistory,
 } from '@services/syncService/sync.service.ts';
@@ -53,5 +54,14 @@ export const useSyncHistory = () => {
     }
   };
 
-  return { history: data, isRunning, start, startError };
+  const stop = async () => {
+    setStartError(null);
+    try {
+      await mutate(await cancelSyncHistory(), { revalidate: false });
+    } catch {
+      setStartError('Could not stop the scan. Try again in a moment.');
+    }
+  };
+
+  return { history: data, isRunning, start, stop, startError };
 };

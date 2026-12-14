@@ -154,9 +154,41 @@ describe('PendingSessions', () => {
       ).toBeInTheDocument();
       expect(started).toBe(1);
       expect(polls).toBeGreaterThan(0);
+      expect(screen.getByRole('button', { name: 'Stop scan' })).toBeEnabled();
+    });
+
+    it('should stop a running scan', async () => {
+      let stopped = 0;
+      server.use(
+        http.get(`${API_URL}/sync/windoor/history`, () =>
+          HttpResponse.json({
+            ...SYNC_HISTORY_IDLE_MOCK,
+            running: true,
+            chunks: 38,
+            done: 4,
+          }),
+        ),
+        http.delete(`${API_URL}/sync/windoor/history`, () => {
+          stopped += 1;
+          return HttpResponse.json({
+            ...SYNC_HISTORY_IDLE_MOCK,
+            chunks: 38,
+            done: 4,
+            stopped: 'CANCELLED',
+          });
+        }),
+      );
+      render(<PendingSessions />);
+
+      fireEvent.click(await screen.findByRole('button', { name: 'Stop scan' }));
+
+      expect(
+        await screen.findByText('Scan stopped at 4 of 38: nothing new found'),
+      ).toBeInTheDocument();
+      expect(stopped).toBe(1);
       expect(
         screen.getByRole('button', { name: 'Scan full history' }),
-      ).toBeDisabled();
+      ).toBeInTheDocument();
     });
 
     it('should show a scan that is already running when the page opens', async () => {
@@ -175,9 +207,7 @@ describe('PendingSessions', () => {
       expect(
         await screen.findByText('Scanning the schedule… 12 of 38'),
       ).toBeInTheDocument();
-      expect(
-        screen.getByRole('button', { name: 'Scan full history' }),
-      ).toBeDisabled();
+      expect(screen.getByRole('button', { name: 'Stop scan' })).toBeVisible();
     });
 
     it('should show what the last scan did', async () => {
@@ -330,6 +360,9 @@ describe('PendingSessions helpers', () => {
     );
     expect(describeHistory({ ...base, done: 38 })).toBe(
       'Full scan finished: nothing new found',
+    );
+    expect(describeHistory({ ...base, done: 9, stopped: 'UNREACHABLE' })).toBe(
+      'The tunnel stopped answering, scan paused at 9 of 38: nothing new found',
     );
     expect(describeHistory({ ...base, done: 38, failedDays: 3 })).toBe(
       'Full scan finished: 3 days could not be read, scan again to retry',
