@@ -1,27 +1,45 @@
 import { fireEvent, within } from '@testing-library/react';
 import { server } from '@tests/mocks/server.ts';
-import { PENDING_SLOTS_MOCK } from '@tests/mocks/sync/syncMock.ts';
+import {
+  PENDING_SLOTS_MOCK,
+  SYNC_SETTINGS_MOCK,
+} from '@tests/mocks/sync/syncMock.ts';
 import { render, screen, waitFor } from '@tests/testing.tsx';
 import { HttpResponse, http } from 'msw';
 import { describe, expect, it } from 'vitest';
-import { describeSync, formatSlotDate } from './PendingSessions.helpers.ts';
+import {
+  describeSlot,
+  describeSync,
+  formatSlotDate,
+} from './PendingSessions.helpers.ts';
 import { PendingSessions } from './PendingSessions.tsx';
 
+const useSettings = (over: Partial<typeof SYNC_SETTINGS_MOCK>) =>
+  server.use(
+    http.get(`${API_URL}/sync/settings`, () =>
+      HttpResponse.json({ ...SYNC_SETTINGS_MOCK, ...over }),
+    ),
+  );
+
 describe('PendingSessions', () => {
-  describe('when there are shared sessions to confirm', () => {
-    it('should list each one with its date, time and minutes', async () => {
+  describe('when there are flights to confirm', () => {
+    it('should list each one with its date, type, minutes and why it asks', async () => {
       render(<PendingSessions />);
 
       const panel = await screen.findByTestId('pending-sessions');
       const queries = within(panel);
 
       expect(queries.getByText('Thu, 29 Oct 2026, 20:30')).toBeInTheDocument();
-      expect(queries.getByText('Shared · 5 min')).toBeInTheDocument();
-      expect(queries.getByText('Shared · 10 min')).toBeInTheDocument();
+      expect(
+        queries.getByText('Group · 5 min · Shared session'),
+      ).toBeInTheDocument();
+      expect(
+        queries.getByText('1-on-1 · 30 min · Found with your first name only'),
+      ).toBeInTheDocument();
     });
   });
 
-  describe('when confirming a session', () => {
+  describe('when confirming a flight', () => {
     it('should call the confirm endpoint and reload the list', async () => {
       let confirmed: string | undefined;
       let remaining = [...PENDING_SLOTS_MOCK];
@@ -41,12 +59,14 @@ describe('PendingSessions', () => {
 
       await waitFor(() => expect(confirmed).toBe('slot-1'));
       await waitFor(() =>
-        expect(screen.queryByText('Shared · 5 min')).not.toBeInTheDocument(),
+        expect(
+          screen.queryByText('Group · 5 min · Shared session'),
+        ).not.toBeInTheDocument(),
       );
     });
   });
 
-  describe('when dismissing a session', () => {
+  describe('when dismissing a flight', () => {
     it('should call the dismiss endpoint', async () => {
       let dismissed: string | undefined;
       server.use(
@@ -98,7 +118,7 @@ describe('PendingSessions', () => {
       render(<PendingSessions />);
 
       expect(
-        await screen.findByText('No shared sessions waiting for you.'),
+        await screen.findByText('No flights waiting for you.'),
       ).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Sync now' })).toBeVisible();
     });
@@ -106,15 +126,7 @@ describe('PendingSessions', () => {
 
   describe('when the server cannot read the schedule', () => {
     it('should render nothing', async () => {
-      server.use(
-        http.get(`${API_URL}/sync/settings`, () =>
-          HttpResponse.json({
-            available: false,
-            allowedNames: ['Saray'],
-            names: [],
-          }),
-        ),
-      );
+      useSettings({ available: false });
       render(<PendingSessions />);
 
       await waitFor(() =>
@@ -130,15 +142,7 @@ describe('PendingSessions', () => {
 
   describe('when the user has not chosen a name yet', () => {
     it('should invite them to choose one and disable the sync', async () => {
-      server.use(
-        http.get(`${API_URL}/sync/settings`, () =>
-          HttpResponse.json({
-            available: true,
-            allowedNames: ['Saray Balbuena', 'Saray'],
-            names: [],
-          }),
-        ),
-      );
+      useSettings({ names: [] });
       render(<PendingSessions />);
 
       expect(
@@ -147,16 +151,8 @@ describe('PendingSessions', () => {
       expect(screen.getByRole('button', { name: 'Sync now' })).toBeDisabled();
     });
 
-    it('should open the names dialog from the card', async () => {
-      server.use(
-        http.get(`${API_URL}/sync/settings`, () =>
-          HttpResponse.json({
-            available: true,
-            allowedNames: ['Saray Balbuena', 'Saray'],
-            names: [],
-          }),
-        ),
-      );
+    it('should open the name dialog from the card', async () => {
+      useSettings({ names: [] });
       render(<PendingSessions />);
 
       fireEvent.click(
@@ -164,8 +160,18 @@ describe('PendingSessions', () => {
       );
 
       expect(
-        await screen.findByRole('checkbox', { name: 'Saray Balbuena' }),
+        await screen.findByRole('checkbox', { name: 'Alex Rivera' }),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe('when the user already chose a name', () => {
+    it('should let them review it from the card', async () => {
+      render(<PendingSessions />);
+
+      fireEvent.click(await screen.findByRole('button', { name: 'My name' }));
+
+      expect(await screen.findByRole('dialog')).toBeInTheDocument();
     });
   });
 
@@ -190,6 +196,22 @@ describe('PendingSessions', () => {
 describe('PendingSessions helpers', () => {
   it('should format a date without shifting it across time zones', () => {
     expect(formatSlotDate('2026-01-01')).toBe('Thu, 1 Jan 2026');
+  });
+
+  it('should describe each reason to confirm', () => {
+    const base = PENDING_SLOTS_MOCK[1];
+    expect(describeSlot({ ...base, reason: 'OTHER_USER' })).toBe(
+      '1-on-1 · 30 min · Another account has the same name',
+    );
+    expect(describeSlot({ ...base, reason: 'DUPLICATE_NAME' })).toBe(
+      '1-on-1 · 30 min · Your name appears twice in this slot',
+    );
+    expect(describeSlot({ ...base, reason: 'UNVERIFIED' })).toBe(
+      '1-on-1 · 30 min · Found with the surname you added',
+    );
+    expect(describeSlot({ ...base, reason: undefined })).toBe(
+      '1-on-1 · 30 min',
+    );
   });
 
   it('should describe an up-to-date sync', () => {

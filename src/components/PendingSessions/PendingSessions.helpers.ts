@@ -1,4 +1,8 @@
-import { type SyncResult } from '@services/syncService/sync.service.types.ts';
+import {
+  type ConfirmReason,
+  type PendingSlot,
+  type SyncResult,
+} from '@services/syncService/sync.service.types.ts';
 
 /** "Thu 29 Oct 2026" from a YYYY-MM-DD date, independent of the time zone. */
 export const formatSlotDate = (date: string) =>
@@ -24,3 +28,22 @@ export const describeSync = ({ imported, pending, failedDays }: SyncResult) => {
 
   return parts.length ? parts.join(' · ') : 'Everything is up to date';
 };
+
+const REASON_LABELS: Record<ConfirmReason, string> = {
+  UNVERIFIED: 'Found with the surname you added',
+  OTHER_USER: 'Another account has the same name',
+  DUPLICATE_NAME: 'Your name appears twice in this slot',
+  FIRST_NAME: 'Found with your first name only',
+  SHARED: 'Shared session',
+};
+
+const TYPE_LABELS: Record<PendingSlot['type'], string> = {
+  INDIVIDUAL: '1-on-1',
+  SHARED: 'Group',
+};
+
+/** "Group · 5 min · Shared session" */
+export const describeSlot = ({ type, minutes, reason }: PendingSlot) =>
+  [TYPE_LABELS[type], `${minutes} min`, reason ? REASON_LABELS[reason] : '']
+    .filter(Boolean)
+    .join(' · ');

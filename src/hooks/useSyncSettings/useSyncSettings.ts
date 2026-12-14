@@ -3,6 +3,7 @@ import {
   getSyncSettings,
   updateSyncSettings,
 } from '@services/syncService/sync.service.ts';
+import { type UpdateSyncSettingsPayload } from '@services/syncService/sync.service.types.ts';
 import useSWR from 'swr';
 
 export const SYNC_SETTINGS_KEY = 'sync-settings';
@@ -16,9 +17,9 @@ export const useSyncSettings = () => {
     { revalidateOnFocus: false },
   );
 
-  const saveNames = async (names: string[]) => {
-    await mutate(await updateSyncSettings(names), { revalidate: false });
+  const saveSettings = async (payload: UpdateSyncSettingsPayload) => {
+    await mutate(await updateSyncSettings(payload), { revalidate: false });
   };
 
-  return { settings: data, isLoading, error, saveNames };
+  return { settings: data, isLoading, error, saveSettings };
 };

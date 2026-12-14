@@ -10,9 +10,18 @@ export const PENDING_SLOTS_MOCK: PendingSlotsResponse = [
     date: '2026-10-29',
     time: '20:30',
     minutes: 5,
+    type: 'SHARED',
     note: '20:30 · Reserved - SOUTH',
+    reason: 'SHARED',
   },
-  { id: 'slot-2', date: '2026-10-22', time: '20:30', minutes: 10 },
+  {
+    id: 'slot-2',
+    date: '2026-10-22',
+    time: '18:30',
+    minutes: 30,
+    type: 'INDIVIDUAL',
+    reason: 'FIRST_NAME',
+  },
 ];
 
 export const SYNC_RESULT_MOCK: SyncResult = {
@@ -26,8 +35,17 @@ export const SYNC_RESULT_MOCK: SyncResult = {
   failedDays: [],
 };
 
+/** Fictional account "Alex Rivera": both parts locked, first name chosen. */
 export const SYNC_SETTINGS_MOCK: SyncSettings = {
   available: true,
-  allowedNames: ['Saray Balbuena', 'Saray'],
-  names: ['Saray'],
+  firstName: 'Alex',
+  lastName: 'Rivera',
+  firstNameEditable: false,
+  lastNameEditable: false,
+  trustFirstName: false,
+  allowedNames: [
+    { name: 'Alex Rivera', kind: 'FULL', verified: true },
+    { name: 'Alex', kind: 'FIRST', verified: true },
+  ],
+  names: ['Alex'],
 };

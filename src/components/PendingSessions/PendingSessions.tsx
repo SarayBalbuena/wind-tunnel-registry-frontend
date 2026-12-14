@@ -3,12 +3,17 @@ import { SyncSettingsDialog } from '@components/SyncSettings/SyncSettingsDialog'
 import { usePendingSlots } from '@hooks/usePendingSlots/usePendingSlots';
 import { useSyncActions } from '@hooks/useSyncActions/useSyncActions';
 import { useSyncSettings } from '@hooks/useSyncSettings/useSyncSettings';
-import { describeSync, formatSlotDate } from './PendingSessions.helpers.ts';
+import {
+  describeSlot,
+  describeSync,
+  formatSlotDate,
+} from './PendingSessions.helpers.ts';
 import styles from './PendingSessions.module.css';
 
 /**
- * Shared sessions found on the tunnel schedule. They are only proposed: the
- * user confirms the ones they flew. Renders nothing when the sync API is not
+ * Flights found on the tunnel schedule that could not be imported for sure
+ * (shared session, first name only, same name twice...). The user confirms
+ * the ones they flew. Renders nothing when the sync API is not
  * available, so the summary never shows a broken or useless card.
  */
 export const PendingSessions = () => {
@@ -37,15 +42,26 @@ export const PendingSessions = () => {
   return (
     <section className={styles.panel} data-testid="pending-sessions">
       <header className={styles.header}>
-        <h2 className={styles.title}>Sessions to confirm</h2>
-        <button
-          type="button"
-          className={styles.link}
-          onClick={syncNow}
-          disabled={isSyncing || !hasNames}
-        >
-          {isSyncing ? 'Syncing…' : 'Sync now'}
-        </button>
+        <h2 className={styles.title}>Flights to confirm</h2>
+        <div className={styles.actions}>
+          {hasNames && (
+            <button
+              type="button"
+              className={styles.link}
+              onClick={() => setIsSettingsOpen(true)}
+            >
+              My name
+            </button>
+          )}
+          <button
+            type="button"
+            className={styles.link}
+            onClick={syncNow}
+            disabled={isSyncing || !hasNames}
+          >
+            {isSyncing ? 'Syncing…' : 'Sync now'}
+          </button>
+        </div>
       </header>
 
       {!hasNames ? (
@@ -63,7 +79,7 @@ export const PendingSessions = () => {
           </button>
         </div>
       ) : pendingSlots.length === 0 ? (
-        <p className={styles.muted}>No shared sessions waiting for you.</p>
+        <p className={styles.muted}>No flights waiting for you.</p>
       ) : (
         <ul className={styles.rows}>
           {pendingSlots.map((slot) => {
@@ -74,9 +90,7 @@ export const PendingSessions = () => {
               <li key={slot.id} className={styles.row}>
                 <div className={styles.text}>
                   <span className={styles.rowTitle}>{label}</span>
-                  <span className={styles.muted}>
-                    Shared · {slot.minutes} min
-                  </span>
+                  <span className={styles.muted}>{describeSlot(slot)}</span>
                 </div>
                 <div className={styles.actions}>
                   <button

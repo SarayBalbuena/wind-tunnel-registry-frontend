@@ -86,8 +86,11 @@ export const handlers = [
     return HttpResponse.json(SYNC_SETTINGS_MOCK, { status: 200 });
   }),
   http.put(`${API_URL}/sync/settings`, async ({ request }) => {
-    const { names } = (await request.json()) as { names: string[] };
-    return HttpResponse.json({ ...SYNC_SETTINGS_MOCK, names }, { status: 200 });
+    const payload = (await request.json()) as Record<string, unknown>;
+    return HttpResponse.json(
+      { ...SYNC_SETTINGS_MOCK, ...payload },
+      { status: 200 },
+    );
   }),
   http.get(`${API_URL}/sync/pending`, () => {
     return HttpResponse.json(PENDING_SLOTS_MOCK, { status: 200 });

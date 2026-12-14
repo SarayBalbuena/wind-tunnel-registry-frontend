@@ -1,9 +1,10 @@
 import { fireEvent, within } from '@testing-library/react';
 import { server } from '@tests/mocks/server.ts';
+import { SYNC_SETTINGS_MOCK } from '@tests/mocks/sync/syncMock.ts';
 import { render, screen, waitFor } from '@tests/testing.tsx';
 import { HttpResponse, http } from 'msw';
 import { describe, expect, it, vi } from 'vitest';
-import { toggleName } from './SyncSettings.helpers.ts';
+import { previewNames, toggleName } from './SyncSettings.helpers.ts';
 import { SyncSettingsDialog } from './SyncSettingsDialog.tsx';
 
 const openDialog = (onOpenChange = vi.fn()) => {
@@ -11,78 +12,172 @@ const openDialog = (onOpenChange = vi.fn()) => {
   return onOpenChange;
 };
 
-/** The saved names arrive asynchronously; wait for them before clicking. */
-const findLoadedChecks = async () => {
+const useSettings = (over: Partial<typeof SYNC_SETTINGS_MOCK>) =>
+  server.use(
+    http.get(`${API_URL}/sync/settings`, () =>
+      HttpResponse.json({ ...SYNC_SETTINGS_MOCK, ...over }),
+    ),
+  );
+
+/** Captures what the dialog saves. */
+const captureSave = () => {
+  const saved: { body?: Record<string, unknown> } = {};
+  server.use(
+    http.put(`${API_URL}/sync/settings`, async ({ request }) => {
+      saved.body = (await request.json()) as Record<string, unknown>;
+      return HttpResponse.json({ ...SYNC_SETTINGS_MOCK, ...saved.body });
+    }),
+  );
+  return saved;
+};
+
+/** The saved settings arrive asynchronously; wait for them before clicking. */
+const findLoaded = async () => {
   const dialog = await screen.findByRole('dialog');
-  const full = await within(dialog).findByRole('checkbox', {
-    name: 'Saray Balbuena',
+  const first = await within(dialog).findByRole('checkbox', {
+    name: 'Alex',
   });
-  const first = within(dialog).getByRole('checkbox', { name: 'Saray' });
   await waitFor(() => expect(first).toBeChecked());
-  return { full, first };
+  return within(dialog);
 };
 
 describe('SyncSettingsDialog', () => {
-  describe('when it opens', () => {
-    it('should offer only the names of the account, with the saved ones ticked', async () => {
+  describe('when the account provides the whole name', () => {
+    it('should show first name and surname locked', async () => {
       openDialog();
+      const dialog = await findLoaded();
 
-      const { full, first } = await findLoadedChecks();
+      expect(
+        dialog.getByRole('textbox', { name: 'First name' }),
+      ).toBeDisabled();
+      expect(
+        dialog.getByRole('textbox', { name: 'Surname(s)' }),
+      ).toBeDisabled();
+      expect(dialog.getByRole('textbox', { name: 'First name' })).toHaveValue(
+        'Alex',
+      );
+      expect(dialog.getAllByText('From your account')).toHaveLength(2);
+    });
 
-      expect(first).toBeChecked();
+    it('should offer only the names of the account, explaining each one', async () => {
+      openDialog();
+      const dialog = await findLoaded();
+
+      const full = dialog.getByRole('checkbox', { name: 'Alex Rivera' });
+      const first = dialog.getByRole('checkbox', { name: 'Alex' });
       expect(full).not.toBeChecked();
-      expect(screen.getAllByRole('checkbox')).toHaveLength(2);
-      // No free text: nobody can type someone else's name
-      expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+      expect(full).toHaveAccessibleDescription('Full name');
+      expect(first).toBeChecked();
+      expect(first).toHaveAccessibleDescription('First name only');
+    });
+
+    it('should not send the locked fields when saving', async () => {
+      const saved = captureSave();
+      openDialog();
+      await findLoaded();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+      await waitFor(() =>
+        expect(saved.body).toEqual({ names: ['Alex'], trustFirstName: false }),
+      );
     });
   });
 
-  describe('when saving the names', () => {
-    it('should send the ticked names and close', async () => {
-      let saved: string[] | undefined;
-      server.use(
-        http.put(`${API_URL}/sync/settings`, async ({ request }) => {
-          saved = ((await request.json()) as { names: string[] }).names;
-          return HttpResponse.json({
-            available: true,
-            allowedNames: ['Saray Balbuena', 'Saray'],
-            names: saved,
-          });
-        }),
-      );
-      const onOpenChange = openDialog();
+  describe('when the account has no surname', () => {
+    it('should let the user add it and look for it, always asking first', async () => {
+      useSettings({
+        lastName: '',
+        lastNameEditable: true,
+        allowedNames: [{ name: 'Alex', kind: 'FIRST', verified: true }],
+      });
+      const saved = captureSave();
+      openDialog();
+      const dialog = await findLoaded();
 
-      const { full } = await findLoadedChecks();
-      fireEvent.click(full);
-      await waitFor(() => expect(full).toBeChecked());
+      const surname = dialog.getByRole('textbox', { name: 'Surname(s)' });
+      expect(surname).toBeEnabled();
+      fireEvent.change(surname, { target: { value: 'Rivera' } });
+
+      const withSurname = await dialog.findByRole('checkbox', {
+        name: 'Alex Rivera',
+      });
+      expect(withSurname).toHaveAccessibleDescription(
+        'From the surname you added · always asks first',
+      );
+      fireEvent.click(withSurname);
+      await waitFor(() => expect(withSurname).toBeChecked());
       fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 
-      await waitFor(() => expect(saved).toEqual(['Saray Balbuena', 'Saray']));
+      await waitFor(() =>
+        expect(saved.body).toEqual({
+          lastName: 'Rivera',
+          names: ['Alex', 'Alex Rivera'],
+          trustFirstName: false,
+        }),
+      );
+    });
+
+    it('should refuse a surname with numbers or symbols', async () => {
+      useSettings({ lastName: '', lastNameEditable: true });
+      openDialog();
+      const dialog = await findLoaded();
+
+      fireEvent.change(dialog.getByRole('textbox', { name: 'Surname(s)' }), {
+        target: { value: 'R1vera' },
+      });
+
+      expect(await dialog.findByText('Use letters only')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+    });
+  });
+
+  describe('when choosing to trust the first name', () => {
+    it('should save the choice', async () => {
+      const saved = captureSave();
+      openDialog();
+      const dialog = await findLoaded();
+
+      const trust = dialog.getByRole('checkbox', {
+        name: 'Import flights that only show my first name',
+      });
+      expect(trust).not.toBeChecked();
+      fireEvent.click(trust);
+      await waitFor(() => expect(trust).toBeChecked());
+      fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+      await waitFor(() =>
+        expect(saved.body).toMatchObject({ trustFirstName: true }),
+      );
+    });
+  });
+
+  describe('when saving', () => {
+    it('should close once saved', async () => {
+      captureSave();
+      const onOpenChange = openDialog();
+      await findLoaded();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
       await waitFor(() =>
         expect(onOpenChange).toHaveBeenCalledWith({ open: false }),
       );
     });
 
     it('should send an empty list to pause the sync', async () => {
-      let saved: string[] | undefined;
-      server.use(
-        http.put(`${API_URL}/sync/settings`, async ({ request }) => {
-          saved = ((await request.json()) as { names: string[] }).names;
-          return HttpResponse.json({
-            available: true,
-            allowedNames: ['Saray Balbuena', 'Saray'],
-            names: [],
-          });
-        }),
-      );
+      const saved = captureSave();
       openDialog();
+      const dialog = await findLoaded();
 
-      const { first } = await findLoadedChecks();
+      const first = dialog.getByRole('checkbox', {
+        name: 'Alex',
+      });
       fireEvent.click(first);
       await waitFor(() => expect(first).not.toBeChecked());
       fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 
-      await waitFor(() => expect(saved).toEqual([]));
+      await waitFor(() => expect(saved.body).toMatchObject({ names: [] }));
     });
 
     it('should keep the dialog open when saving fails', async () => {
@@ -94,8 +189,8 @@ describe('SyncSettingsDialog', () => {
         }),
       );
       const onOpenChange = openDialog();
+      await findLoaded();
 
-      await findLoadedChecks();
       fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 
       await waitFor(() => expect(attempts).toBe(1));
@@ -106,41 +201,42 @@ describe('SyncSettingsDialog', () => {
       expect(onOpenChange).not.toHaveBeenCalled();
     });
   });
-
-  describe('when the account name has no usable letters', () => {
-    it('should say there is nothing to look for', async () => {
-      server.use(
-        http.get(`${API_URL}/sync/settings`, () =>
-          HttpResponse.json({ available: true, allowedNames: [], names: [] }),
-        ),
-      );
-      openDialog();
-
-      expect(
-        await screen.findByText(/has no usable letters/),
-      ).toBeInTheDocument();
-      expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
-    });
-  });
 });
 
-describe('toggleName', () => {
-  const allowed = ['Saray Balbuena', 'Saray'];
+describe('SyncSettings helpers', () => {
+  const verified = SYNC_SETTINGS_MOCK.allowedNames;
 
-  it('should add a name keeping the account order', () => {
-    expect(toggleName(allowed, ['Saray'], 'Saray Balbuena')).toEqual([
-      'Saray Balbuena',
-      'Saray',
+  it('should add the names a typed surname allows, unverified', () => {
+    expect(
+      previewNames(
+        [{ name: 'Alex', kind: 'FIRST', verified: true }],
+        'Alex',
+        'Rivera Gómez',
+      ),
+    ).toEqual([
+      { name: 'Alex', kind: 'FIRST', verified: true },
+      { name: 'Alex Rivera Gómez', kind: 'FULL', verified: false },
+      { name: 'Alex Rivera', kind: 'FULL', verified: false },
     ]);
   });
 
-  it('should remove a ticked name', () => {
-    expect(toggleName(allowed, ['Saray Balbuena', 'Saray'], 'Saray')).toEqual([
-      'Saray Balbuena',
-    ]);
+  it('should keep only the verified names without a surname', () => {
+    expect(previewNames(verified, 'Alex', '')).toEqual(verified);
   });
 
-  it('should ignore names the account does not offer', () => {
-    expect(toggleName(allowed, ['Saray'], 'Pol Albert')).toEqual(['Saray']);
+  it('should not duplicate names the account already verifies', () => {
+    expect(previewNames(verified, 'Alex', 'Rivera')).toEqual(verified);
+  });
+
+  it('should toggle a name keeping the account order', () => {
+    const allowed = ['Alex Rivera', 'Alex'];
+    expect(toggleName(allowed, ['Alex'], 'Alex Rivera')).toEqual([
+      'Alex Rivera',
+      'Alex',
+    ]);
+    expect(toggleName(allowed, ['Alex Rivera', 'Alex'], 'Alex')).toEqual([
+      'Alex Rivera',
+    ]);
+    expect(toggleName(allowed, ['Alex'], 'Sam Torres')).toEqual(['Alex']);
   });
 });
