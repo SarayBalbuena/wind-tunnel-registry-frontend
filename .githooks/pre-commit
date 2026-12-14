@@ -1,0 +1,23 @@
+#!/bin/sh
+# Formats and fixes the staged files with Biome, then stages the result.
+# Enabled by `pnpm install` (see the "prepare" script). Skip once with
+# `git commit --no-verify`.
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$staged" ] && exit 0
+
+# A file with changes both staged and unstaged would get fully staged below
+partial=$(git diff --name-only | grep -Fx "$staged" || true)
+if [ -n "$partial" ]; then
+  echo "pre-commit: these files have unstaged changes too, skipping format:" >&2
+  echo "$partial" >&2
+  exit 0
+fi
+
+pnpm exec biome check --write --staged --no-errors-on-unmatched || {
+  echo "pre-commit: Biome found errors it cannot fix. Fix them and commit again." >&2
+  exit 1
+}
+
+# Pick up what Biome rewrote (only files that were already staged)
+git diff --cached --name-only -z --diff-filter=ACMR | xargs -0 git add --

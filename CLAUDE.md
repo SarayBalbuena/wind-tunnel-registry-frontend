@@ -68,6 +68,7 @@ Deeper docs:
 ## Claude tooling in this repo
 
 - Skills (`.claude/skills/`): `new-component`, `new-api-resource`, `new-page`, `testing`, `verify-code` (run before create/refactor and before every PR), `create-pull-request`, `consolidate-dependabot`, plus Bluebox skills.
+- Git hook (`.githooks/pre-commit`, enabled by `pnpm install` through the `prepare` script): runs `biome check --write --staged` and re-stages the result, so commits are always formatted. Skip once with `--no-verify`.
 - Hooks (`.claude/settings.json`): `PostToolUse` on `Edit|Write` runs `biome check --write` on the edited file (format, safe fixes, import order). It does not replace `verify-code` (build + tests).
 - Agents (`.claude/agents/`): `feature-builder`, `test-writer`, `code-reviewer`, `ui-stylist`.
 
