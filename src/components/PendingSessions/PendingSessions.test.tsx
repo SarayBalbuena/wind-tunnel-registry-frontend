@@ -104,11 +104,15 @@ describe('PendingSessions', () => {
     });
   });
 
-  describe('when the sync is not enabled for the user', () => {
+  describe('when the server cannot read the schedule', () => {
     it('should render nothing', async () => {
       server.use(
         http.get(`${API_URL}/sync/settings`, () =>
-          HttpResponse.json({ enabled: false, names: [] }),
+          HttpResponse.json({
+            available: false,
+            allowedNames: ['Saray'],
+            names: [],
+          }),
         ),
       );
       render(<PendingSessions />);
@@ -124,19 +128,44 @@ describe('PendingSessions', () => {
     });
   });
 
-  describe('when the user has not set any names', () => {
-    it('should ask for them and disable the sync', async () => {
+  describe('when the user has not chosen a name yet', () => {
+    it('should invite them to choose one and disable the sync', async () => {
       server.use(
         http.get(`${API_URL}/sync/settings`, () =>
-          HttpResponse.json({ enabled: true, names: [] }),
+          HttpResponse.json({
+            available: true,
+            allowedNames: ['Saray Balbuena', 'Saray'],
+            names: [],
+          }),
         ),
       );
       render(<PendingSessions />);
 
       expect(
-        await screen.findByText(/Add the names you appear under/),
+        await screen.findByText(/Choose the name you appear under/),
       ).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Sync now' })).toBeDisabled();
+    });
+
+    it('should open the names dialog from the card', async () => {
+      server.use(
+        http.get(`${API_URL}/sync/settings`, () =>
+          HttpResponse.json({
+            available: true,
+            allowedNames: ['Saray Balbuena', 'Saray'],
+            names: [],
+          }),
+        ),
+      );
+      render(<PendingSessions />);
+
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Choose my name' }),
+      );
+
+      expect(
+        await screen.findByRole('checkbox', { name: 'Saray Balbuena' }),
+      ).toBeInTheDocument();
     });
   });
 

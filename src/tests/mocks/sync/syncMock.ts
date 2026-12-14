@@ -27,6 +27,7 @@ export const SYNC_RESULT_MOCK: SyncResult = {
 };
 
 export const SYNC_SETTINGS_MOCK: SyncSettings = {
-  enabled: true,
-  names: ['Saray', 'Saray Balbuena'],
+  available: true,
+  allowedNames: ['Saray Balbuena', 'Saray'],
+  names: ['Saray'],
 };

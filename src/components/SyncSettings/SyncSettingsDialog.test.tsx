@@ -3,11 +3,7 @@ import { server } from '@tests/mocks/server.ts';
 import { render, screen, waitFor } from '@tests/testing.tsx';
 import { HttpResponse, http } from 'msw';
 import { describe, expect, it, vi } from 'vitest';
-import {
-  formatNames,
-  parseNames,
-  validateNames,
-} from './SyncSettings.helpers.ts';
+import { toggleName } from './SyncSettings.helpers.ts';
 import { SyncSettingsDialog } from './SyncSettingsDialog.tsx';
 
 const openDialog = (onOpenChange = vi.fn()) => {
@@ -15,68 +11,78 @@ const openDialog = (onOpenChange = vi.fn()) => {
   return onOpenChange;
 };
 
-/** The saved names arrive asynchronously; wait for them before typing. */
-const findLoadedInput = async () => {
-  const input = await screen.findByRole('textbox');
-  await waitFor(() => expect(input).toHaveValue('Saray, Saray Balbuena'));
-  return input;
+/** The saved names arrive asynchronously; wait for them before clicking. */
+const findLoadedChecks = async () => {
+  const dialog = await screen.findByRole('dialog');
+  const full = await within(dialog).findByRole('checkbox', {
+    name: 'Saray Balbuena',
+  });
+  const first = within(dialog).getByRole('checkbox', { name: 'Saray' });
+  await waitFor(() => expect(first).toBeChecked());
+  return { full, first };
 };
 
 describe('SyncSettingsDialog', () => {
   describe('when it opens', () => {
-    it('should show the saved names', async () => {
+    it('should offer only the names of the account, with the saved ones ticked', async () => {
       openDialog();
 
-      const dialog = await screen.findByRole('dialog');
-      await waitFor(() =>
-        expect(within(dialog).getByRole('textbox')).toHaveValue(
-          'Saray, Saray Balbuena',
-        ),
-      );
+      const { full, first } = await findLoadedChecks();
+
+      expect(first).toBeChecked();
+      expect(full).not.toBeChecked();
+      expect(screen.getAllByRole('checkbox')).toHaveLength(2);
+      // No free text: nobody can type someone else's name
+      expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
     });
   });
 
   describe('when saving the names', () => {
-    it('should send them tidied up and close', async () => {
+    it('should send the ticked names and close', async () => {
       let saved: string[] | undefined;
       server.use(
         http.put(`${API_URL}/sync/settings`, async ({ request }) => {
           saved = ((await request.json()) as { names: string[] }).names;
-          return HttpResponse.json({ enabled: true, names: saved });
+          return HttpResponse.json({
+            available: true,
+            allowedNames: ['Saray Balbuena', 'Saray'],
+            names: saved,
+          });
         }),
       );
       const onOpenChange = openDialog();
 
-      const input = await findLoadedInput();
-      fireEvent.change(input, {
-        target: { value: ' Saray ,  saray, Pol  Ruiz' },
-      });
+      const { full } = await findLoadedChecks();
+      fireEvent.click(full);
+      await waitFor(() => expect(full).toBeChecked());
       fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 
-      await waitFor(() => expect(saved).toEqual(['Saray', 'Pol Ruiz']));
+      await waitFor(() => expect(saved).toEqual(['Saray Balbuena', 'Saray']));
       await waitFor(() =>
         expect(onOpenChange).toHaveBeenCalledWith({ open: false }),
       );
     });
 
-    it('should not save a name that is too short', async () => {
-      let called = false;
+    it('should send an empty list to pause the sync', async () => {
+      let saved: string[] | undefined;
       server.use(
-        http.put(`${API_URL}/sync/settings`, () => {
-          called = true;
-          return HttpResponse.json({ enabled: true, names: [] });
+        http.put(`${API_URL}/sync/settings`, async ({ request }) => {
+          saved = ((await request.json()) as { names: string[] }).names;
+          return HttpResponse.json({
+            available: true,
+            allowedNames: ['Saray Balbuena', 'Saray'],
+            names: [],
+          });
         }),
       );
       openDialog();
 
-      const input = await findLoadedInput();
-      fireEvent.change(input, { target: { value: 'S' } });
+      const { first } = await findLoadedChecks();
+      fireEvent.click(first);
+      await waitFor(() => expect(first).not.toBeChecked());
       fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 
-      expect(
-        await screen.findByText('Each name needs at least 2 characters'),
-      ).toBeInTheDocument();
-      expect(called).toBe(false);
+      await waitFor(() => expect(saved).toEqual([]));
     });
 
     it('should keep the dialog open when saving fails', async () => {
@@ -84,13 +90,12 @@ describe('SyncSettingsDialog', () => {
       server.use(
         http.put(`${API_URL}/sync/settings`, () => {
           attempts += 1;
-          return HttpResponse.json({ message: 'Forbidden' }, { status: 403 });
+          return HttpResponse.json({ message: 'Nope' }, { status: 400 });
         }),
       );
       const onOpenChange = openDialog();
 
-      const input = await findLoadedInput();
-      fireEvent.change(input, { target: { value: 'Saray' } });
+      await findLoadedChecks();
       fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 
       await waitFor(() => expect(attempts).toBe(1));
@@ -101,28 +106,41 @@ describe('SyncSettingsDialog', () => {
       expect(onOpenChange).not.toHaveBeenCalled();
     });
   });
+
+  describe('when the account name has no usable letters', () => {
+    it('should say there is nothing to look for', async () => {
+      server.use(
+        http.get(`${API_URL}/sync/settings`, () =>
+          HttpResponse.json({ available: true, allowedNames: [], names: [] }),
+        ),
+      );
+      openDialog();
+
+      expect(
+        await screen.findByText(/has no usable letters/),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+    });
+  });
 });
 
-describe('SyncSettings helpers', () => {
-  it('should split, tidy and de-duplicate names', () => {
-    expect(parseNames(' Ana  Lopez, ana lopez ,, Pol ')).toEqual([
-      'Ana Lopez',
-      'Pol',
+describe('toggleName', () => {
+  const allowed = ['Saray Balbuena', 'Saray'];
+
+  it('should add a name keeping the account order', () => {
+    expect(toggleName(allowed, ['Saray'], 'Saray Balbuena')).toEqual([
+      'Saray Balbuena',
+      'Saray',
     ]);
   });
 
-  it('should round-trip names through the text field', () => {
-    expect(parseNames(formatNames(['Saray', 'Saray Balbuena']))).toEqual([
-      'Saray',
+  it('should remove a ticked name', () => {
+    expect(toggleName(allowed, ['Saray Balbuena', 'Saray'], 'Saray')).toEqual([
       'Saray Balbuena',
     ]);
   });
 
-  it('should accept an empty list to pause the sync', () => {
-    expect(validateNames('')).toBe(true);
-  });
-
-  it('should reject more than five names', () => {
-    expect(validateNames('aa,bb,cc,dd,ee,ff')).toBe('Use at most 5 names');
+  it('should ignore names the account does not offer', () => {
+    expect(toggleName(allowed, ['Saray'], 'Pol Albert')).toEqual(['Saray']);
   });
 });

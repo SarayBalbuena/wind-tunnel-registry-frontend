@@ -23,7 +23,7 @@ export const MenuActions = ({ onOpenSyncSettings }: MenuActionsProps) => {
         <Text>Import / export</Text>
       </MenuItem>
 
-      {settings?.enabled && (
+      {settings?.available && (
         <MenuItem value="sync" onClick={onOpenSyncSettings}>
           <LuCalendarSync />
           <Text>Schedule sync</Text>

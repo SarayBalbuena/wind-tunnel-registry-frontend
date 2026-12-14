@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { Field, Input, Text, VStack } from '@chakra-ui/react';
+import { useEffect, useState } from 'react';
+import { Checkbox, Text, VStack } from '@chakra-ui/react';
 import {
   entryDialogBackdropStyles,
   entryDialogCancelButtonStyles,
@@ -7,47 +7,40 @@ import {
   entryDialogFooterStyles,
   entryDialogHeaderStyles,
   entryDialogSubmitButtonStyles,
-  entryFieldStyles,
 } from '@components/Entries/EntryFormDialog/EntryFormDialog.styles.ts';
 import { FormDialog } from '@components/ui/form-dialog.tsx';
 import { toaster } from '@components/ui/toaster.tsx';
 import { useSyncSettings } from '@hooks/useSyncSettings/useSyncSettings.ts';
-import { useForm } from 'react-hook-form';
-import {
-  formatNames,
-  parseNames,
-  SYNC_SETTINGS_FORM_ID,
-  validateNames,
-} from './SyncSettings.helpers.ts';
+import { SYNC_SETTINGS_FORM_ID, toggleName } from './SyncSettings.helpers.ts';
 
 interface SyncSettingsDialogProps {
   open: boolean;
   onOpenChange: (details: { open: boolean }) => void;
 }
 
-/** Where the user says which names they appear under on the tunnel schedule. */
+/**
+ * Where the user picks which of their own names to look for on the tunnel
+ * schedule. The choices come from the account name, so nobody can look for
+ * someone else's flights.
+ */
 export const SyncSettingsDialog = ({
   open,
   onOpenChange,
 }: SyncSettingsDialogProps) => {
   const { settings, saveNames } = useSyncSettings();
-  const {
-    register,
-    setValue,
-    clearErrors,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<{ names: string }>({ defaultValues: { names: '' } });
+  const allowedNames = settings?.allowedNames ?? [];
+  const [selected, setSelected] = useState<string[]>([]);
+  const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
-    if (!open) return;
-    setValue('names', formatNames(settings?.names ?? []));
-    clearErrors();
-  }, [open, settings, setValue, clearErrors]);
+    if (open) setSelected(settings?.names ?? []);
+  }, [open, settings]);
 
-  const submit = handleSubmit(async ({ names }) => {
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setIsSaving(true);
     try {
-      await saveNames(parseNames(names));
+      await saveNames(selected);
       onOpenChange({ open: false });
       toaster.create({
         type: 'success',
@@ -61,8 +54,10 @@ export const SyncSettingsDialog = ({
         title: 'Could not save the names',
         closable: true,
       });
+    } finally {
+      setIsSaving(false);
     }
-  });
+  };
 
   return (
     <FormDialog
@@ -72,7 +67,7 @@ export const SyncSettingsDialog = ({
       title="Schedule sync"
       submitText="Save"
       cancelText="Cancel"
-      isLoading={isSubmitting}
+      isLoading={isSaving}
       isSubmitDisabled={false}
       submitFormId={SYNC_SETTINGS_FORM_ID}
       backdropProps={entryDialogBackdropStyles}
@@ -85,25 +80,39 @@ export const SyncSettingsDialog = ({
       <form id={SYNC_SETTINGS_FORM_ID} onSubmit={submit}>
         <VStack gap="4" align="stretch">
           <Text color="fg.muted" fontSize="sm">
-            Flights are imported when one of these names is on the tunnel
-            schedule.
+            Your flights are imported when one of these names is on the tunnel
+            schedule. They come from your account name, so you can only look for
+            your own flights.
           </Text>
 
-          <Field.Root invalid={!!errors.names}>
-            <Field.Label>Names on the schedule</Field.Label>
-            <Input
-              placeholder="Saray, Saray Balbuena"
-              autoComplete="off"
-              {...entryFieldStyles}
-              {...register('names', { validate: validateNames })}
-            />
-            <Field.HelperText>
-              Separate them with commas. Leave it empty to pause the sync.
-            </Field.HelperText>
-            {errors.names && (
-              <Field.ErrorText>{errors.names.message}</Field.ErrorText>
-            )}
-          </Field.Root>
+          {allowedNames.length === 0 ? (
+            <Text fontSize="sm">
+              Your account name has no usable letters, so there is nothing to
+              look for.
+            </Text>
+          ) : (
+            <VStack gap="3" align="stretch" role="group" aria-label="Names">
+              {allowedNames.map((name) => (
+                <Checkbox.Root
+                  key={name}
+                  checked={selected.includes(name)}
+                  onCheckedChange={() =>
+                    setSelected((current) =>
+                      toggleName(allowedNames, current, name),
+                    )
+                  }
+                >
+                  <Checkbox.HiddenInput />
+                  <Checkbox.Control />
+                  <Checkbox.Label>{name}</Checkbox.Label>
+                </Checkbox.Root>
+              ))}
+            </VStack>
+          )}
+
+          <Text color="fg.muted" fontSize="xs">
+            Leave all unticked to pause the sync.
+          </Text>
         </VStack>
       </form>
     </FormDialog>

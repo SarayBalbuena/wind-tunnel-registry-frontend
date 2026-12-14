@@ -25,9 +25,12 @@ export interface SyncResult {
   failedDays: string[];
 }
 
-/** Per-user schedule sync settings. `enabled` is switched on by an operator. */
+/** Per-user schedule sync settings. */
 export interface SyncSettings {
-  enabled: boolean;
-  /** Names the user appears under on the tunnel schedule. */
+  /** The server can read the tunnel schedule right now. */
+  available: boolean;
+  /** Names the account may use, derived from the account name. Nothing else is accepted. */
+  allowedNames: string[];
+  /** Names currently used to find the user's flights. */
   names: string[];
 }

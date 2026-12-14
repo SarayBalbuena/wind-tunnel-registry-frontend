@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { SyncSettingsDialog } from '@components/SyncSettings/SyncSettingsDialog';
 import { usePendingSlots } from '@hooks/usePendingSlots/usePendingSlots';
 import { useSyncActions } from '@hooks/useSyncActions/useSyncActions';
 import { useSyncSettings } from '@hooks/useSyncSettings/useSyncSettings';
@@ -7,8 +9,7 @@ import styles from './PendingSessions.module.css';
 /**
  * Shared sessions found on the tunnel schedule. They are only proposed: the
  * user confirms the ones they flew. Renders nothing when the sync API is not
- * available or is not enabled for the user, so the summary never shows a
- * broken or useless card.
+ * available, so the summary never shows a broken or useless card.
  */
 export const PendingSessions = () => {
   const {
@@ -16,6 +17,7 @@ export const PendingSessions = () => {
     isLoading: isSettingsLoading,
     error: settingsError,
   } = useSyncSettings();
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const { pendingSlots, isLoading, error } = usePendingSlots();
   const {
     confirm,
@@ -27,7 +29,7 @@ export const PendingSessions = () => {
     error: actionError,
   } = useSyncActions();
 
-  if (isSettingsLoading || settingsError || !settings?.enabled) return null;
+  if (isSettingsLoading || settingsError || !settings?.available) return null;
   if (isLoading || error || !pendingSlots) return null;
 
   const hasNames = settings.names.length > 0;
@@ -47,10 +49,19 @@ export const PendingSessions = () => {
       </header>
 
       {!hasNames ? (
-        <p className={styles.muted}>
-          Add the names you appear under on the schedule (user menu → Schedule
-          sync) to start importing your flights.
-        </p>
+        <div className={styles.setup}>
+          <p className={styles.muted}>
+            Choose the name you appear under on the tunnel schedule to start
+            importing your flights.
+          </p>
+          <button
+            type="button"
+            className={styles.primary}
+            onClick={() => setIsSettingsOpen(true)}
+          >
+            Choose my name
+          </button>
+        </div>
       ) : pendingSlots.length === 0 ? (
         <p className={styles.muted}>No shared sessions waiting for you.</p>
       ) : (
@@ -103,6 +114,10 @@ export const PendingSessions = () => {
           {describeSync(lastResult)}
         </p>
       )}
+      <SyncSettingsDialog
+        open={isSettingsOpen}
+        onOpenChange={({ open }) => setIsSettingsOpen(open)}
+      />
     </section>
   );
 };
