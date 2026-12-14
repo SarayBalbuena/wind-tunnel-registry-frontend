@@ -8,6 +8,7 @@ const TYPE_PARAM = 'type';
 const DATE_PARAM = 'date';
 const SEARCH_PARAM = 'q';
 const SORT_PARAM = 'sort';
+const UNPAID_PARAM = 'unpaid';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -27,6 +28,8 @@ export const useEntriesFilters = () => {
   const dateFilter = DATE_PATTERN.test(dateParam) ? dateParam : '';
 
   const search = searchParams.get(SEARCH_PARAM) ?? '';
+
+  const unpaidOnly = searchParams.get(UNPAID_PARAM) === '1';
 
   const sortParam = searchParams.get(SORT_PARAM);
   const sort: EntriesSort =
@@ -51,12 +54,18 @@ export const useEntriesFilters = () => {
     dateFilter,
     search,
     sort,
+    unpaidOnly,
     hasActiveFilters:
-      typeFilter !== 'ALL' || dateFilter !== '' || search.trim() !== '',
+      typeFilter !== 'ALL' ||
+      dateFilter !== '' ||
+      search.trim() !== '' ||
+      unpaidOnly,
     setTypeFilter: (type: EntryTypeFilter) =>
       update({ [TYPE_PARAM]: type === 'ALL' ? undefined : type }),
     setDateFilter: (date: string) => update({ [DATE_PARAM]: date }),
     setSearch: (value: string) => update({ [SEARCH_PARAM]: value }),
+    setUnpaidOnly: (value: boolean) =>
+      update({ [UNPAID_PARAM]: value ? '1' : undefined }),
     setSort: (value: EntriesSort) =>
       update({ [SORT_PARAM]: value === 'newest' ? undefined : value }),
     clearFilters: () =>
@@ -64,6 +73,7 @@ export const useEntriesFilters = () => {
         [TYPE_PARAM]: undefined,
         [DATE_PARAM]: undefined,
         [SEARCH_PARAM]: undefined,
+        [UNPAID_PARAM]: undefined,
       }),
   };
 };

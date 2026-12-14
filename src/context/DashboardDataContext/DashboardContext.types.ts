@@ -3,12 +3,19 @@ import {
   type EntriesResponse,
   type UpdateEntryPayload,
 } from '@services/entriesService/entries.service.types.ts';
-import { type MappedFlightDetailsResponse } from '@services/reportsService/reports.service.types.ts';
+import {
+  type MappedFlightDetailsResponse,
+  type PaymentStatusResponse,
+} from '@services/reportsService/reports.service.types.ts';
 
 export interface DashboardDataContextType {
   reports: MappedFlightDetailsResponse | undefined;
   isReportsLoading: boolean;
   reportsError: unknown;
+  paymentStatus: PaymentStatusResponse | undefined;
+  isPaymentStatusLoading: boolean;
+  paymentStatusError: unknown;
+  refetchPaymentStatus: () => Promise<unknown>;
   entries: EntriesResponse | undefined;
   isEntriesLoading: boolean;
   entriesError: unknown;

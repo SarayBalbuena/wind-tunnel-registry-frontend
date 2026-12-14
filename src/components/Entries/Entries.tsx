@@ -1,13 +1,12 @@
 import {
   buildEntryGroups,
   filterEntriesByNote,
+  filterUnpaidEntries,
   formatEntryDate,
   formatMinutes,
   UNDO_DURATION_MS,
 } from '@components/Entries/Entries.helpers.ts';
 import { EntriesCard } from '@components/Entries/EntriesCard/EntriesCard.tsx';
-import { EntriesCsvActions } from '@components/Entries/EntriesCsvActions/EntriesCsvActions.tsx';
-import { EntriesCsvHelp } from '@components/Entries/EntriesCsvActions/EntriesCsvHelp.tsx';
 import { EntriesFilters } from '@components/Entries/EntriesFilters/EntriesFilters.tsx';
 import { EntriesList } from '@components/Entries/EntriesList/EntriesList.tsx';
 import { EntriesMonth } from '@components/Entries/EntriesMonth/EntriesMonth.tsx';
@@ -30,11 +29,13 @@ export const Entries = () => {
     dateFilter,
     search,
     sort,
+    unpaidOnly,
     hasActiveFilters,
     setTypeFilter,
     setDateFilter,
     setSearch,
     setSort,
+    setUnpaidOnly,
     clearFilters,
   } = useEntriesFilters();
 
@@ -66,19 +67,18 @@ export const Entries = () => {
     return <EntriesSkeleton />;
   }
 
-  const actions = <EntriesCsvActions />;
-  const help = <EntriesCsvHelp />;
-
   const toolbar = (
     <EntriesFilters
       typeFilter={typeFilter}
       dateFilter={dateFilter}
       search={search}
       sort={sort}
+      unpaidOnly={unpaidOnly}
       hasActiveFilters={hasActiveFilters}
       onTypeChange={setTypeFilter}
       onDateChange={setDateFilter}
       onSearchChange={setSearch}
+      onUnpaidChange={setUnpaidOnly}
       onSortChange={setSort}
       onClear={clearFilters}
     />
@@ -86,20 +86,20 @@ export const Entries = () => {
 
   if (entriesError && !entries) {
     return (
-      <EntriesList toolbar={toolbar} actions={actions} help={help}>
+      <EntriesList toolbar={toolbar}>
         <EntriesState variant="error" onAction={() => refetchEntries()} />
       </EntriesList>
     );
   }
 
   const groups = buildEntryGroups(
-    filterEntriesByNote(entries ?? [], search),
+    filterUnpaidEntries(filterEntriesByNote(entries ?? [], search), unpaidOnly),
     sort,
   );
 
   if (!groups.length) {
     return (
-      <EntriesList toolbar={toolbar} actions={actions} help={help}>
+      <EntriesList toolbar={toolbar}>
         {hasActiveFilters ? (
           <EntriesState variant="noMatch" onAction={clearFilters} />
         ) : (
@@ -110,7 +110,7 @@ export const Entries = () => {
   }
 
   return (
-    <EntriesList toolbar={toolbar} actions={actions} help={help}>
+    <EntriesList toolbar={toolbar}>
       {groups.map((group) => (
         <EntriesMonth
           key={group.key}
@@ -126,6 +126,7 @@ export const Entries = () => {
 
               <EntriesCard.Content>
                 <EntriesCard.Minutes minutes={entry.minutes} />
+                <EntriesCard.Payment coverage={entry.coverage} />
                 <EntriesCard.Actions
                   onEdit={() => openEditEntryModal(entry)}
                   onDelete={() => handleDelete(entry)}

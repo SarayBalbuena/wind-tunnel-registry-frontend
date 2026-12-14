@@ -3,6 +3,7 @@ import { apiFetch } from '@services/utils/apiFetch';
 import {
   type FlightDetailsResponse,
   type MappedFlightDetailsResponse,
+  type PaymentStatusResponse,
 } from './reports.service.types.ts';
 
 export const getFlightDetails = async (
@@ -18,3 +19,6 @@ export const getFlightDetails = async (
     ...getMappedReportsData(response.totalMinutes, response.flightDetails),
   };
 };
+
+export const getPaymentStatus = async (): Promise<PaymentStatusResponse> =>
+  apiFetch('/reports/payments');

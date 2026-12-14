@@ -1,0 +1,139 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: var(--chakra-radii-card);
+  background: var(--chakra-colors-surface-card);
+  border: 1px solid var(--chakra-colors-surface-border);
+  box-shadow: var(--chakra-shadows-card);
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--chakra-colors-fg);
+}
+
+.muted {
+  margin: 0;
+  font-size: 13px;
+  color: var(--chakra-colors-fg-subtle);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ring {
+  --covered: 0%;
+
+  flex: none;
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(
+    var(--chakra-colors-green-500) 0 var(--covered),
+    var(--chakra-colors-orange-400) var(--covered) 100%
+  );
+}
+
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: var(--chakra-colors-surface-card);
+}
+
+.ringValue {
+  position: relative;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--chakra-colors-fg);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.rowTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--chakra-colors-fg);
+}
+
+.summary {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ok {
+  color: var(--chakra-colors-green-700);
+}
+
+.owed {
+  color: var(--chakra-colors-red-700);
+}
+
+.unknown {
+  color: var(--chakra-colors-orange-700);
+}
+
+:global(.dark) .ok {
+  color: var(--chakra-colors-green-300);
+}
+
+:global(.dark) .owed {
+  color: var(--chakra-colors-red-300);
+}
+
+:global(.dark) .unknown {
+  color: var(--chakra-colors-orange-300);
+}
+
+.link {
+  flex: none;
+  border: 0;
+  padding: 4px 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--chakra-colors-blue-600);
+}
+
+:global(.dark) .link {
+  color: var(--chakra-colors-blue-300);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--chakra-colors-blue-500);
+  outline-offset: 2px;
+}
+
+.unavailable {
+  align-items: flex-start;
+}

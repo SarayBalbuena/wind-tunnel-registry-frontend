@@ -3,7 +3,6 @@ import { Entries } from '@components/Entries/Entries.tsx';
 import { Toaster } from '@components/ui/toaster.tsx';
 import { fireEvent, within } from '@testing-library/react';
 import { ENTRIES_MOCK } from '@tests/mocks/entries/entriesMock.ts';
-import { REPORTS_MOCK } from '@tests/mocks/reports/reportsMock.ts';
 import { server } from '@tests/mocks/server.ts';
 import { render, screen, waitFor } from '@tests/testing.tsx';
 import { mockFetchResponse } from '@tests/utils/mockFetchResponse.ts';
@@ -72,15 +71,7 @@ describe('Entries', () => {
   });
 
   describe('when filtering by date', () => {
-    it('should ask entries and reports for that date', async () => {
-      const reportUrls: string[] = [];
-      server.use(
-        http.get(`${API_URL}/reports/total-by-type`, ({ request }) => {
-          reportUrls.push(request.url);
-          return HttpResponse.json(REPORTS_MOCK);
-        }),
-      );
-
+    it('should show only the entries of that date', async () => {
       render(<Entries />);
       await screen.findAllByRole('button', { name: /edit flight/i });
 
@@ -89,14 +80,6 @@ describe('Entries', () => {
       });
 
       await waitFor(() => expect(getEditButtons()).toHaveLength(2));
-      await waitFor(() =>
-        expect(reportUrls.some((url) => url.includes('date=2026-03-09'))).toBe(
-          true,
-        ),
-      );
-      expect(
-        screen.getByText(/totals above are for 2026-03-09 only/i),
-      ).toBeInTheDocument();
     });
   });
 
@@ -273,6 +256,61 @@ describe('Entries', () => {
             note: 'Session 2',
           },
         ]),
+      );
+    });
+  });
+  describe('when entries report their payment coverage', () => {
+    const COVERED_ENTRIES = [
+      { ...ENTRIES_MOCK[0], coverage: { status: 'PAID' as const } },
+      { ...ENTRIES_MOCK[1], coverage: { status: 'UNPAID' as const } },
+      {
+        ...ENTRIES_MOCK[2],
+        coverage: { status: 'PARTIAL' as const, uncoveredMinutes: 75 },
+      },
+      { ...ENTRIES_MOCK[3], coverage: { status: 'BONUS' as const } },
+    ];
+
+    it('should show a payment badge on each entry', async () => {
+      mockFetchResponse(`${API_URL}/entries`, COVERED_ENTRIES);
+      render(<Entries />);
+
+      const badges = await screen.findAllByTestId('entry-payment');
+
+      expect(badges.map((badge) => badge.textContent)).toEqual([
+        'Paid',
+        'Unpaid',
+        'Partly paid · 1 h 15 min uncovered',
+        'Free session',
+      ]);
+    });
+
+    it('should show no badge when the backend sends no coverage', async () => {
+      render(<Entries />);
+
+      await screen.findAllByRole('button', { name: /edit flight/i });
+
+      expect(screen.queryByTestId('entry-payment')).not.toBeInTheDocument();
+    });
+
+    it('should keep only unpaid and partly paid entries with "Unpaid only"', async () => {
+      mockFetchResponse(`${API_URL}/entries`, COVERED_ENTRIES);
+      render(
+        <>
+          <Entries />
+          <LocationProbe />
+        </>,
+      );
+
+      await screen.findAllByTestId('entry-payment');
+      fireEvent.click(screen.getByRole('button', { name: 'Unpaid only' }));
+
+      await waitFor(() =>
+        expect(
+          screen.getAllByTestId('entry-payment').map((b) => b.textContent),
+        ).toEqual(['Unpaid', 'Partly paid · 1 h 15 min uncovered']),
+      );
+      expect(screen.getByTestId('location-search')).toHaveTextContent(
+        'unpaid=1',
       );
     });
   });

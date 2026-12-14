@@ -6,10 +6,12 @@ export interface EntriesFiltersProps {
   dateFilter: string;
   search: string;
   sort: EntriesSort;
+  unpaidOnly: boolean;
   hasActiveFilters: boolean;
   onTypeChange: (type: EntryTypeFilter) => void;
   onDateChange: (date: string) => void;
   onSearchChange: (search: string) => void;
+  onUnpaidChange: (unpaidOnly: boolean) => void;
   onSortChange: (sort: EntriesSort) => void;
   onClear: () => void;
 }
