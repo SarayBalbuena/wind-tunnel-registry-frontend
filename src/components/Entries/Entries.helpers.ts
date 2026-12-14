@@ -48,6 +48,17 @@ export const filterEntriesByNote = (entries: Entry[], search: string) => {
   return entries.filter((entry) => entry.note?.toLowerCase().includes(query));
 };
 
+/** Entries that still need money: not paid at all, or only partly covered. */
+export const filterUnpaidEntries = (entries: Entry[], unpaidOnly: boolean) => {
+  if (!unpaidOnly) return entries;
+
+  return entries.filter(
+    (entry) =>
+      entry.coverage?.status === 'UNPAID' ||
+      entry.coverage?.status === 'PARTIAL',
+  );
+};
+
 const sumMinutes = (entries: Entry[]) =>
   entries.reduce((total, entry) => total + entry.minutes, 0);
 

@@ -137,3 +137,63 @@
     transition: none;
   }
 }
+
+.payment {
+  margin-right: auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.paymentPAID {
+  background: var(--chakra-colors-green-100);
+  color: var(--chakra-colors-green-800);
+}
+
+.paymentBONUS {
+  background: var(--chakra-colors-blue-100);
+  color: var(--chakra-colors-blue-800);
+}
+
+.paymentPARTIAL {
+  background: var(--chakra-colors-orange-100);
+  color: var(--chakra-colors-orange-800);
+}
+
+.paymentUNPAID {
+  background: var(--chakra-colors-red-100);
+  color: var(--chakra-colors-red-800);
+}
+
+:global(.dark) .paymentPAID {
+  background: color-mix(
+    in srgb,
+    var(--chakra-colors-green-500) 22%,
+    transparent
+  );
+  color: var(--chakra-colors-green-200);
+}
+
+:global(.dark) .paymentBONUS {
+  background: color-mix(
+    in srgb,
+    var(--chakra-colors-blue-500) 22%,
+    transparent
+  );
+  color: var(--chakra-colors-blue-200);
+}
+
+:global(.dark) .paymentPARTIAL {
+  background: color-mix(
+    in srgb,
+    var(--chakra-colors-orange-500) 22%,
+    transparent
+  );
+  color: var(--chakra-colors-orange-200);
+}
+
+:global(.dark) .paymentUNPAID {
+  background: color-mix(in srgb, var(--chakra-colors-red-500) 22%, transparent);
+  color: var(--chakra-colors-red-200);
+}

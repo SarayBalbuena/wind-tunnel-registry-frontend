@@ -8,9 +8,11 @@ import {
   type EntriesCardHeaderProps,
   type EntriesCardMinutesProps,
   type EntriesCardNoteProps,
+  type EntriesCardPaymentProps,
   type EntriesCardProps,
   type EntriesCardTypeProps,
 } from '@components/Entries/EntriesCard/EntriesCard.types.ts';
+import { type EntryCoverageStatus } from '@services/entriesService/entries.service.types.ts';
 import { getTimeParts } from '@services/reportsService/utils/reports.utils.ts';
 import { getClassNames } from '@services/utils/getClassNames.ts';
 import {
@@ -97,6 +99,36 @@ const Minutes = ({ minutes }: EntriesCardMinutesProps) => {
   );
 };
 
+const PAYMENT_LABELS: Record<EntryCoverageStatus, string> = {
+  PAID: 'Paid',
+  BONUS: 'Free session',
+  PARTIAL: 'Partly paid',
+  UNPAID: 'Unpaid',
+};
+
+const Payment = ({ coverage }: EntriesCardPaymentProps) => {
+  if (!coverage) return null;
+
+  const uncovered = coverage.uncoveredMinutes
+    ? ` · ${getTimeParts(coverage.uncoveredMinutes)
+        .map((part) => `${part.value} ${part.unit}`)
+        .join(' ')} uncovered`
+    : '';
+
+  return (
+    <span
+      className={getClassNames({
+        [styles.payment]: true,
+        [styles[`payment${coverage.status}`]]: true,
+      })}
+      data-testid="entry-payment"
+    >
+      {PAYMENT_LABELS[coverage.status]}
+      {uncovered}
+    </span>
+  );
+};
+
 const Note = ({ note }: EntriesCardNoteProps) => {
   if (!note) return null;
   return <p className={styles.note}>{note}</p>;
@@ -145,5 +177,6 @@ EntriesCard.Date = EntryDate;
 EntriesCard.Type = Type;
 EntriesCard.Content = Content;
 EntriesCard.Minutes = Minutes;
+EntriesCard.Payment = Payment;
 EntriesCard.Note = Note;
 EntriesCard.Actions = Actions;

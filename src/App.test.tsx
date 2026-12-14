@@ -44,6 +44,45 @@ describe('App', () => {
       });
     });
   });
+  describe('when navigating the dashboard tabs', () => {
+    it.each([
+      { route: '/log', testId: 'flight-log-page' },
+      { route: '/stats', testId: 'stats-page' },
+      { route: '/payments', testId: 'payments-page' },
+      { route: '/data', testId: 'data-page' },
+    ])('should render $testId at $route', async ({ route, testId }) => {
+      render(<App />, { route });
+
+      expect(await screen.findByTestId(testId)).toBeInTheDocument();
+      expect(
+        screen.getByRole('navigation', { name: 'Dashboard sections' }),
+      ).toBeInTheDocument();
+    });
+
+    it('should switch pages from the tabs', async () => {
+      render(<App />, { route: '/dashboard' });
+      await screen.findByTestId('dashboard-page');
+
+      fireEvent.click(screen.getByRole('link', { name: 'Flight log' }));
+
+      expect(await screen.findByTestId('flight-log-page')).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'Flight log' })).toHaveAttribute(
+        'aria-current',
+        'page',
+      );
+    });
+
+    it('should not show the tabs to a signed-out user', async () => {
+      const modifiedResponse = structuredClone(CHECK_SESSION_MOCK);
+      modifiedResponse.authenticated = false;
+      mockFetchResponse(`${API_URL}/auth/session`, modifiedResponse);
+
+      render(<App />, { route: '/data' });
+
+      expect(screen.queryByTestId('data-page')).not.toBeInTheDocument();
+    });
+  });
+
   describe('when login', () => {
     it('should authenticate user', async () => {
       const modifiedResponse = structuredClone(CHECK_SESSION_MOCK);

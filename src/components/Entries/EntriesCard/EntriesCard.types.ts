@@ -1,5 +1,8 @@
 import { type ReactNode } from 'react';
-import { type EntryType } from '@services/entriesService/entries.service.types.ts';
+import {
+  type EntryCoverage,
+  type EntryType,
+} from '@services/entriesService/entries.service.types.ts';
 
 export interface EntriesCardProps {
   children: ReactNode;
@@ -34,4 +37,8 @@ export interface EntriesCardActionsProps {
   onEdit: () => void;
   onDelete: () => void;
   date: string;
+}
+
+export interface EntriesCardPaymentProps {
+  coverage?: EntryCoverage;
 }

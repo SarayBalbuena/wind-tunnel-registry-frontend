@@ -8,6 +8,10 @@ import {
   useFlightDetails,
 } from '@hooks/useFlightDetails/useFlightDetails';
 import { useImportEntries } from '@hooks/useImportEntries/useImportEntries';
+import {
+  PAYMENT_STATUS_KEY,
+  usePaymentStatus,
+} from '@hooks/usePaymentStatus/usePaymentStatus';
 import { useUpdateEntry } from '@hooks/useUpdateEntry/useUpdateEntry';
 import { useSWRConfig } from 'swr';
 import { type DashboardDataContextType } from './DashboardContext.types.ts';
@@ -31,6 +35,13 @@ export const DashboardDataProvider = ({
   } = useFlightDetails(dateFilter || undefined);
 
   const {
+    data: paymentStatus,
+    isLoading: isPaymentStatusLoading,
+    error: paymentStatusError,
+    refetch: refetchPaymentStatus,
+  } = usePaymentStatus();
+
+  const {
     entries,
     isLoading: isEntriesLoading,
     error: entriesError,
@@ -45,7 +56,9 @@ export const DashboardDataProvider = ({
 
   // Revalidate every cached filter combination, not only the visible one
   const mutateEntries = () => mutate(isEntriesKey);
-  const mutateReports = () => mutate(isFlightDetailsKey);
+  // Payment coverage depends on entries, so it moves with the reports
+  const mutateReports = () =>
+    Promise.all([mutate(isFlightDetailsKey), mutate(PAYMENT_STATUS_KEY)]);
 
   const { createEntry: createEntryMutation, isCreatingEntry } =
     useCreateEntry();
@@ -91,6 +104,10 @@ export const DashboardDataProvider = ({
         reports,
         isReportsLoading,
         reportsError,
+        paymentStatus,
+        isPaymentStatusLoading,
+        paymentStatusError,
+        refetchPaymentStatus,
         entries,
         isEntriesLoading,
         entriesError,

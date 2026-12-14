@@ -7,7 +7,13 @@
   <Route element={<Layout />}>              // nav + EntryFormDialog + <Outlet/>
     <Route path="/" element={<Home />} />
     <Route element={<ProtectedRoute />}>
-      <Route path="/dashboard" element={<Dashboard />} />
+      <Route element={<DashboardTabs />}>   // section tabs + <Outlet/>
+        <Route path="/dashboard" element={<Dashboard />} />   // summary
+        <Route path="/log" element={<FlightLog />} />
+        <Route path="/stats" element={<Stats />} />
+        <Route path="/payments" element={<Payments />} />
+        <Route path="/data" element={<Data />} />             // CSV import / export
+      </Route>
     </Route>
   </Route>
 </Routes>

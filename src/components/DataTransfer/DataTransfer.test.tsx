@@ -1,4 +1,4 @@
-import { Entries } from '@components/Entries/Entries.tsx';
+import { DataTransfer } from '@components/DataTransfer/DataTransfer.tsx';
 import { Toaster } from '@components/ui/toaster.tsx';
 import { fireEvent } from '@testing-library/react';
 import { ENTRIES_MOCK } from '@tests/mocks/entries/entriesMock.ts';
@@ -6,6 +6,13 @@ import { server } from '@tests/mocks/server.ts';
 import { render, screen, waitFor } from '@tests/testing.tsx';
 import { HttpResponse, http } from 'msw';
 import { describe, expect, it, vi } from 'vitest';
+
+const waitForEntries = async () =>
+  waitFor(() =>
+    expect(
+      screen.getByRole('button', { name: /choose csv file/i }),
+    ).toBeEnabled(),
+  );
 
 const chooseFile = (content: string, name = 'flights.csv') => {
   const input = screen.getByLabelText('CSV file to import');
@@ -15,7 +22,7 @@ const chooseFile = (content: string, name = 'flights.csv') => {
   fireEvent.change(input, { target: { files: [file] } });
 };
 
-describe('EntriesCsvActions', () => {
+describe('DataTransfer', () => {
   describe('when exporting', () => {
     it('should download a CSV with every entry', async () => {
       let blob: Blob | undefined;
@@ -28,7 +35,7 @@ describe('EntriesCsvActions', () => {
         .spyOn(HTMLAnchorElement.prototype, 'click')
         .mockImplementation(() => {});
 
-      render(<Entries />);
+      render(<DataTransfer />);
       const button = await screen.findByRole('button', { name: /export csv/i });
       await waitFor(() => expect(button).toBeEnabled());
       fireEvent.click(button);
@@ -40,6 +47,35 @@ describe('EntriesCsvActions', () => {
         reader.readAsText(blob as Blob);
       });
       expect(text.split('\r\n')).toHaveLength(ENTRIES_MOCK.length + 1);
+      expect(text).toContain('date,type,minutes,note');
+
+      click.mockRestore();
+    });
+  });
+
+  describe('when downloading the template', () => {
+    it('should download a CSV with the header and two examples', async () => {
+      let blob: Blob | undefined;
+      URL.createObjectURL = vi.fn((value: Blob | MediaSource) => {
+        blob = value as Blob;
+        return 'blob:template';
+      });
+      URL.revokeObjectURL = vi.fn();
+      const click = vi
+        .spyOn(HTMLAnchorElement.prototype, 'click')
+        .mockImplementation(() => {});
+
+      render(<DataTransfer />);
+      fireEvent.click(
+        screen.getByRole('button', { name: /download template/i }),
+      );
+
+      expect(click).toHaveBeenCalled();
+      const text = await new Promise<string>((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.readAsText(blob as Blob);
+      });
       expect(text).toContain('date,type,minutes,note');
 
       click.mockRestore();
@@ -58,11 +94,11 @@ describe('EntriesCsvActions', () => {
 
       render(
         <>
-          <Entries />
+          <DataTransfer />
           <Toaster />
         </>,
       );
-      await screen.findAllByRole('button', { name: /edit flight/i });
+      await waitForEntries();
 
       chooseFile(
         [
@@ -99,11 +135,11 @@ describe('EntriesCsvActions', () => {
 
       render(
         <>
-          <Entries />
+          <DataTransfer />
           <Toaster />
         </>,
       );
-      await screen.findAllByRole('button', { name: /edit flight/i });
+      await waitForEntries();
 
       chooseFile('date,minutes\n2026-01-01,10');
       fireEvent.click(
@@ -117,8 +153,8 @@ describe('EntriesCsvActions', () => {
     });
 
     it('should explain a file that cannot be read', async () => {
-      render(<Entries />);
-      await screen.findAllByRole('button', { name: /edit flight/i });
+      render(<DataTransfer />);
+      await waitForEntries();
 
       chooseFile('nothing,useful\n1,2');
 

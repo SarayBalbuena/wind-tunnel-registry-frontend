@@ -18,10 +18,12 @@ export const EntriesFilters = ({
   dateFilter,
   search,
   sort,
+  unpaidOnly,
   hasActiveFilters,
   onTypeChange,
   onDateChange,
   onSearchChange,
+  onUnpaidChange,
   onSortChange,
   onClear,
 }: EntriesFiltersProps) => (
@@ -43,6 +45,15 @@ export const EntriesFilters = ({
         </button>
       ))}
     </fieldset>
+
+    <button
+      type="button"
+      aria-pressed={unpaidOnly}
+      className={styles.unpaidToggle}
+      onClick={() => onUnpaidChange(!unpaidOnly)}
+    >
+      Unpaid only
+    </button>
 
     <div className={styles.dateField}>
       <input
@@ -90,10 +101,6 @@ export const EntriesFilters = ({
         <LuX aria-hidden="true" />
         Clear filters
       </button>
-    )}
-
-    {dateFilter && (
-      <p className={styles.hint}>The totals above are for {dateFilter} only.</p>
     )}
   </div>
 );

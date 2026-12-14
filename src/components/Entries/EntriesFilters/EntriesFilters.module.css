@@ -135,15 +135,40 @@
   color: var(--chakra-colors-blue-300);
 }
 
-.hint {
-  flex-basis: 100%;
-  margin: 0;
-  font-size: 13px;
-  color: var(--chakra-colors-fg-subtle);
-}
-
 @media (max-width: 480px) {
   .searchInput {
     width: 130px;
   }
+}
+
+.unpaidToggle {
+  border: 1px solid var(--chakra-colors-surface-border);
+  border-radius: 11px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--chakra-colors-fg-subtle);
+  background: var(--chakra-colors-surface-card);
+}
+
+.unpaidToggle:hover {
+  color: var(--chakra-colors-fg);
+}
+
+.unpaidToggle[aria-pressed="true"] {
+  color: var(--chakra-colors-red-700);
+  border-color: var(--chakra-colors-red-300);
+  background: var(--chakra-colors-red-50);
+}
+
+:global(.dark) .unpaidToggle[aria-pressed="true"] {
+  color: var(--chakra-colors-red-200);
+  border-color: var(--chakra-colors-red-700);
+  background: color-mix(in srgb, var(--chakra-colors-red-500) 18%, transparent);
+}
+
+.unpaidToggle:focus-visible {
+  outline: 2px solid var(--chakra-colors-blue-500);
+  outline-offset: 2px;
 }

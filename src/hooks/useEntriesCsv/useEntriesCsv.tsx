@@ -1,32 +1,43 @@
 import { type ChangeEvent, useRef, useState } from 'react';
+import {
+  downloadCsv,
+  getExportFileName,
+} from '@components/Entries/EntriesCsvActions/EntriesCsvActions.helpers.ts';
 import { ImportEntriesDialog } from '@components/Entries/ImportEntriesDialog/ImportEntriesDialog.tsx';
 import { toaster } from '@components/ui/toaster.tsx';
 import { useDashboardData } from '@hooks/useDashboard/useDashboard.ts';
 import {
+  CSV_TEMPLATE,
   entriesToCsv,
   parseEntriesCsv,
 } from '@services/entriesService/entries.csv.ts';
 import { type ParsedEntriesCsv } from '@services/entriesService/entries.csv.types.ts';
 import { type CreateEntryPayload } from '@services/entriesService/entries.service.types.ts';
 import { ApiError } from '@services/utils/apiFetch.ts';
-import { LuDownload, LuUpload } from 'react-icons/lu';
-import { downloadCsv, getExportFileName } from './EntriesCsvActions.helpers.ts';
-import styles from './EntriesCsvActions.module.css';
 
 interface PendingImport {
   fileName: string;
   parsed: ParsedEntriesCsv;
 }
 
-export const EntriesCsvActions = () => {
+/**
+ * CSV import/export of the flight log. The hidden file input and the preview
+ * dialog come back as `host`: render it once, next to the buttons.
+ */
+export const useEntriesCsv = () => {
   const { allEntries, importEntries, isImportingEntries } = useDashboardData();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<PendingImport | null>(null);
 
-  const handleExport = () => {
+  const exportCsv = () => {
     if (!allEntries?.length) return;
     downloadCsv(entriesToCsv(allEntries), getExportFileName());
   };
+
+  const downloadTemplate = () =>
+    downloadCsv(CSV_TEMPLATE, 'wind-tunnel-template.csv');
+
+  const chooseFile = () => fileInputRef.current?.click();
 
   const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -72,33 +83,13 @@ export const EntriesCsvActions = () => {
     }
   };
 
-  return (
-    <div className={styles.actions}>
-      <button
-        type="button"
-        className={styles.button}
-        disabled={!allEntries?.length}
-        onClick={handleExport}
-      >
-        <LuDownload aria-hidden="true" className={styles.iconDown} />
-        Export CSV
-      </button>
-
-      <button
-        type="button"
-        className={styles.button}
-        disabled={!allEntries}
-        onClick={() => fileInputRef.current?.click()}
-      >
-        <LuUpload aria-hidden="true" className={styles.iconUp} />
-        Import CSV
-      </button>
-
+  const host = (
+    <>
       <input
         ref={fileInputRef}
         type="file"
         accept=".csv,text/csv"
-        className={styles.fileInput}
+        hidden
         aria-label="CSV file to import"
         tabIndex={-1}
         onChange={handleFileChange}
@@ -115,6 +106,15 @@ export const EntriesCsvActions = () => {
           onClose={() => setPending(null)}
         />
       )}
-    </div>
+    </>
   );
+
+  return {
+    canExport: !!allEntries?.length,
+    canImport: !!allEntries,
+    exportCsv,
+    downloadTemplate,
+    chooseFile,
+    host,
+  };
 };

@@ -26,3 +26,13 @@ export const MagicLinkVerify = lazyNamed(
   () => import('@pages/MagicLinkVerify/MagicLinkVerify.tsx'),
   'MagicLinkVerify',
 );
+export const FlightLog = lazyNamed(
+  () => import('@pages/FlightLog/FlightLog.tsx'),
+  'FlightLog',
+);
+export const Stats = lazyNamed(() => import('@pages/Stats/Stats.tsx'), 'Stats');
+export const Payments = lazyNamed(
+  () => import('@pages/Payments/Payments.tsx'),
+  'Payments',
+);
+export const Data = lazyNamed(() => import('@pages/Data/Data.tsx'), 'Data');
