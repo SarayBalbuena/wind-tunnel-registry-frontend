@@ -51,6 +51,8 @@ export const SYNC_HISTORY_IDLE_MOCK: SyncHistoryStatus = {
 /** Fictional account "Alex Rivera": both parts locked, first name chosen. */
 export const SYNC_SETTINGS_MOCK: SyncSettings = {
   available: true,
+  weekdays: [4],
+  autoSync: false,
   firstName: 'Alex',
   lastName: 'Rivera',
   firstNameEditable: false,

@@ -64,6 +64,35 @@ export const describeHistory = ({
   return `Full scan finished: ${summary}`;
 };
 
+const WEEKDAYS = [
+  'Sundays',
+  'Mondays',
+  'Tuesdays',
+  'Wednesdays',
+  'Thursdays',
+  'Fridays',
+  'Saturdays',
+];
+
+/**
+ * What the sync does and does not do, in one sentence per fact:
+ * "Only Thursdays are read. Nothing syncs by itself: press Sync now after you fly."
+ */
+export const describeSchedule = (weekdays: number[], autoSync: boolean) => {
+  const names = [...new Set(weekdays)]
+    .sort((a, b) => a - b)
+    .map((day) => WEEKDAYS[day])
+    .filter(Boolean);
+  const days =
+    names.length === 0 || names.length === 7
+      ? 'Every day is read.'
+      : `Only ${names.join(' and ')} are read.`;
+
+  return autoSync
+    ? `${days} It also syncs by itself every morning.`
+    : `${days} Nothing syncs by itself: press Sync now after you fly.`;
+};
+
 const REASON_LABELS: Record<ConfirmReason, string> = {
   UNVERIFIED: 'Found with a surname or alias you added',
   OTHER_USER: 'Another account has the same name',

@@ -6,6 +6,7 @@ import { useSyncHistory } from '@hooks/useSyncHistory/useSyncHistory';
 import { useSyncSettings } from '@hooks/useSyncSettings/useSyncSettings';
 import {
   describeHistory,
+  describeSchedule,
   describeSlot,
   describeSync,
   formatSlotDate,
@@ -75,6 +76,10 @@ export const PendingSessions = () => {
           </button>
         </div>
       </header>
+
+      <p className={styles.muted} data-testid="sync-schedule">
+        {describeSchedule(settings.weekdays, settings.autoSync)}
+      </p>
 
       {!hasNames ? (
         <div className={styles.setup}>

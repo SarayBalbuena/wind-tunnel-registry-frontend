@@ -10,6 +10,7 @@ import { HttpResponse, http } from 'msw';
 import { describe, expect, it } from 'vitest';
 import {
   describeHistory,
+  describeSchedule,
   describeSlot,
   describeSync,
   formatSlotDate,
@@ -38,6 +39,25 @@ describe('PendingSessions', () => {
       expect(
         queries.getByText('1-on-1 · 30 min · Found with your first name only'),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe('when telling how the sync works', () => {
+    it('should say the sync is manual and reads Thursdays', async () => {
+      render(<PendingSessions />);
+
+      expect(await screen.findByTestId('sync-schedule')).toHaveTextContent(
+        'Only Thursdays are read. Nothing syncs by itself: press Sync now after you fly.',
+      );
+    });
+
+    it('should say so when it also runs every morning', async () => {
+      useSettings({ autoSync: true, weekdays: [1, 4] });
+      render(<PendingSessions />);
+
+      expect(await screen.findByTestId('sync-schedule')).toHaveTextContent(
+        'Only Mondays and Thursdays are read. It also syncs by itself every morning.',
+      );
     });
   });
 
@@ -350,6 +370,15 @@ describe('PendingSessions helpers', () => {
     );
     expect(describeSlot({ ...base, reason: undefined })).toBe(
       '1-on-1 · 30 min',
+    );
+  });
+
+  it('should describe which days are read, in order', () => {
+    expect(describeSchedule([4, 1, 4], false)).toBe(
+      'Only Mondays and Thursdays are read. Nothing syncs by itself: press Sync now after you fly.',
+    );
+    expect(describeSchedule([0, 1, 2, 3, 4, 5, 6], true)).toBe(
+      'Every day is read. It also syncs by itself every morning.',
     );
   });
 
