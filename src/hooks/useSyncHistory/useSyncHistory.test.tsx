@@ -3,8 +3,11 @@ import { server } from '@tests/mocks/server.ts';
 import { SYNC_HISTORY_IDLE_MOCK } from '@tests/mocks/sync/syncMock.ts';
 import { render, screen, waitFor } from '@tests/testing.tsx';
 import { HttpResponse, http } from 'msw';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { useSyncHistory } from './useSyncHistory.ts';
+
+// The real interval is 10 s; the tests only need it to be short
+vi.mock('./useSyncHistory.constants.ts', () => ({ POLL_MS: 50 }));
 
 const Harness = () => {
   const { isRunning } = useSyncHistory();
@@ -50,9 +53,46 @@ describe('useSyncHistory', () => {
           expect(screen.getByTestId('state')).toHaveTextContent('idle');
           expect(pendingReads).toBeGreaterThan(readsWhileRunning);
         },
-        { timeout: 6000 },
+        { timeout: 3000 },
       );
-    }, 10000);
+    });
+  });
+
+  describe('when asking how the scan goes', () => {
+    it('should wait ten seconds between questions', async () => {
+      const { POLL_MS } = await vi.importActual<
+        typeof import('./useSyncHistory.constants.ts')
+      >('./useSyncHistory.constants.ts');
+
+      expect(POLL_MS).toBe(10_000);
+    });
+
+    it('should keep asking while the scan runs and stop when it ends', async () => {
+      let historyReads = 0;
+      server.use(
+        http.get(`${API_URL}/sync/windoor/history`, () => {
+          historyReads += 1;
+          return HttpResponse.json({
+            ...SYNC_HISTORY_IDLE_MOCK,
+            chunks: 3,
+            running: historyReads < 3,
+            done: Math.min(historyReads, 3),
+          });
+        }),
+      );
+      render(<Harness />);
+
+      await waitFor(() => expect(historyReads).toBeGreaterThanOrEqual(3), {
+        timeout: 3000,
+      });
+      await waitFor(() =>
+        expect(screen.getByTestId('state')).toHaveTextContent('idle'),
+      );
+      const reads = historyReads;
+      await new Promise((resolve) => setTimeout(resolve, 200));
+
+      expect(historyReads).toBe(reads);
+    });
   });
 
   describe('when no scan was seen running', () => {
