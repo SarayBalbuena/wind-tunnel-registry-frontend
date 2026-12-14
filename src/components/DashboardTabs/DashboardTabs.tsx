@@ -7,7 +7,6 @@ const TABS = [
   { to: '/log', label: 'Flight log' },
   { to: '/stats', label: 'Statistics' },
   { to: '/payments', label: 'Payments' },
-  { to: '/data', label: 'Data' },
 ];
 
 /** Section tabs shared by every signed-in page; the page renders in the outlet. */

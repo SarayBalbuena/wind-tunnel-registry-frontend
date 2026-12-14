@@ -148,7 +148,7 @@ const actionButtonStyles = {
 
 // Hidden until hover or keyboard focus on pointer devices (see the CSS module)
 const Actions = ({ onEdit, onDelete, date }: EntriesCardActionsProps) => (
-  <Flex gap="1" className={styles.actions}>
+  <Flex gap="1" justify="flex-end" className={styles.actions}>
     <IconButton
       variant="subtle"
       colorPalette="blue"

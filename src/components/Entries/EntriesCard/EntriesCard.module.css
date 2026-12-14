@@ -1,4 +1,5 @@
 .entriesCard {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   padding: 16px;
@@ -66,8 +67,9 @@
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px 16px;
   min-height: 32px;
+  flex-wrap: wrap;
 }
 
 .individualBadge,
@@ -86,6 +88,7 @@
 }
 
 .timeValues {
+  flex: none;
   display: flex;
   align-items: baseline;
   gap: 4px;
@@ -116,6 +119,7 @@
 }
 
 .actions {
+  margin-top: auto;
   opacity: 0;
   transition: opacity 150ms ease;
 }
@@ -138,8 +142,27 @@
   }
 }
 
+/* Narrow screens: time and actions share the first row, the payment pill gets its own */
+@media (max-width: 480px) {
+  .content {
+    gap: 8px;
+  }
+
+  .payment {
+    order: 3;
+    flex: 1 0 100%;
+    margin-right: 0;
+    width: fit-content;
+    max-width: 100%;
+  }
+}
+
 .payment {
   margin-right: auto;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   padding: 2px 10px;
   border-radius: 999px;
   font-size: 12px;

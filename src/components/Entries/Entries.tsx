@@ -127,14 +127,15 @@ export const Entries = () => {
               <EntriesCard.Content>
                 <EntriesCard.Minutes minutes={entry.minutes} />
                 <EntriesCard.Payment coverage={entry.coverage} />
-                <EntriesCard.Actions
-                  onEdit={() => openEditEntryModal(entry)}
-                  onDelete={() => handleDelete(entry)}
-                  date={entry.date}
-                />
               </EntriesCard.Content>
 
               <EntriesCard.Note note={entry.note ?? ''} />
+
+              <EntriesCard.Actions
+                onEdit={() => openEditEntryModal(entry)}
+                onDelete={() => handleDelete(entry)}
+                date={entry.date}
+              />
             </EntriesCard>
           ))}
         </EntriesMonth>

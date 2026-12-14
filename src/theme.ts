@@ -16,12 +16,22 @@ const config = defineConfig({
     },
     semanticTokens: {
       colors: {
+        // Chakra's light `fg.subtle` (gray.400) is 2.6:1 on white, below the 4.5:1 AA minimum
+        // for text. Shift both secondary text levels one step darker in light mode.
+        fg: {
+          muted: {
+            value: { _light: '{colors.gray.700}', _dark: '{colors.gray.400}' },
+          },
+          subtle: {
+            value: { _light: '{colors.gray.600}', _dark: '{colors.gray.500}' },
+          },
+        },
         surface: {
           page: { value: { _light: '{colors.gray.50}', _dark: '#0b0d12' } },
           card: { value: { _light: '{colors.white}', _dark: '#13161d' } },
           border: {
             value: {
-              _light: 'rgba(15, 23, 42, 0.08)',
+              _light: 'rgba(15, 23, 42, 0.14)',
               _dark: 'rgba(255, 255, 255, 0.08)',
             },
           },
