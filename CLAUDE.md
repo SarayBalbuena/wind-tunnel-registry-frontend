@@ -96,3 +96,15 @@ Deeper docs:
 ## Git
 
 Never commit on `main` — use the `create-pull-request` skill. Branches: `<type>/<kebab-desc>`. Commits: Conventional Commits (`feat(entries): …`). PR titles: `[FEAT] - Description` (becomes the squash commit). PR body: `.github/pull_request_template.md`.
+
+### Stacked PRs
+
+A stack is PRs whose base is the previous PR's branch. Merge them one at a time, bottom first:
+
+- **Never use `gh pr merge --delete-branch` (or "delete branch" in the UI) on a PR that has another PR stacked on it.** Deleting the base branch **closes** the child PR instead of retargeting it, and a closed PR cannot change its base until its old base branch is restored.
+- Squash-merge the bottom PR (`gh pr merge <n> --squash`, no `--delete-branch`).
+- Retarget the next PR before touching its branch: `gh pr edit <next> --base main`.
+- The squash rewrites history, so the child still carries the parent's old commits. Fix it with a normal merge, not a rebase: `git switch <child> && git merge origin/main`, then push. Force pushes are denied in this repo.
+- Wait for CI on the child (`gh pr checks <n>`), confirm `git diff origin/main --stat` shows only that PR's changes, then merge it and repeat.
+- Delete the merged branches only after every PR above them has been retargeted to `main`.
+- Merges are human-only unless the user asks for them in chat; ask before starting a stack.
