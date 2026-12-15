@@ -71,5 +71,17 @@
         ]
       }
     ]
+  },
+  "enabledPlugins": {
+    "i18n-ai@saray-plugins": true,
+    "ac-suite@saray-plugins": true
+  },
+  "extraKnownMarketplaces": {
+    "saray-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "SarayBalbuena/saray-plugins"
+      }
+    }
   }
 }
