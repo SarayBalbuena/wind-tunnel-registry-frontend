@@ -36,6 +36,7 @@ import {
   toggleWeekday,
   WEEKDAY_OPTIONS,
 } from './SyncSettings.helpers.ts';
+import styles from './SyncSettingsDialog.module.css';
 
 interface SyncSettingsDialogProps {
   open: boolean;
@@ -152,6 +153,7 @@ export const SyncSettingsDialog = ({
       submitFormId={SYNC_SETTINGS_FORM_ID}
       backdropProps={entryDialogBackdropStyles}
       contentProps={entryDialogContentStyles}
+      bodyProps={{ className: styles.syncSettingsDialogBody }}
       headerProps={entryDialogHeaderStyles}
       footerProps={entryDialogFooterStyles}
       submitButtonProps={entryDialogSubmitButtonStyles}
@@ -221,12 +223,20 @@ export const SyncSettingsDialog = ({
             {aliases.length > 0 && (
               <HStack gap="2" wrap="wrap" mb="2">
                 {aliases.map((alias) => (
-                  <Tag.Root key={alias} size="lg" variant="subtle">
+                  <Tag.Root
+                    key={alias}
+                    size="lg"
+                    variant="subtle"
+                    className={styles.syncSettingsDialogAliasTag}
+                  >
                     <Tag.Label>{alias}</Tag.Label>
-                    <Tag.EndElement>
+                    <Tag.EndElement
+                      className={styles.syncSettingsDialogAliasEnd}
+                    >
                       <IconButton
                         variant="ghost"
                         size="2xs"
+                        className={styles.syncSettingsDialogAliasRemove}
                         aria-label={`Remove alias ${alias}`}
                         onClick={() => removeAlias(alias)}
                       >
@@ -281,7 +291,7 @@ export const SyncSettingsDialog = ({
             <Text id="sync-days" fontSize="sm" fontWeight="medium">
               Days you fly
             </Text>
-            <Flex wrap="wrap" columnGap="4" rowGap="2">
+            <div className={styles.syncSettingsDialogDays}>
               {WEEKDAY_OPTIONS.map((day) => (
                 <Checkbox.Root
                   key={day.value}
@@ -295,7 +305,7 @@ export const SyncSettingsDialog = ({
                   <Checkbox.Label>{day.label}</Checkbox.Label>
                 </Checkbox.Root>
               ))}
-            </Flex>
+            </div>
             {weekdays.length === 0 ? (
               <Text fontSize="xs" color="red.500" role="alert">
                 Pick at least one day
