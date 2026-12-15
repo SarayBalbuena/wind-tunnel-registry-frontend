@@ -1,4 +1,6 @@
 import { type Entry } from '@services/entriesService/entries.service.types.ts';
+import { getDateLocale } from '@/i18n/i18n.helpers.ts';
+import { i18n } from '@/i18n/i18n.ts';
 import { type MonthlyPoint, type MonthMinutes } from './MonthlyChart.types.ts';
 
 export const CHART_MONTHS = 12;
@@ -13,10 +15,13 @@ const toKey = (year: number, monthIndex: number) =>
   `${year}-${String(monthIndex + 1).padStart(2, '0')}`;
 
 const monthName = (year: number, monthIndex: number, month: 'short' | 'long') =>
-  new Date(Date.UTC(year, monthIndex, 1)).toLocaleDateString('en-US', {
-    month,
-    timeZone: 'UTC',
-  });
+  new Date(Date.UTC(year, monthIndex, 1)).toLocaleDateString(
+    getDateLocale(i18n.language),
+    {
+      month,
+      timeZone: 'UTC',
+    },
+  );
 
 /** The key ("2026-03") of the month `now` falls in. */
 export const getCurrentMonthKey = (now: Date) =>
@@ -91,7 +96,7 @@ export const getAxisMaxHours = (series: MonthlyPoint[]) => {
 
 /** "+45 min this month", or "No flights this month". */
 export const formatMonthTrend = (minutes: number) => {
-  if (minutes <= 0) return 'No flights this month';
+  if (minutes <= 0) return i18n.t('reports.noFlightsThisMonth');
 
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
@@ -99,5 +104,5 @@ export const formatMonthTrend = (minutes: number) => {
     .filter(Boolean)
     .join(' ');
 
-  return `+${duration} this month`;
+  return i18n.t('reports.trend', { duration });
 };

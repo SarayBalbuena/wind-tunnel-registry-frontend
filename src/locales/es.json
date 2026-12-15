@@ -97,7 +97,10 @@
     }
   },
   "common": {
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "tryAgain": "Reintentar",
+    "edit": "Editar",
+    "delete": "Eliminar"
   },
   "entries": {
     "deleted": "Entrada eliminada",
@@ -313,5 +316,115 @@
       "full": "Nombre completo",
       "first": "Solo el nombre de pila"
     }
+  },
+  "purchases": {
+    "title": "Compras",
+    "new": "Nueva compra",
+    "loading": "Cargando compras…",
+    "unavailable": "Las compras no están disponibles ahora mismo.",
+    "empty": "Aún no hay compras. Añade un pack o un bono y tus vuelos sin pagar se cubrirán automáticamente.",
+    "saved": "Compra guardada",
+    "savedHint": "Los vuelos que no estaban pagados vuelven a quedar cubiertos.",
+    "saveFailed": "No se pudo guardar la compra",
+    "deleteFailed": "No se pudo eliminar la compra",
+    "deleteTitle": "¿Eliminar la compra?",
+    "deleteDescription": "Los vuelos que cubría vuelven a quedar sin pagar, salvo que otra compra los cubra.",
+    "hoursInPack": "Horas del pack",
+    "sessionsInBundle": "Sesiones del bono",
+    "perHour": "{{price}} por hora",
+    "perSession": "{{price}} por sesión",
+    "priceUnknown": "Precio desconocido",
+    "card": {
+      "pack": "Pack individual",
+      "bundle": "Bono de grupo",
+      "pay": ", pagas {{count}}",
+      "used": "Usado",
+      "usage": "{{used}} de {{total}} usados"
+    },
+    "form": {
+      "editTitle": "Editar compra",
+      "required": "Este campo es obligatorio",
+      "positive": "Debe ser mayor que 0",
+      "sessionsYouPay": "Sesiones que pagas",
+      "allOfThem": "Todas",
+      "paidRange": "Entre 1 y las sesiones del bono",
+      "totalPrice": "Precio total",
+      "priceEach": "Precio por unidad",
+      "noPrice": "Sin precio aún",
+      "pricePerHour": "Precio por hora",
+      "pricePerSession": "Precio por sesión",
+      "previewTotal": "Total {{total}}.",
+      "autoCover": "Al guardar, los vuelos que aún no estaban pagados se cubren automáticamente, empezando por los más antiguos."
+    }
+  },
+  "payments": {
+    "title": "Pagos",
+    "sessions_one": "{{count}} sesión",
+    "sessions_other": "{{count}} sesiones",
+    "allPaid": "Todo pagado",
+    "unpaidUnknown": "{{units}} sin pagar · precio desconocido",
+    "owe": "Debes {{amount}}",
+    "nothing": "Nada",
+    "pending": "Pendiente",
+    "type": {
+      "INDIVIDUAL": "Individual",
+      "SHARED": "Grupo"
+    },
+    "unavailable": "El estado de los pagos no está disponible ahora mismo. Tus vuelos no se ven afectados.",
+    "coveredAria": "{{percent}}% de los vuelos {{type}} cubiertos",
+    "coveredOf": "{{covered}} de {{flown}} cubiertos",
+    "coveredOfFlown": "cubiertos de {{flown}} volados",
+    "showUnpaid": "Ver sin pagar",
+    "showUnpaidFlights": "Ver vuelos sin pagar",
+    "stats": {
+      "paid": "Pagado",
+      "leftInPacks": "Restante en packs",
+      "stillToPay": "Pendiente de pago"
+    }
+  },
+  "reports": {
+    "cards": {
+      "total": {
+        "label": "Total",
+        "description": "Tiempo total acumulado en el túnel de viento."
+      },
+      "individual": {
+        "label": "Individual",
+        "description": "Vuelos realizados con un instructor."
+      },
+      "shared": {
+        "label": "Grupo",
+        "description": "Vuelos realizados con otros paracaidistas."
+      }
+    },
+    "error": "Error al cargar los reportes. Inténtalo de nuevo más tarde.",
+    "trend": "+{{duration}} este mes",
+    "noFlightsThisMonth": "Sin vuelos este mes"
+  },
+  "chart": {
+    "title": "Horas por mes",
+    "legend": "Leyenda",
+    "empty": "Sin vuelos en los últimos 12 meses.",
+    "columns": "Horas por mes, por mes",
+    "pointAria": "{{month}}: {{total}} (individual {{individual}}, grupo {{shared}})",
+    "total": "Total {{time}}",
+    "individual": "Individual {{time}}",
+    "shared": "Grupo {{time}}"
+  },
+  "heatmap": {
+    "weekdays": {
+      "mon": "Lun",
+      "wed": "Mié",
+      "fri": "Vie"
+    },
+    "summary_one": "{{count}} vuelo en el último año",
+    "summary_other": "{{count}} vuelos en el último año",
+    "viewLog": "Ver registro completo",
+    "activity": "Actividad: {{summary}}",
+    "onDay": "{{time}} el {{date}}",
+    "openInLog": "{{time}} el {{date}}, abrir en el registro de vuelos",
+    "noFlightsOn": "Sin vuelos el {{date}}",
+    "less": "Menos",
+    "more": "Más"
   }
 }

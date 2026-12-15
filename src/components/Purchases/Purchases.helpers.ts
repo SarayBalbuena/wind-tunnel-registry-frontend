@@ -5,6 +5,7 @@ import {
   type Purchase,
   type UpdatePurchasePayload,
 } from '@services/purchasesService/purchases.service.types.ts';
+import { i18n } from '@/i18n/i18n.ts';
 import { type PurchaseFormValues } from './PurchaseFormDialog/PurchaseFormDialog.types.ts';
 
 export const PURCHASE_FORM_ID = 'purchase-form';
@@ -13,7 +14,9 @@ const round2 = (value: number) => Math.round(value * 100) / 100;
 
 /** Individual packs are typed in hours, group bundles in sessions. */
 export const getAmountLabel = (type: EntryType) =>
-  type === 'INDIVIDUAL' ? 'Hours in the pack' : 'Sessions in the bundle';
+  type === 'INDIVIDUAL'
+    ? i18n.t('purchases.hoursInPack')
+    : i18n.t('purchases.sessionsInBundle');
 
 export const getDefaultPurchaseFormValues = (
   type: EntryType = 'INDIVIDUAL',
@@ -110,7 +113,12 @@ export const getPricePreview = (values: PurchaseFormValues): PricePreview => {
 
   if (values.type === 'INDIVIDUAL') {
     return values.priceMode === 'TOTAL'
-      ? { total: price, unitLabel: `${round2(price / amount)} per hour` }
+      ? {
+          total: price,
+          unitLabel: i18n.t('purchases.perHour', {
+            price: round2(price / amount),
+          }),
+        }
       : { total: round2(price * amount), unitLabel: null };
   }
 
@@ -120,20 +128,27 @@ export const getPricePreview = (values: PurchaseFormValues): PricePreview => {
   if (!(paid > 0)) return { total: null, unitLabel: null };
 
   return values.priceMode === 'TOTAL'
-    ? { total: price, unitLabel: `${round2(price / paid)} per session` }
+    ? {
+        total: price,
+        unitLabel: i18n.t('purchases.perSession', {
+          price: round2(price / paid),
+        }),
+      }
     : { total: round2(price * paid), unitLabel: null };
 };
 
 /** "5 h pack · 600 per hour" or "4 sessions, pay 3 · 60 per session". */
 export const describePurchase = (purchase: Purchase) => {
-  const unitSuffix = purchase.type === 'INDIVIDUAL' ? 'hour' : 'session';
-  const price =
-    purchase.totalPrice === undefined
-      ? 'Price unknown'
-      : `${purchase.totalPrice}${
-          purchase.unitPrice !== undefined
-            ? ` · ${purchase.unitPrice} per ${unitSuffix}`
-            : ''
-        }`;
-  return price;
+  const perUnitKey =
+    purchase.type === 'INDIVIDUAL'
+      ? 'purchases.perHour'
+      : 'purchases.perSession';
+  if (purchase.totalPrice === undefined)
+    return i18n.t('purchases.priceUnknown');
+
+  return `${purchase.totalPrice}${
+    purchase.unitPrice !== undefined
+      ? ` · ${i18n.t(perUnitKey, { price: purchase.unitPrice })}`
+      : ''
+  }`;
 };

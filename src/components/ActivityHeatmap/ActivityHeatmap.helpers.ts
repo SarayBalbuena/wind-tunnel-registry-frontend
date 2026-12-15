@@ -1,4 +1,6 @@
 import { type Entry } from '@services/entriesService/entries.service.types.ts';
+import { getDateLocale } from '@/i18n/i18n.helpers.ts';
+import { i18n } from '@/i18n/i18n.ts';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const WEEKS = 53;
@@ -83,7 +85,7 @@ export const buildHeatmap = (entries: Entry[], today: string): Heatmap => {
     if (month !== previousMonth) {
       labels.push({
         column: week + 1,
-        label: start.toLocaleDateString('en-US', {
+        label: start.toLocaleDateString(getDateLocale(i18n.language), {
           month: 'short',
           timeZone: 'UTC',
         }),

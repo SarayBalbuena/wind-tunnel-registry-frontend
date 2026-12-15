@@ -1,6 +1,9 @@
 import { Box, Text } from '@chakra-ui/react';
+import { useTranslation } from 'react-i18next';
 
 export const ReportsError = () => {
+  const { t } = useTranslation();
+
   return (
     <Box
       p={4}
@@ -10,9 +13,7 @@ export const ReportsError = () => {
       w="full"
       bg="bg.error"
     >
-      <Text color="red.700">
-        Error loading reports. Please try again later.
-      </Text>
+      <Text color="red.700">{t('reports.error')}</Text>
     </Box>
   );
 };
