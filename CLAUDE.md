@@ -69,10 +69,11 @@ Deeper docs:
 
 - Skills (`.claude/skills/`): `new-component`, `new-api-resource`, `new-page`, `testing`, `verify-code` (run before create/refactor and before every PR), `create-pull-request`, `consolidate-dependabot`, plus Bluebox skills. Commands (`.claude/commands/`): `verify`.
 - Git hooks (`.githooks/`, enabled by `pnpm install` through the `prepare` script):
-  - `pre-commit`: refuses commits on `main`, then runs `biome check --write --staged` and re-stages the result.
+  - `pre-commit`: refuses commits on `main`, runs `check-styleguide.mjs` (blocks on new files, only warns on modified ones), then runs `biome check --write --staged` and re-stages the result.
   - `pre-push`: refuses pushes from `main` and runs lint → build → tests, the same as CI. Skip once with `--no-verify`.
 - Claude hooks (`.claude/settings.json`, scripts in `.claude/hooks/`):
   - `PostToolUse` on `Edit|Write`: `format-edited-file.sh` runs `biome check --write` on the edited file and reports what it cannot fix.
+  - `PostToolUse` on `Edit|Write` also runs `check-styleguide.mjs`: CSS Module classes must be camelCase and start with the component name (`DashboardTabs.module.css` → `.dashboardTabsList`), `@media` last, no default exports, no inline `style={{}}`, no `any`. Many older modules predate the rule and will warn when edited.
   - `PreToolUse` on `Bash`: `block-main-commit.sh` blocks `git commit` while on `main`.
   - `Stop`: `verify-on-stop.sh` runs `tsc -b` and `vitest related` on the changed `src/` files before Claude can finish, and sends failures back so they get fixed. Skipped when no `src/` file changed.
 - Permissions: plain `pnpm test` (watch mode), pushes to `main` and force pushes are denied; use `pnpm test -- --run`.

@@ -13,6 +13,21 @@ fi
 staged=$(git diff --cached --name-only --diff-filter=ACMR)
 [ -z "$staged" ] && exit 0
 
+# Styleguide rules (docs/styleguide): new files must follow them, so they block
+# the commit. Older files that were only modified just warn, many predate the rules.
+added=$(git diff --cached --name-only --diff-filter=A | grep -E '\.(module\.css|tsx)$' || true)
+modified=$(git diff --cached --name-only --diff-filter=CMR | grep -E '\.(module\.css|tsx)$' || true)
+if [ -n "$modified" ]; then
+  echo "$modified" | xargs node .claude/hooks/check-styleguide.mjs || \
+    echo "pre-commit: the styleguide warnings above are in files that already existed, not blocking." >&2
+fi
+if [ -n "$added" ]; then
+  echo "$added" | xargs node .claude/hooks/check-styleguide.mjs || {
+    echo "pre-commit: new files must follow the styleguide. Fix them and commit again." >&2
+    exit 1
+  }
+fi
+
 # A file with changes both staged and unstaged would get fully staged below
 partial=$(git diff --name-only | grep -Fx "$staged" || true)
 if [ -n "$partial" ]; then
