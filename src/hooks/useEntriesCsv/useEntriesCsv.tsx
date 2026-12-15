@@ -14,6 +14,7 @@ import {
 import { type ParsedEntriesCsv } from '@services/entriesService/entries.csv.types.ts';
 import { type CreateEntryPayload } from '@services/entriesService/entries.service.types.ts';
 import { ApiError } from '@services/utils/apiFetch.ts';
+import { useTranslation } from 'react-i18next';
 
 interface PendingImport {
   fileName: string;
@@ -25,6 +26,7 @@ interface PendingImport {
  * dialog come back as `host`: render it once, next to the buttons.
  */
 export const useEntriesCsv = () => {
+  const { t } = useTranslation();
   const { allEntries, importEntries, isImportingEntries } = useDashboardData();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<PendingImport | null>(null);
@@ -51,7 +53,7 @@ export const useEntriesCsv = () => {
     } catch {
       toaster.create({
         type: 'error',
-        title: 'Could not read the file',
+        title: t('csv.readFailed'),
         closable: true,
       });
     }
@@ -63,8 +65,8 @@ export const useEntriesCsv = () => {
       setPending(null);
       toaster.create({
         type: 'success',
-        title: 'Import complete',
-        description: `${entries.length} ${entries.length === 1 ? 'flight' : 'flights'} added to your log.`,
+        title: t('csv.importDone'),
+        description: t('csv.importDoneCount', { count: entries.length }),
         closable: true,
       });
     } catch (error) {
@@ -76,8 +78,8 @@ export const useEntriesCsv = () => {
             : '';
       toaster.create({
         type: 'error',
-        title: 'Import failed',
-        description: `${reason}Some flights may have been saved. Import the file again: flights already in your log are skipped.`,
+        title: t('csv.importFailed'),
+        description: t('csv.importFailedHint', { reason }),
         closable: true,
       });
     }
@@ -90,7 +92,7 @@ export const useEntriesCsv = () => {
         type="file"
         accept=".csv,text/csv"
         hidden
-        aria-label="CSV file to import"
+        aria-label={t('csv.fileLabel')}
         tabIndex={-1}
         onChange={handleFileChange}
       />

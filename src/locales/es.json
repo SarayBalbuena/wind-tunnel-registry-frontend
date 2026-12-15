@@ -27,7 +27,8 @@
     "scheduleSync": "Programar sincronización",
     "darkTheme": "Tema oscuro",
     "lightTheme": "Tema claro",
-    "logout": "Cerrar sesión"
+    "logout": "Cerrar sesión",
+    "toggleColorMode": "Cambiar el modo de color"
   },
   "auth": {
     "continueWithGoogle": "Continuar con Google",
@@ -260,7 +261,9 @@
       "DUPLICATE_NAME": "Tu nombre aparece dos veces en este turno",
       "FIRST_NAME": "Encontrado solo con tu nombre de pila",
       "SHARED": "Sesión compartida"
-    }
+    },
+    "startFailed": "No se pudo iniciar el escaneo. Inténtalo de nuevo en un momento.",
+    "stopFailed": "No se pudo detener el escaneo. Inténtalo de nuevo en un momento."
   },
   "pending": {
     "title": "Vuelos por confirmar",
@@ -426,5 +429,57 @@
     "noFlightsOn": "Sin vuelos el {{date}}",
     "less": "Menos",
     "more": "Más"
+  },
+  "csv": {
+    "empty": "El archivo está vacío.",
+    "noHeader": "No se encontró la fila de encabezado. El archivo necesita una fila con al menos una columna de fecha y otra de minutos (date, minutes, type, note).",
+    "tooManyRows": "El archivo tiene más de {{max}} filas. Divídelo e impórtalo por partes.",
+    "table": " (tabla {{n}})",
+    "missingDate": "falta la fecha",
+    "noYear": "la fecha \"{{value}}\" no tiene año",
+    "invalidDate": "fecha no válida \"{{value}}\"",
+    "missingMinutes": "faltan los minutos",
+    "minutesRange": "los minutos \"{{value}}\" deben ser un número entero de 1 a {{max}}",
+    "unknownType": "tipo desconocido \"{{value}}\"",
+    "noteLong": "la nota supera los {{max}} caracteres",
+    "readFailed": "No se pudo leer el archivo",
+    "importDone": "Importación completada",
+    "importDoneCount_one": "Se añadió {{count}} vuelo a tu registro.",
+    "importDoneCount_other": "Se añadieron {{count}} vuelos a tu registro.",
+    "importFailed": "Error al importar",
+    "importFailedHint": "{{reason}}Puede que se hayan guardado algunos vuelos. Vuelve a importar el archivo: los vuelos que ya están en tu registro se omiten.",
+    "fileLabel": "Archivo CSV para importar"
+  },
+  "data": {
+    "title": "Importar y exportar",
+    "lead": "Trae tus vuelos desde una hoja de cálculo, o llévalos a una.",
+    "step1": {
+      "title": "Descarga la plantilla",
+      "text": "Un CSV con la fila de encabezado y dos vuelos de ejemplo. Ábrelo en Excel, Numbers o Google Sheets.",
+      "button": "Descargar plantilla"
+    },
+    "step2": {
+      "title": "Rellena tus vuelos",
+      "text": "Una fila por vuelo. Deja la primera fila tal cual y borra los dos ejemplos.",
+      "caption": "Columnas de la plantilla con un ejemplo"
+    },
+    "required": "Obligatorio",
+    "optional": "Opcional",
+    "exampleNote": "Primera sesión",
+    "rules": {
+      "date": "<strong>date</strong>: <code>2026-03-09</code>, o con el día primero como <code>09/03/26</code>. Una fecha sin año se omite.",
+      "type": "<strong>type</strong>: <code>INDIVIDUAL</code> (individual) o <code>SHARED</code> (grupo). Si está vacío, eliges uno para esas filas.",
+      "minutes": "<strong>minutes</strong>: tiempo de vuelo en minutos, hasta 1440."
+    },
+    "step3": {
+      "title": "Súbelo y revisa la vista previa",
+      "text": "Antes de guardar nada ves cuántos vuelos se añadirán y qué filas se omiten. Los vuelos que ya están en tu registro se omiten, así que subir el mismo archivo dos veces es seguro.",
+      "button": "Elegir archivo CSV"
+    },
+    "export": {
+      "title": "Exportar",
+      "text": "Todo tu registro en un CSV, con el mismo formato que la plantilla.",
+      "button": "Exportar CSV"
+    }
   }
 }

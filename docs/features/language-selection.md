@@ -36,6 +36,26 @@
   - **When** they reload the page
   - **Then** the language group title is still "Idioma" and "Español" is still checked. `derived`
 
+- [ ] **AC-11: Texts translated across the application** `layer: ac` `critical`
+  - **Given** the active language is `fr` and the session is started
+  - **When** they go through the dashboard tabs
+  - **Then** the tabs are named "Résumé", "Carnet de vols", "Statistiques" and "Paiements", and the header button says "Nouvelle entrée". `derived`: "multi language project"
+
+- [ ] **AC-12: Dates follow the language** `layer: regression`
+  - **Given** the active language is `es` and there is an entry dated `2026-03-01`
+  - **When** it is shown in the flight log
+  - **Then** the date reads "1 mar 2026" and the month heading reads "marzo de 2026". `derived`
+
+- [ ] **AC-13: Correct plurals** `layer: regression`
+  - **Given** the active language is `ca`
+  - **When** one month has 1 flight and another has 2
+  - **Then** the summaries read "1 vol" and "2 vols". `derived`
+
+- [ ] **AC-14: Translated validation messages** `layer: regression`
+  - **Given** the active language is `es` and the entry form is open
+  - **When** it is submitted with 0 minutes
+  - **Then** the error reads "Los minutos deben ser mayores que 0". `derived`
+
 ## Edge Cases and Validations
 - [ ] **AC-06: Unsupported stored value** `layer: regression`
   - **Given** `localStorage['language']` is `de`

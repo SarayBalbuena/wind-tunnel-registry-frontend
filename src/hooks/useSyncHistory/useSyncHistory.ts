@@ -9,6 +9,7 @@ import {
 } from '@services/syncService/sync.service.ts';
 import { ApiError } from '@services/utils/apiFetch.ts';
 import useSWR from 'swr';
+import { i18n } from '@/i18n/i18n.ts';
 import { POLL_MS } from './useSyncHistory.constants.ts';
 
 export const SYNC_HISTORY_KEY = 'sync-history';
@@ -63,7 +64,7 @@ export const useSyncHistory = () => {
       setStartError(
         caught instanceof ApiError && caught.details
           ? caught.details
-          : 'Could not start the scan. Try again in a moment.',
+          : i18n.t('sync.startFailed'),
       );
     }
   };
@@ -73,7 +74,7 @@ export const useSyncHistory = () => {
     try {
       await mutate(await cancelSyncHistory(), { revalidate: false });
     } catch {
-      setStartError('Could not stop the scan. Try again in a moment.');
+      setStartError(i18n.t('sync.stopFailed'));
     }
   };
 
