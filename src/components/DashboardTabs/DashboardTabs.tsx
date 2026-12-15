@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { useScrollHints } from '@hooks/useScrollHints/useScrollHints.ts';
 import { getClassNames } from '@services/utils/getClassNames.ts';
-import { centerSelectedTab, getScrollHints } from './DashboardTabs.helpers.ts';
+import { centerSelectedTab } from './DashboardTabs.helpers.ts';
 import styles from './DashboardTabs.module.css';
 
 const TABS = [
@@ -15,8 +16,6 @@ const TABS = [
 export const DashboardTabs = () => {
   const { pathname } = useLocation();
   const tabsRef = useRef<HTMLElement>(null);
-  const [canScrollStart, setCanScrollStart] = useState(false);
-  const [canScrollEnd, setCanScrollEnd] = useState(false);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: pathname changes which tab is selected
   useEffect(() => {
@@ -24,24 +23,7 @@ export const DashboardTabs = () => {
     if (tabs) centerSelectedTab(tabs);
   }, [pathname]);
 
-  useEffect(() => {
-    const tabs = tabsRef.current;
-    if (!tabs) return;
-
-    const update = () => {
-      const hints = getScrollHints(tabs);
-      setCanScrollStart(hints.canScrollStart);
-      setCanScrollEnd(hints.canScrollEnd);
-    };
-
-    update();
-    tabs.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => {
-      tabs.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
-  }, []);
+  const { canScrollStart, canScrollEnd } = useScrollHints(tabsRef);
 
   return (
     <div className={styles.dashboardTabsShell}>
