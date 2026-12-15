@@ -1,5 +1,6 @@
 import { Icon } from '@chakra-ui/react';
 import { getClassNames } from '@services/utils/getClassNames.ts';
+import { getVariantClass } from '@services/utils/getVariantClass.ts';
 import { LuClock, LuPencil, LuPlus } from 'react-icons/lu';
 import styles from './HomeFeatures.module.css';
 import { type Feature, type Step } from './HomeFeatures.types.ts';
@@ -39,41 +40,49 @@ const STEPS: Step[] = [
 
 export const HomeFeatures = () => (
   <>
-    <section className={styles.section} aria-labelledby="home-features-title">
-      <h2 id="home-features-title" className={styles.title}>
+    <section
+      className={styles.homeFeaturesSection}
+      aria-labelledby="home-features-title"
+    >
+      <h2 id="home-features-title" className={styles.homeFeaturesTitle}>
         Everything you need to track your time
       </h2>
-      <p className={styles.subtitle}>
+      <p className={styles.homeFeaturesSubtitle}>
         Add a flight in seconds and see exactly how much time you have in the
         tunnel.
       </p>
-      <div className={styles.tiles}>
+      <div className={styles.homeFeaturesTiles}>
         {FEATURES.map((feature) => (
           <div
             key={feature.title}
             className={getClassNames({
-              [styles.tile]: true,
-              [styles[feature.type]]: true,
+              [styles.homeFeaturesTile]: true,
+              [getVariantClass(styles, 'homeFeatures', feature.type)]: true,
             })}
           >
-            <div className={styles.iconChip}>
+            <div className={styles.homeFeaturesIconChip}>
               <Icon as={feature.icon} boxSize="5" />
             </div>
-            <h3 className={styles.tileTitle}>{feature.title}</h3>
-            <p className={styles.tileText}>{feature.description}</p>
+            <h3 className={styles.homeFeaturesTileTitle}>{feature.title}</h3>
+            <p className={styles.homeFeaturesTileText}>{feature.description}</p>
           </div>
         ))}
       </div>
     </section>
 
-    <section className={styles.section} aria-labelledby="home-steps-title">
-      <h2 id="home-steps-title" className={styles.title}>
+    <section
+      className={styles.homeFeaturesSection}
+      aria-labelledby="home-steps-title"
+    >
+      <h2 id="home-steps-title" className={styles.homeFeaturesTitle}>
         How it works
       </h2>
-      <p className={styles.subtitle}>Three steps, and you are set.</p>
-      <ol className={styles.steps}>
+      <p className={styles.homeFeaturesSubtitle}>
+        Three steps, and you are set.
+      </p>
+      <ol className={styles.homeFeaturesSteps}>
         {STEPS.map((step) => (
-          <li key={step.title} className={styles.step}>
+          <li key={step.title} className={styles.homeFeaturesStep}>
             <div>
               <b>{step.title}</b>
               <span>{step.description}</span>
