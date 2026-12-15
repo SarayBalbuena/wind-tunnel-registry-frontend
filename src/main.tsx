@@ -1,4 +1,5 @@
 import './instrumentation';
+import './i18n/i18n';
 import '@fontsource-variable/inter';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

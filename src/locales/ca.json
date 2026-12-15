@@ -1,0 +1,11 @@
+{
+  "language": {
+    "label": "Idioma",
+    "names": {
+      "en": "English",
+      "es": "Español",
+      "ca": "Català",
+      "fr": "Français"
+    }
+  }
+}

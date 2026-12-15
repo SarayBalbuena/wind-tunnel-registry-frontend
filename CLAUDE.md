@@ -34,6 +34,7 @@ src/
   components/     Feature components (PascalCase folders) + ui/ (Chakra-generated primitives, kebab-case)
   pages/          Route-level components, lazy-loaded via routes/lazyRoutes.ts
   context/        React contexts: Auth, DashboardData (server data), DashboardUI (reducer for modals)
+  i18n/           i18next setup + language helpers; translations live in locales/
   hooks/          One folder per hook: SWR queries/mutations, context accessors, form logic
   services/       API layer: <domain>Service/<domain>.service.ts + .types.ts; utils/apiFetch.ts
   tests/          testing.tsx (custom render), MSW server + handlers, mocks/, utils/
@@ -41,7 +42,7 @@ src/
 ```
 
 Deeper docs:
-- `docs/architecture/` — data flow, state management, routing/auth, observability
+- `docs/architecture/` — data flow, state management, routing/auth, observability, i18n
 - `docs/styleguide/` — code conventions, components, styling/theming, testing
 
 ## Key conventions (read the styleguide for details)
