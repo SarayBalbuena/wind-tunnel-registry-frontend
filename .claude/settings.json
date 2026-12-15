@@ -71,5 +71,8 @@
         ]
       }
     ]
+  },
+  "enabledPlugins": {
+    "i18n-ai@saray-plugins": true
   }
 }
