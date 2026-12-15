@@ -95,5 +95,108 @@
       "entryIndividual": "1-on-1 · Nov 2",
       "entryShared": "Group · Oct 28"
     }
+  },
+  "common": {
+    "cancel": "Cancel"
+  },
+  "entries": {
+    "deleted": "Entry deleted",
+    "undo": "Undo",
+    "flightCount_one": "{{count}} flight",
+    "flightCount_other": "{{count}} flights",
+    "sort": {
+      "label": "Sort entries",
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "longest": "Longest first"
+    },
+    "filters": {
+      "byType": "Filter by type",
+      "all": "All",
+      "unpaidOnly": "Unpaid only",
+      "byDate": "Filter by date",
+      "searchNotes": "Search notes",
+      "clear": "Clear filters"
+    },
+    "type": {
+      "individual": "1-on-1",
+      "shared": "Group",
+      "sharedShort": "group",
+      "sessionType": "Session type: {{type}}"
+    },
+    "payment": {
+      "paid": "Paid",
+      "bonus": "Free session",
+      "partial": "Partly paid",
+      "unpaid": "Unpaid",
+      "uncovered": "{{time}} uncovered"
+    },
+    "card": {
+      "edit": "Edit flight from {{date}}",
+      "delete": "Delete flight from {{date}}"
+    },
+    "state": {
+      "empty": {
+        "title": "No flights registered yet.",
+        "text": "Log your first session and your totals will start to fill in.",
+        "action": "Log your first flight"
+      },
+      "noMatch": {
+        "title": "No flights found",
+        "text": "Nothing matches the current filters.",
+        "action": "Show all flights"
+      },
+      "error": {
+        "title": "Error loading entries",
+        "text": "Check your connection and try again.",
+        "action": "Try again"
+      }
+    },
+    "form": {
+      "createTitle": "Create entry",
+      "editTitle": "Edit entry",
+      "create": "Create",
+      "save": "Save",
+      "type": "Type",
+      "lastUsed": "last used",
+      "date": "Date",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "minutes": "Minutes",
+      "minutesHint": "pick a common length or type your own",
+      "price": "Price",
+      "optional": "optional",
+      "priceHelp": "Used for what you owe when a pack does not cover this flight.",
+      "note": "Note",
+      "errors": {
+        "typeRequired": "Type is required",
+        "dateRequired": "Date is required",
+        "minutesRequired": "Minutes is required",
+        "minutesMin": "Minutes must be greater than 0",
+        "minutesMax": "Minutes cannot exceed {{max}}",
+        "noteMax": "Note cannot exceed 300 characters",
+        "priceNegative": "Price cannot be negative"
+      }
+    },
+    "import": {
+      "title": "Import flights",
+      "submit": "Import",
+      "submitCount_one": "Import {{count}} flight",
+      "submitCount_other": "Import {{count}} flights",
+      "defaultTypeLabel": "Rows without a type are imported as",
+      "defaultType": "Default type",
+      "flights_one": "{{count}} flight",
+      "flights_other": "{{count}} flights",
+      "toImport": "to import",
+      "duplicatesSkipped_one": "{{count}} flight already in your log, skipped",
+      "duplicatesSkipped_other": "{{count}} flights already in your log, skipped",
+      "errorRowsSkipped_one": "{{count}} row with errors, skipped",
+      "errorRowsSkipped_other": "{{count}} rows with errors, skipped",
+      "errorsLabel": "Rows with errors",
+      "errorLine": "Line {{line}}: {{message}}",
+      "more": "…and {{count}} more",
+      "nothingNew": "There is nothing new to import."
+    },
+    "title": "Flight Log"
   }
 }

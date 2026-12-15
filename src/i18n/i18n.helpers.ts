@@ -7,6 +7,10 @@ export const DEFAULT_LANGUAGE: Language = 'en';
 // TODO(backend): persist the language in the user profile once the API supports it.
 export const LANGUAGE_STORAGE_KEY = 'language';
 
+/** BCP 47 locale for dates; English keeps the US format the app always used. */
+export const getDateLocale = (language: string) =>
+  language === 'en' ? 'en-US' : language;
+
 export const isSupportedLanguage = (value: unknown): value is Language =>
   SUPPORTED_LANGUAGES.some((language) => language === value);
 

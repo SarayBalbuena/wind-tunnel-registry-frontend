@@ -1,6 +1,9 @@
 import React from 'react';
 import { Badge, Flex, Icon, IconButton } from '@chakra-ui/react';
-import { formatEntryDate } from '@components/Entries/Entries.helpers.ts';
+import {
+  formatEntryDate,
+  formatMinutes,
+} from '@components/Entries/Entries.helpers.ts';
 import {
   type EntriesCardActionsProps,
   type EntriesCardContentProps,
@@ -16,6 +19,7 @@ import { type EntryCoverageStatus } from '@services/entriesService/entries.servi
 import { getTimeParts } from '@services/reportsService/utils/reports.utils.ts';
 import { getClassNames } from '@services/utils/getClassNames.ts';
 import { getVariantClass } from '@services/utils/getVariantClass.ts';
+import { useTranslation } from 'react-i18next';
 import {
   HiOutlinePencil,
   HiOutlineTrash,
@@ -36,39 +40,45 @@ const Header = ({ children }: EntriesCardHeaderProps) => (
   <div className={styles.entriesCardHeader}>{children}</div>
 );
 
-const EntryDate = ({ date }: EntriesCardDateProps) => (
-  <time className={styles.entriesCardDate} dateTime={date}>
-    {formatEntryDate(date)}
-  </time>
-);
+const EntryDate = ({ date }: EntriesCardDateProps) => {
+  useTranslation(); // re-render when the language changes
+
+  return (
+    <time className={styles.entriesCardDate} dateTime={date}>
+      {formatEntryDate(date)}
+    </time>
+  );
+};
 
 const TYPE_CONFIG: Record<
   string,
   {
     icon: typeof HiOutlineUser;
-    label: string;
+    labelKey: string;
     className: string;
   }
 > = {
   INDIVIDUAL: {
     icon: HiOutlineUser,
-    label: '1-on-1',
+    labelKey: 'entries.type.individual',
     className: styles.entriesCardIndividualBadge,
   },
   DEFAULT: {
     icon: HiOutlineUsers,
-    label: 'group',
+    labelKey: 'entries.type.sharedShort',
     className: styles.entriesCardSharedBadge,
   },
 };
 
 const Type = ({ type }: EntriesCardTypeProps) => {
+  const { t } = useTranslation();
   const config = TYPE_CONFIG[type] ?? TYPE_CONFIG.DEFAULT;
+  const label = t(config.labelKey);
 
   return (
     <Badge
       className={config.className}
-      aria-label={`Session type: ${config.label}`}
+      aria-label={t('entries.type.sessionType', { type: label })}
       display="flex"
       alignItems="center"
       gap="1"
@@ -77,7 +87,7 @@ const Type = ({ type }: EntriesCardTypeProps) => {
       borderRadius="full"
     >
       <Icon as={config.icon} />
-      {config.label}
+      {label}
     </Badge>
   );
 };
@@ -100,20 +110,20 @@ const Minutes = ({ minutes }: EntriesCardMinutesProps) => {
   );
 };
 
-const PAYMENT_LABELS: Record<EntryCoverageStatus, string> = {
-  PAID: 'Paid',
-  BONUS: 'Free session',
-  PARTIAL: 'Partly paid',
-  UNPAID: 'Unpaid',
+const PAYMENT_LABEL_KEYS: Record<EntryCoverageStatus, string> = {
+  PAID: 'entries.payment.paid',
+  BONUS: 'entries.payment.bonus',
+  PARTIAL: 'entries.payment.partial',
+  UNPAID: 'entries.payment.unpaid',
 };
 
 const Payment = ({ coverage }: EntriesCardPaymentProps) => {
+  const { t } = useTranslation();
+
   if (!coverage) return null;
 
   const uncovered = coverage.uncoveredMinutes
-    ? ` · ${getTimeParts(coverage.uncoveredMinutes)
-        .map((part) => `${part.value} ${part.unit}`)
-        .join(' ')} uncovered`
+    ? ` · ${t('entries.payment.uncovered', { time: formatMinutes(coverage.uncoveredMinutes) })}`
     : '';
 
   return (
@@ -125,7 +135,7 @@ const Payment = ({ coverage }: EntriesCardPaymentProps) => {
       })}
       data-testid="entry-payment"
     >
-      {PAYMENT_LABELS[coverage.status]}
+      {t(PAYMENT_LABEL_KEYS[coverage.status])}
       {uncovered}
     </span>
   );
@@ -149,30 +159,34 @@ const actionButtonStyles = {
 };
 
 // Hidden until hover or keyboard focus on pointer devices (see the CSS module)
-const Actions = ({ onEdit, onDelete, date }: EntriesCardActionsProps) => (
-  <Flex gap="1" justify="flex-end" className={styles.entriesCardActions}>
-    <IconButton
-      variant="subtle"
-      colorPalette="blue"
-      onClick={onEdit}
-      aria-label={`Edit flight from ${date}`}
-      size="sm"
-      {...actionButtonStyles}
-    >
-      <HiOutlinePencil />
-    </IconButton>
-    <IconButton
-      variant="subtle"
-      colorPalette="red"
-      onClick={onDelete}
-      aria-label={`Delete flight from ${date}`}
-      size="sm"
-      {...actionButtonStyles}
-    >
-      <HiOutlineTrash />
-    </IconButton>
-  </Flex>
-);
+const Actions = ({ onEdit, onDelete, date }: EntriesCardActionsProps) => {
+  const { t } = useTranslation();
+
+  return (
+    <Flex gap="1" justify="flex-end" className={styles.entriesCardActions}>
+      <IconButton
+        variant="subtle"
+        colorPalette="blue"
+        onClick={onEdit}
+        aria-label={t('entries.card.edit', { date })}
+        size="sm"
+        {...actionButtonStyles}
+      >
+        <HiOutlinePencil />
+      </IconButton>
+      <IconButton
+        variant="subtle"
+        colorPalette="red"
+        onClick={onDelete}
+        aria-label={t('entries.card.delete', { date })}
+        size="sm"
+        {...actionButtonStyles}
+      >
+        <HiOutlineTrash />
+      </IconButton>
+    </Flex>
+  );
+};
 
 EntriesCard.Header = Header;
 EntriesCard.Date = EntryDate;

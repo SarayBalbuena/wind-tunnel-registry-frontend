@@ -95,5 +95,108 @@
       "entryIndividual": "Individuel · 2 nov.",
       "entryShared": "Groupe · 28 oct."
     }
+  },
+  "common": {
+    "cancel": "Annuler"
+  },
+  "entries": {
+    "deleted": "Entrée supprimée",
+    "undo": "Annuler",
+    "flightCount_one": "{{count}} vol",
+    "flightCount_other": "{{count}} vols",
+    "sort": {
+      "label": "Trier les entrées",
+      "newest": "Plus récentes d'abord",
+      "oldest": "Plus anciennes d'abord",
+      "longest": "Plus longues d'abord"
+    },
+    "filters": {
+      "byType": "Filtrer par type",
+      "all": "Tous",
+      "unpaidOnly": "Impayés uniquement",
+      "byDate": "Filtrer par date",
+      "searchNotes": "Chercher notes",
+      "clear": "Effacer les filtres"
+    },
+    "type": {
+      "individual": "Individuel",
+      "shared": "Groupe",
+      "sharedShort": "groupe",
+      "sessionType": "Type de session : {{type}}"
+    },
+    "payment": {
+      "paid": "Payé",
+      "bonus": "Session offerte",
+      "partial": "Partiellement payé",
+      "unpaid": "Impayé",
+      "uncovered": "{{time}} non couvertes"
+    },
+    "card": {
+      "edit": "Modifier le vol du {{date}}",
+      "delete": "Supprimer le vol du {{date}}"
+    },
+    "state": {
+      "empty": {
+        "title": "Aucun vol enregistré pour l'instant.",
+        "text": "Enregistrez votre première session et vos totaux commenceront à se remplir.",
+        "action": "Enregistrer votre premier vol"
+      },
+      "noMatch": {
+        "title": "Aucun vol trouvé",
+        "text": "Rien ne correspond aux filtres actuels.",
+        "action": "Afficher tous les vols"
+      },
+      "error": {
+        "title": "Erreur de chargement des entrées",
+        "text": "Vérifiez votre connexion et réessayez.",
+        "action": "Réessayer"
+      }
+    },
+    "form": {
+      "createTitle": "Créer une entrée",
+      "editTitle": "Modifier l'entrée",
+      "create": "Créer",
+      "save": "Enregistrer",
+      "type": "Type",
+      "lastUsed": "dernier utilisé",
+      "date": "Date",
+      "today": "Aujourd'hui",
+      "yesterday": "Hier",
+      "minutes": "Minutes",
+      "minutesHint": "choisissez une durée courante ou saisissez la vôtre",
+      "price": "Prix",
+      "optional": "facultatif",
+      "priceHelp": "Sert à calculer ce que vous devez quand un forfait ne couvre pas ce vol.",
+      "note": "Note",
+      "errors": {
+        "typeRequired": "Le type est obligatoire",
+        "dateRequired": "La date est obligatoire",
+        "minutesRequired": "Les minutes sont obligatoires",
+        "minutesMin": "Les minutes doivent être supérieures à 0",
+        "minutesMax": "Les minutes ne peuvent pas dépasser {{max}}",
+        "noteMax": "La note ne peut pas dépasser 300 caractères",
+        "priceNegative": "Le prix ne peut pas être négatif"
+      }
+    },
+    "import": {
+      "title": "Importer des vols",
+      "submit": "Importer",
+      "submitCount_one": "Importer {{count}} vol",
+      "submitCount_other": "Importer {{count}} vols",
+      "defaultTypeLabel": "Les lignes sans type sont importées comme",
+      "defaultType": "Type par défaut",
+      "flights_one": "{{count}} vol",
+      "flights_other": "{{count}} vols",
+      "toImport": "à importer",
+      "duplicatesSkipped_one": "{{count}} vol déjà dans votre carnet, ignoré",
+      "duplicatesSkipped_other": "{{count}} vols déjà dans votre carnet, ignorés",
+      "errorRowsSkipped_one": "{{count}} ligne avec des erreurs, ignorée",
+      "errorRowsSkipped_other": "{{count}} lignes avec des erreurs, ignorées",
+      "errorsLabel": "Lignes avec des erreurs",
+      "errorLine": "Ligne {{line}} : {{message}}",
+      "more": "…et {{count}} de plus",
+      "nothingNew": "Il n'y a rien de nouveau à importer."
+    },
+    "title": "Carnet de vols"
   }
 }
