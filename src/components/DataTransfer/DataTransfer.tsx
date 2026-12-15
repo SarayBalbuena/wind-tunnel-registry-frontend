@@ -6,28 +6,30 @@ export const DataTransfer = () => {
   const csv = useEntriesCsv();
 
   return (
-    <div className={styles.page}>
-      <div className={styles.header}>
-        <h2 className={styles.title}>Import and export</h2>
-        <p className={styles.lead}>
+    <div className={styles.dataTransferPage}>
+      <div className={styles.dataTransferHeader}>
+        <h2 className={styles.dataTransferTitle}>Import and export</h2>
+        <p className={styles.dataTransferLead}>
           Bring your flights in from a spreadsheet, or take them out to one.
         </p>
       </div>
 
-      <section className={styles.step}>
-        <span className={styles.number} aria-hidden="true">
+      <section className={styles.dataTransferStep}>
+        <span className={styles.dataTransferNumber} aria-hidden="true">
           1
         </span>
-        <div className={styles.body}>
-          <h3 className={styles.stepTitle}>Download the template</h3>
-          <p className={styles.text}>
+        <div className={styles.dataTransferBody}>
+          <h3 className={styles.dataTransferStepTitle}>
+            Download the template
+          </h3>
+          <p className={styles.dataTransferText}>
             A CSV with the header row and two example flights. Open it in Excel,
             Numbers or Google Sheets.
           </p>
           <div>
             <button
               type="button"
-              className={styles.button}
+              className={styles.dataTransferButton}
               onClick={downloadCsvTemplate}
             >
               Download template
@@ -36,20 +38,20 @@ export const DataTransfer = () => {
         </div>
       </section>
 
-      <section className={styles.step}>
-        <span className={styles.number} aria-hidden="true">
+      <section className={styles.dataTransferStep}>
+        <span className={styles.dataTransferNumber} aria-hidden="true">
           2
         </span>
-        <div className={styles.body}>
-          <h3 className={styles.stepTitle}>Fill in your flights</h3>
-          <p className={styles.text}>
+        <div className={styles.dataTransferBody}>
+          <h3 className={styles.dataTransferStepTitle}>Fill in your flights</h3>
+          <p className={styles.dataTransferText}>
             One row per flight. Keep the first row as it is and delete the two
             examples.
           </p>
 
-          <div className={styles.tableWrap}>
-            <table className={styles.table}>
-              <caption className={styles.srOnly}>
+          <div className={styles.dataTransferTableWrap}>
+            <table className={styles.dataTransferTable}>
+              <caption className={styles.dataTransferSrOnly}>
                 Template columns with an example
               </caption>
               <thead>
@@ -59,7 +61,7 @@ export const DataTransfer = () => {
                   <th scope="col">minutes</th>
                   <th scope="col">note</th>
                 </tr>
-                <tr className={styles.required}>
+                <tr className={styles.dataTransferRequired}>
                   <td>Required</td>
                   <td>Optional</td>
                   <td>Required</td>
@@ -83,7 +85,7 @@ export const DataTransfer = () => {
             </table>
           </div>
 
-          <ul className={styles.rules}>
+          <ul className={styles.dataTransferRules}>
             <li>
               <strong>date</strong>: <code>2026-03-09</code>, or day first as{' '}
               <code>09/03/26</code>. A date without a year is skipped.
@@ -100,13 +102,15 @@ export const DataTransfer = () => {
         </div>
       </section>
 
-      <section className={styles.step}>
-        <span className={styles.number} aria-hidden="true">
+      <section className={styles.dataTransferStep}>
+        <span className={styles.dataTransferNumber} aria-hidden="true">
           3
         </span>
-        <div className={styles.body}>
-          <h3 className={styles.stepTitle}>Upload it and check the preview</h3>
-          <p className={styles.text}>
+        <div className={styles.dataTransferBody}>
+          <h3 className={styles.dataTransferStepTitle}>
+            Upload it and check the preview
+          </h3>
+          <p className={styles.dataTransferText}>
             Before anything is saved you see how many flights will be added and
             which rows are skipped. Flights already in your log are skipped, so
             uploading the same file twice is safe.
@@ -114,7 +118,7 @@ export const DataTransfer = () => {
           <div>
             <button
               type="button"
-              className={styles.primary}
+              className={styles.dataTransferPrimary}
               disabled={!csv.canImport}
               onClick={csv.chooseFile}
             >
@@ -124,16 +128,16 @@ export const DataTransfer = () => {
         </div>
       </section>
 
-      <section className={styles.exportBox}>
+      <section className={styles.dataTransferExportBox}>
         <div>
-          <h3 className={styles.stepTitle}>Export</h3>
-          <p className={styles.text}>
+          <h3 className={styles.dataTransferStepTitle}>Export</h3>
+          <p className={styles.dataTransferText}>
             Your whole log as a CSV, in the same format as the template.
           </p>
         </div>
         <button
           type="button"
-          className={styles.button}
+          className={styles.dataTransferButton}
           disabled={!csv.canExport}
           onClick={csv.exportCsv}
         >

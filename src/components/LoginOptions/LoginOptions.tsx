@@ -11,7 +11,7 @@ export const LoginOptions = () => {
   const hasMagicLinkError = searchParams.get('error') === MAGIC_LINK_ERROR;
 
   return (
-    <div className={styles.options}>
+    <div className={styles.loginOptions}>
       {hasMagicLinkError && (
         <Text role="alert" color="fg.error" fontSize="sm">
           That login link is invalid, expired or already used. Request a new one
@@ -19,7 +19,7 @@ export const LoginOptions = () => {
         </Text>
       )}
       <LoginButton />
-      <div className={styles.divider} aria-hidden="true">
+      <div className={styles.loginOptionsDivider} aria-hidden="true">
         <span>or</span>
       </div>
       <MagicLinkForm />

@@ -4,7 +4,7 @@
   flex-direction: column;
 }
 
-.nav {
+.layoutNav {
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -19,7 +19,7 @@
   -webkit-backdrop-filter: blur(12px) saturate(160%);
 }
 
-.navContainer {
+.layoutNavContainer {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -27,14 +27,14 @@
   gap: 10px;
 }
 
-.navRight {
+.layoutNavRight {
   display: flex;
   gap: 10px;
   align-items: center;
   min-width: 0;
 }
 
-.mainContainer {
+.layoutMainContainer {
   background:
     radial-gradient(
       50% 45% at 0% 0%,
@@ -58,12 +58,12 @@
   padding: 40px;
 }
 
-.createButtonText {
+.layoutCreateButtonText {
   display: inline;
 }
 
 /* Keyboard hint on the "New entry" button */
-.shortcutHint {
+.layoutShortcutHint {
   padding: 0 5px;
   border-radius: 5px;
   font: inherit;
@@ -74,37 +74,37 @@
 }
 
 @media (hover: none) {
-  .shortcutHint {
+  .layoutShortcutHint {
     display: none;
   }
 }
 
 @media screen and (max-width: 480px) {
-  .mainContainer {
+  .layoutMainContainer {
     padding: 16px;
     min-height: calc(100vh - 45px);
   }
 
-  .nav {
+  .layoutNav {
     padding: 8px 12px;
   }
 
-  .navContainer {
+  .layoutNavContainer {
     gap: 6px;
   }
 
-  .navRight {
+  .layoutNavRight {
     gap: 6px;
   }
 
-  .createButtonText,
-  .shortcutHint {
+  .layoutCreateButtonText,
+  .layoutShortcutHint {
     display: none;
   }
 }
 
 @media (min-width: 481px) {
-  .nav {
+  .layoutNav {
     padding: 10px 24px;
   }
 }
