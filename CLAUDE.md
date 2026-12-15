@@ -102,10 +102,17 @@ Never commit on `main` — use the `create-pull-request` skill. Branches: `<type
 
 A stack is PRs whose base is the previous PR's branch. Merge them one at a time, bottom first:
 
-- **Never use `gh pr merge --delete-branch` (or "delete branch" in the UI) on a PR that has another PR stacked on it.** Deleting the base branch **closes** the child PR instead of retargeting it, and a closed PR cannot change its base until its old base branch is restored.
-- Squash-merge the bottom PR (`gh pr merge <n> --squash`, no `--delete-branch`).
-- Retarget the next PR before touching its branch: `gh pr edit <next> --base main`.
-- The squash rewrites history, so the child still carries the parent's old commits. Fix it with a normal merge, not a rebase: `git switch <child> && git merge origin/main`, then push. Force pushes are denied in this repo.
-- Wait for CI on the child (`gh pr checks <n>`), confirm `git diff origin/main --stat` shows only that PR's changes, then merge it and repeat.
+- **Never use `gh pr merge --delete-branch` (or "delete branch" in the UI) on a PR that has another PR stacked on it.** Deleting the base branch **closes** the child PR instead of retargeting it, and a closed PR cannot change its base until its old base branch is restored (recreate the branch from `origin/<branch>`, then `gh pr reopen` and `gh pr edit --base main`).
+- Squash-merge the bottom PR (`gh pr merge <n> --squash`, no `--delete-branch`), only once its CI is green on the branch's latest commit.
+- Retarget the next PR: `gh pr edit <next> --base main`.
+- The squash rewrites history, so the child still carries the parent's old commits. Fix it with normal merges, never a rebase or force push (force pushes are denied here), and **in this order**:
+  1. `git merge origin/<parent-branch>` (the parent's updated tip), then
+  2. `git merge origin/main`.
+
+  Merging `main` first gives add/add conflicts in files both PRs created (e.g. `fr.json`).
+- Expect conflicts where every PR appends to the same place (`src/locales/*.json`) or where a file was rewritten in an earlier PR (e.g. a translated `docs/features/*.md`). Resolve them by keeping the child's side, then **verify** instead of trusting the merge: every key of `origin/main` is present with the same value in the resolved JSON, all four locales have the same key tree, there are no conflict markers (`grep -n '^<<<<<<<\|^=======\|^>>>>>>>'`), and no spec ID appears twice.
+- The `i18n-ai` hook rejects every Bash command while a `src/locales/*.json` file has conflict markers (it also blocks the commands that fix them). Edit those files with the Edit tool, then continue with Bash.
+- After the merge, push, wait for CI (`gh pr checks <n>`), and confirm `git diff origin/main --stat` shows only that PR's own files before merging it. Then repeat with the next PR.
+- When the stack is done, run lint, build and tests on `origin/main` before reporting it finished.
 - Delete the merged branches only after every PR above them has been retargeted to `main`.
 - Merges are human-only unless the user asks for them in chat; ask before starting a stack.
