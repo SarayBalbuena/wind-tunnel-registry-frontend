@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SyncSettingsDialog } from '@components/SyncSettings/SyncSettingsDialog';
 import { usePendingSlots } from '@hooks/usePendingSlots/usePendingSlots';
 import { useSyncActions } from '@hooks/useSyncActions/useSyncActions';
 import { useSyncHistory } from '@hooks/useSyncHistory/useSyncHistory';
 import { useSyncSettings } from '@hooks/useSyncSettings/useSyncSettings';
 import {
+  activeBlock,
+  describeBlock,
   describeHistory,
   describeSchedule,
   describeSlot,
@@ -24,6 +26,7 @@ export const PendingSessions = () => {
     settings,
     isLoading: isSettingsLoading,
     error: settingsError,
+    refresh: refreshSettings,
   } = useSyncSettings();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const { pendingSlots, isLoading, error } = usePendingSlots();
@@ -38,10 +41,17 @@ export const PendingSessions = () => {
     error: actionError,
   } = useSyncActions();
 
+  const isUnreachable = history?.stopped === 'UNREACHABLE';
+  // A failed sync or scan may mean the tunnel just blocked us: ask again
+  useEffect(() => {
+    if (actionError || isUnreachable) refreshSettings();
+  }, [actionError, isUnreachable, refreshSettings]);
+
   if (isSettingsLoading || settingsError || !settings?.available) return null;
   if (isLoading || error || !pendingSlots) return null;
 
   const hasNames = settings.names.length > 0;
+  const block = activeBlock(settings.blockedUntil);
 
   return (
     <section className={styles.panel} data-testid="pending-sessions">
@@ -62,6 +72,7 @@ export const PendingSessions = () => {
               type="button"
               className={styles.link}
               onClick={isRunning ? stop : start}
+              disabled={!isRunning && Boolean(block)}
             >
               {isRunning ? 'Stop scan' : 'Scan full history'}
             </button>
@@ -70,7 +81,7 @@ export const PendingSessions = () => {
             type="button"
             className={styles.link}
             onClick={syncNow}
-            disabled={isSyncing || !hasNames}
+            disabled={isSyncing || !hasNames || Boolean(block)}
           >
             {isSyncing ? 'Syncing…' : 'Sync now'}
           </button>
@@ -80,6 +91,12 @@ export const PendingSessions = () => {
       <p className={styles.muted} data-testid="sync-schedule">
         {describeSchedule(settings.weekdays, settings.autoSync)}
       </p>
+
+      {block && (
+        <p className={styles.muted} role="status" data-testid="sync-blocked">
+          {describeBlock(block)}
+        </p>
+      )}
 
       {!hasNames ? (
         <div className={styles.setup}>
