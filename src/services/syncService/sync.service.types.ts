@@ -105,8 +105,11 @@ export interface SyncHistoryStatus {
   skipped: number;
   /** Days the tunnel could not be read for; running the scan again retries them. */
   failedDays: number;
-  /** Why it ended early: the user stopped it, or the tunnel stopped answering. */
-  stopped?: 'CANCELLED' | 'UNREACHABLE';
+  /**
+   * Why it ended early: the user stopped it, the tunnel stopped answering, or
+   * the hourly limit of requests to the tunnel was reached (run it again later).
+   */
+  stopped?: 'CANCELLED' | 'UNREACHABLE' | 'LIMIT';
 }
 
 /** What the next history scan would read; from `GET /sync/windoor/history/estimate`. */
@@ -121,6 +124,8 @@ export interface SyncHistoryEstimate {
   estimatedMinutes: number;
   /** The history was read without gaps up to this day (YYYY-MM-DD). */
   scannedUntil?: string;
+  /** While a pause between scans lasts: when the next one can start (ISO date). */
+  nextScanAt?: string;
   /** Nothing is left to scan. */
   complete: boolean;
 }

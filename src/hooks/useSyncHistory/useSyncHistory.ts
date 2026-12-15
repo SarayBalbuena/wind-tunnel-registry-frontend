@@ -38,7 +38,8 @@ export const useSyncHistory = () => {
   const { data: estimate, mutate: refreshEstimate } = useSWR(
     isAuthenticated ? SYNC_HISTORY_ESTIMATE_KEY : null,
     getSyncHistoryEstimate,
-    { revalidateOnFocus: false },
+    // Back on the tab, the pause between scans may be over
+    { revalidateOnFocus: true },
   );
 
   const wasRunning = useRef(false);
@@ -57,6 +58,7 @@ export const useSyncHistory = () => {
     setStartError(null);
     try {
       await mutate(await startSyncHistory(), { revalidate: false });
+      void refreshEstimate();
     } catch (caught) {
       setStartError(
         caught instanceof ApiError && caught.details
