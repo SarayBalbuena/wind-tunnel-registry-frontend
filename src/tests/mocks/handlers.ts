@@ -6,6 +6,7 @@ import { PURCHASES_MOCK } from '@tests/mocks/purchases/purchasesMock.ts';
 import { REPORTS_MOCK } from '@tests/mocks/reports/reportsMock.ts';
 import {
   PENDING_SLOTS_MOCK,
+  SYNC_HISTORY_ESTIMATE_MOCK,
   SYNC_HISTORY_IDLE_MOCK,
   SYNC_RESULT_MOCK,
   SYNC_SETTINGS_MOCK,
@@ -96,6 +97,9 @@ export const handlers = [
   http.get(`${API_URL}/sync/pending`, () => {
     return HttpResponse.json(PENDING_SLOTS_MOCK, { status: 200 });
   }),
+  http.get(`${API_URL}/sync/windoor/history/estimate`, () =>
+    HttpResponse.json(SYNC_HISTORY_ESTIMATE_MOCK, { status: 200 }),
+  ),
   http.get(`${API_URL}/sync/windoor/history`, () =>
     HttpResponse.json(SYNC_HISTORY_IDLE_MOCK, { status: 200 }),
   ),

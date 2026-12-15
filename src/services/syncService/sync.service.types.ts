@@ -108,3 +108,19 @@ export interface SyncHistoryStatus {
   /** Why it ended early: the user stopped it, or the tunnel stopped answering. */
   stopped?: 'CANCELLED' | 'UNREACHABLE';
 }
+
+/** What the next history scan would read; from `GET /sync/windoor/history/estimate`. */
+export interface SyncHistoryEstimate {
+  /** YYYY-MM-DD */
+  from: string;
+  /** YYYY-MM-DD */
+  to: string;
+  /** Days of the period on the weekdays the user flies. */
+  days: number;
+  /** Rough duration; 0 when there is nothing to read. */
+  estimatedMinutes: number;
+  /** The history was read without gaps up to this day (YYYY-MM-DD). */
+  scannedUntil?: string;
+  /** Nothing is left to scan. */
+  complete: boolean;
+}

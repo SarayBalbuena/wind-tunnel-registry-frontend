@@ -2,6 +2,7 @@ import { fireEvent, within } from '@testing-library/react';
 import { server } from '@tests/mocks/server.ts';
 import {
   PENDING_SLOTS_MOCK,
+  SYNC_HISTORY_ESTIMATE_MOCK,
   SYNC_HISTORY_IDLE_MOCK,
   SYNC_SETTINGS_MOCK,
 } from '@tests/mocks/sync/syncMock.ts';
@@ -11,6 +12,7 @@ import { describe, expect, it } from 'vitest';
 import {
   activeBlock,
   describeBlock,
+  describeEstimate,
   describeHistory,
   describeSchedule,
   describeSlot,
@@ -75,7 +77,7 @@ describe('PendingSessions', () => {
       );
       expect(screen.getByRole('button', { name: 'Sync now' })).toBeDisabled();
       expect(
-        screen.getByRole('button', { name: 'Scan full history' }),
+        screen.getByRole('button', { name: 'Scan history' }),
       ).toBeDisabled();
     });
 
@@ -193,7 +195,7 @@ describe('PendingSessions', () => {
     });
   });
 
-  describe('when scanning the full history', () => {
+  describe('when scanning the history', () => {
     it('should start the scan and show its progress', async () => {
       let started = 0;
       let polls = 0;
@@ -213,7 +215,10 @@ describe('PendingSessions', () => {
       render(<PendingSessions />);
 
       fireEvent.click(
-        await screen.findByRole('button', { name: 'Scan full history' }),
+        await screen.findByRole('button', { name: 'Scan history' }),
+      );
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Start scan' }),
       );
 
       expect(
@@ -254,7 +259,7 @@ describe('PendingSessions', () => {
       ).toBeInTheDocument();
       expect(stopped).toBe(1);
       expect(
-        screen.getByRole('button', { name: 'Scan full history' }),
+        screen.getByRole('button', { name: 'Scan history' }),
       ).toBeInTheDocument();
     });
 
@@ -294,7 +299,7 @@ describe('PendingSessions', () => {
 
       expect(
         await screen.findByText(
-          'Full scan finished: 12 flights added · 3 to confirm · 40 already in your logbook',
+          'Scan finished: 12 flights added · 3 to confirm · 40 already in your logbook',
         ),
       ).toBeInTheDocument();
     });
@@ -311,12 +316,104 @@ describe('PendingSessions', () => {
       render(<PendingSessions />);
 
       fireEvent.click(
-        await screen.findByRole('button', { name: 'Scan full history' }),
+        await screen.findByRole('button', { name: 'Scan history' }),
+      );
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Start scan' }),
       );
 
       expect(await screen.findByRole('alert')).toHaveTextContent(
         'A history scan is already running',
       );
+    });
+
+    it('should say what it will read before starting', async () => {
+      let started = 0;
+      server.use(
+        http.post(`${API_URL}/sync/windoor/history`, () => {
+          started += 1;
+          return HttpResponse.json(SYNC_HISTORY_IDLE_MOCK, { status: 202 });
+        }),
+      );
+      render(<PendingSessions />);
+
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Scan history' }),
+      );
+
+      expect(
+        await screen.findByText(
+          /It will read 27 days of the tunnel schedule, from Sat, 23 Sept 2023 to Tue, 26 Mar 2024, in about 1 minute\./,
+        ),
+      ).toBeInTheDocument();
+      expect(started).toBe(0);
+    });
+
+    it('should not start when the confirmation is cancelled', async () => {
+      let started = 0;
+      server.use(
+        http.post(`${API_URL}/sync/windoor/history`, () => {
+          started += 1;
+          return HttpResponse.json(SYNC_HISTORY_IDLE_MOCK, { status: 202 });
+        }),
+      );
+      render(<PendingSessions />);
+
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Scan history' }),
+      );
+      fireEvent.click(await screen.findByRole('button', { name: 'Cancel' }));
+
+      // jsdom never finishes the exit animation, so look at the dialog state
+      await waitFor(() =>
+        expect(screen.getByRole('dialog', { hidden: true })).toHaveAttribute(
+          'data-state',
+          'closed',
+        ),
+      );
+      expect(started).toBe(0);
+    });
+
+    it('should start at once when the server gives no estimate', async () => {
+      let started = 0;
+      server.use(
+        http.get(`${API_URL}/sync/windoor/history/estimate`, () =>
+          HttpResponse.json({ message: 'Not found' }, { status: 404 }),
+        ),
+        http.post(`${API_URL}/sync/windoor/history`, () => {
+          started += 1;
+          return HttpResponse.json(SYNC_HISTORY_IDLE_MOCK, { status: 202 });
+        }),
+      );
+      render(<PendingSessions />);
+
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Scan history' }),
+      );
+
+      await waitFor(() => expect(started).toBe(1));
+    });
+
+    it('should hide the button once the whole history is scanned', async () => {
+      server.use(
+        http.get(`${API_URL}/sync/windoor/history/estimate`, () =>
+          HttpResponse.json({
+            ...SYNC_HISTORY_ESTIMATE_MOCK,
+            days: 0,
+            estimatedMinutes: 0,
+            complete: true,
+            scannedUntil: '2026-12-15',
+          }),
+        ),
+      );
+      render(<PendingSessions />);
+
+      expect(await screen.findByTestId('history-complete')).toHaveTextContent(
+        'Your schedule history is fully scanned.',
+      );
+      expect(
+        screen.queryByRole('button', { name: 'Scan history' }),
+      ).not.toBeInTheDocument();
     });
 
     it('should not offer it until a name is chosen', async () => {
@@ -325,7 +422,7 @@ describe('PendingSessions', () => {
 
       await screen.findByText(/Choose the name you appear under/);
       expect(
-        screen.queryByRole('button', { name: 'Scan full history' }),
+        screen.queryByRole('button', { name: 'Scan history' }),
       ).not.toBeInTheDocument();
     });
   });
@@ -429,19 +526,32 @@ describe('PendingSessions helpers', () => {
     );
   });
 
-  it('should describe the progress and the end of a full scan', () => {
+  it('should describe the progress and the end of a scan', () => {
     const base = { ...SYNC_HISTORY_IDLE_MOCK, chunks: 38 };
     expect(describeHistory({ ...base, running: true, done: 5 })).toBe(
       'Scanning the schedule… 5 of 38',
     );
     expect(describeHistory({ ...base, done: 38 })).toBe(
-      'Full scan finished: nothing new found',
+      'Scan finished: nothing new found',
     );
     expect(describeHistory({ ...base, done: 9, stopped: 'UNREACHABLE' })).toBe(
       'The tunnel stopped answering, scan paused at 9 of 38: nothing new found',
     );
     expect(describeHistory({ ...base, done: 38, failedDays: 3 })).toBe(
-      'Full scan finished: 3 days could not be read, scan again to retry',
+      'Scan finished: 3 days could not be read, scan again to retry',
+    );
+  });
+
+  it('should describe what a scan is about to read', () => {
+    expect(
+      describeEstimate({
+        ...SYNC_HISTORY_ESTIMATE_MOCK,
+        from: '2026-06-18',
+        to: '2026-06-18',
+        days: 1,
+      }),
+    ).toBe(
+      'It will read 1 day of the tunnel schedule, from Thu, 18 Jun 2026 to Thu, 18 Jun 2026, in about 1 minute. Days already read before are not asked again. Run it again to continue with the next period.',
     );
   });
 
