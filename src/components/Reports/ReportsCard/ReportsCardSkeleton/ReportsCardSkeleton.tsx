@@ -10,11 +10,11 @@ export const ReportsCardSkeleton = () => {
 
   return (
     <div className={containerClasses}>
-      <Skeleton width="60%" className={styles.skeletonLabel} />
-      <Skeleton width="80%" className={styles.skeletonDescription} />
+      <Skeleton width="60%" className={styles.reportsCardSkeletonLabel} />
+      <Skeleton width="80%" className={styles.reportsCardSkeletonDescription} />
       <div className={cardStyles.reportsCardValueContainer}>
-        <Skeleton width="50px" className={styles.skeletonValue} />
-        <Skeleton width="20px" className={styles.skeletonUnit} />
+        <Skeleton width="50px" className={styles.reportsCardSkeletonValue} />
+        <Skeleton width="20px" className={styles.reportsCardSkeletonUnit} />
       </div>
     </div>
   );

@@ -1,27 +1,27 @@
-.skeletonLabel {
+.reportsCardSkeletonLabel {
   height: 14px;
 }
-.skeletonDescription {
+.reportsCardSkeletonDescription {
   height: 14px;
 }
-.skeletonValue {
+.reportsCardSkeletonValue {
   height: 48px;
 }
-.skeletonUnit {
+.reportsCardSkeletonUnit {
   height: 16px;
 }
 
 @media (max-width: 480px) {
-  .skeletonLabel {
+  .reportsCardSkeletonLabel {
     height: 12px;
   }
-  .skeletonDescription {
+  .reportsCardSkeletonDescription {
     display: none;
   }
-  .skeletonValue {
+  .reportsCardSkeletonValue {
     height: 28px;
   }
-  .skeletonUnit {
+  .reportsCardSkeletonUnit {
     height: 12px;
   }
 }

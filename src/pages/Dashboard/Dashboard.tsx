@@ -7,7 +7,7 @@ import styles from './Dashboard.module.css';
 /** Summary: totals, what is unpaid and a year of activity. The rest has its own tab. */
 export const Dashboard = () => {
   return (
-    <div className={styles.summary} data-testid="dashboard-page">
+    <div className={styles.dashboardSummary} data-testid="dashboard-page">
       <Reports />
       <PendingSessions />
       <PaymentStatus hideWhenUnavailable />

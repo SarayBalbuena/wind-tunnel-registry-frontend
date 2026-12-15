@@ -1,4 +1,4 @@
-.card {
+.activityHeatmapCard {
   --cell: 12px;
   --gap: 3px;
 
@@ -12,14 +12,14 @@
   box-shadow: var(--chakra-shadows-card);
 }
 
-.header {
+.activityHeatmapHeader {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
 }
 
-.title {
+.activityHeatmapTitle {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
@@ -27,17 +27,17 @@
   color: var(--chakra-colors-fg);
 }
 
-.total {
+.activityHeatmapTotal {
   font-size: 13px;
   color: var(--chakra-colors-fg-subtle);
 }
 
-.scroller {
+.activityHeatmapScroller {
   overflow-x: auto;
   padding-bottom: 4px;
 }
 
-.graph {
+.activityHeatmapGraph {
   display: grid;
   grid-template-columns: 28px auto;
   grid-template-rows: 16px auto;
@@ -47,7 +47,7 @@
   margin-inline: auto;
 }
 
-.months {
+.activityHeatmapMonths {
   grid-column: 2;
   display: grid;
   grid-template-columns: repeat(53, var(--cell));
@@ -56,11 +56,11 @@
   color: var(--chakra-colors-fg-subtle);
 }
 
-.monthLabel {
+.activityHeatmapMonthLabel {
   white-space: nowrap;
 }
 
-.weekdays {
+.activityHeatmapWeekdays {
   display: grid;
   grid-template-rows: repeat(7, var(--cell));
   row-gap: var(--gap);
@@ -69,7 +69,7 @@
   color: var(--chakra-colors-fg-subtle);
 }
 
-.grid {
+.activityHeatmapGrid {
   display: grid;
   grid-auto-flow: column;
   grid-template-rows: repeat(7, var(--cell));
@@ -77,17 +77,17 @@
   gap: var(--gap);
 }
 
-.cell {
+.activityHeatmapCell {
   width: var(--cell);
   height: var(--cell);
   border-radius: 3px;
 }
 
-.level0 {
+.activityHeatmapLevel0 {
   background: color-mix(in srgb, var(--chakra-colors-fg) 9%, transparent);
 }
 
-.level1 {
+.activityHeatmapLevel1 {
   background: color-mix(
     in srgb,
     var(--chakra-colors-blue-500) 30%,
@@ -95,7 +95,7 @@
   );
 }
 
-.level2 {
+.activityHeatmapLevel2 {
   background: color-mix(
     in srgb,
     var(--chakra-colors-blue-500) 55%,
@@ -103,7 +103,7 @@
   );
 }
 
-.level3 {
+.activityHeatmapLevel3 {
   background: color-mix(
     in srgb,
     var(--chakra-colors-blue-500) 80%,
@@ -111,11 +111,11 @@
   );
 }
 
-.level4 {
+.activityHeatmapLevel4 {
   background: var(--chakra-colors-blue-500);
 }
 
-.legend {
+.activityHeatmapLegend {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -124,42 +124,42 @@
   color: var(--chakra-colors-fg-subtle);
 }
 
-.legend span:first-child {
+.activityHeatmapLegend span:first-child {
   margin-right: 4px;
 }
 
-.legend span:last-child {
+.activityHeatmapLegend span:last-child {
   margin-left: 4px;
 }
 
-@media (max-width: 480px) {
-  .card {
-    padding: 14px;
-  }
-}
-
-.headerRight {
+.activityHeatmapHeaderRight {
   display: flex;
   align-items: baseline;
   gap: 14px;
 }
 
-.link {
+.activityHeatmapLink {
   font-size: 13px;
   font-weight: 600;
   color: var(--chakra-colors-blue-600);
 }
 
-:global(.dark) .link {
+:global(.dark) .activityHeatmapLink {
   color: var(--chakra-colors-blue-300);
 }
 
-.cellLink:hover {
+.activityHeatmapCellLink:hover {
   outline: 2px solid var(--chakra-colors-fg);
   outline-offset: 1px;
 }
 
-.cellLink:focus-visible {
+.activityHeatmapCellLink:focus-visible {
   outline: 2px solid var(--chakra-colors-blue-500);
   outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .activityHeatmapCard {
+    padding: 14px;
+  }
 }

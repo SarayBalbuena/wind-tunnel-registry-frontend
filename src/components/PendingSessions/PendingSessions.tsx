@@ -62,14 +62,17 @@ export const PendingSessions = () => {
   const scanPause = activeBlock(estimate?.nextScanAt);
 
   return (
-    <section className={styles.panel} data-testid="pending-sessions">
-      <header className={styles.header}>
-        <h2 className={styles.title}>Flights to confirm</h2>
-        <div className={styles.actions}>
+    <section
+      className={styles.pendingSessionsPanel}
+      data-testid="pending-sessions"
+    >
+      <header className={styles.pendingSessionsHeader}>
+        <h2 className={styles.pendingSessionsTitle}>Flights to confirm</h2>
+        <div className={styles.pendingSessionsActions}>
           {hasNames && (
             <button
               type="button"
-              className={styles.link}
+              className={styles.pendingSessionsLink}
               onClick={() => setIsSettingsOpen(true)}
             >
               My name
@@ -78,7 +81,7 @@ export const PendingSessions = () => {
           {hasNames && (isRunning || !isHistoryComplete) && (
             <button
               type="button"
-              className={styles.link}
+              className={styles.pendingSessionsLink}
               onClick={
                 isRunning
                   ? stop
@@ -94,7 +97,7 @@ export const PendingSessions = () => {
           )}
           <button
             type="button"
-            className={styles.link}
+            className={styles.pendingSessionsLink}
             onClick={syncNow}
             disabled={isSyncing || !hasNames || Boolean(block)}
           >
@@ -103,48 +106,58 @@ export const PendingSessions = () => {
         </div>
       </header>
 
-      <p className={styles.muted} data-testid="sync-schedule">
+      <p className={styles.pendingSessionsMuted} data-testid="sync-schedule">
         {describeSchedule(settings.weekdays, settings.autoSync)}
       </p>
 
       {block && (
-        <p className={styles.muted} role="status" data-testid="sync-blocked">
+        <p
+          className={styles.pendingSessionsMuted}
+          role="status"
+          data-testid="sync-blocked"
+        >
           {describeBlock(block)}
         </p>
       )}
 
       {!hasNames ? (
-        <div className={styles.setup}>
-          <p className={styles.muted}>
+        <div className={styles.pendingSessionsSetup}>
+          <p className={styles.pendingSessionsMuted}>
             Choose the name you appear under on the tunnel schedule to start
             importing your flights.
           </p>
           <button
             type="button"
-            className={styles.primary}
+            className={styles.pendingSessionsPrimary}
             onClick={() => setIsSettingsOpen(true)}
           >
             Choose my name
           </button>
         </div>
       ) : pendingSlots.length === 0 ? (
-        <p className={styles.muted}>No flights waiting for you.</p>
+        <p className={styles.pendingSessionsMuted}>
+          No flights waiting for you.
+        </p>
       ) : (
-        <ul className={styles.rows}>
+        <ul className={styles.pendingSessionsRows}>
           {pendingSlots.map((slot) => {
             const label = `${formatSlotDate(slot.date)}, ${slot.time}`;
             const busy = busyId === slot.id;
 
             return (
-              <li key={slot.id} className={styles.row}>
-                <div className={styles.text}>
-                  <span className={styles.rowTitle}>{label}</span>
-                  <span className={styles.muted}>{describeSlot(slot)}</span>
+              <li key={slot.id} className={styles.pendingSessionsRow}>
+                <div className={styles.pendingSessionsText}>
+                  <span className={styles.pendingSessionsRowTitle}>
+                    {label}
+                  </span>
+                  <span className={styles.pendingSessionsMuted}>
+                    {describeSlot(slot)}
+                  </span>
                 </div>
-                <div className={styles.actions}>
+                <div className={styles.pendingSessionsActions}>
                   <button
                     type="button"
-                    className={styles.primary}
+                    className={styles.pendingSessionsPrimary}
                     onClick={() => confirm(slot.id)}
                     disabled={busy}
                     aria-label={`I flew ${label}`}
@@ -153,7 +166,7 @@ export const PendingSessions = () => {
                   </button>
                   <button
                     type="button"
-                    className={styles.link}
+                    className={styles.pendingSessionsLink}
                     onClick={() => dismiss(slot.id)}
                     disabled={busy}
                     aria-label={`Dismiss ${label}`}
@@ -168,32 +181,43 @@ export const PendingSessions = () => {
       )}
 
       {scanPause && !isRunning && !isHistoryComplete && (
-        <p className={styles.muted} role="status" data-testid="scan-pause">
+        <p
+          className={styles.pendingSessionsMuted}
+          role="status"
+          data-testid="scan-pause"
+        >
           {describeScanPause(scanPause)}
         </p>
       )}
       {isHistoryComplete && !isRunning && (
-        <p className={styles.muted} data-testid="history-complete">
+        <p
+          className={styles.pendingSessionsMuted}
+          data-testid="history-complete"
+        >
           Your schedule history is fully scanned.
         </p>
       )}
       {history && history.chunks > 0 && (
-        <p className={styles.muted} role="status" aria-live="polite">
+        <p
+          className={styles.pendingSessionsMuted}
+          role="status"
+          aria-live="polite"
+        >
           {describeHistory(history)}
         </p>
       )}
       {startError && (
-        <p className={styles.errorText} role="alert">
+        <p className={styles.pendingSessionsErrorText} role="alert">
           {startError}
         </p>
       )}
       {actionError && (
-        <p className={styles.errorText} role="alert">
+        <p className={styles.pendingSessionsErrorText} role="alert">
           Something went wrong. Try again in a moment.
         </p>
       )}
       {lastResult && !actionError && (
-        <p className={styles.muted} role="status">
+        <p className={styles.pendingSessionsMuted} role="status">
           {describeSync(lastResult)}
         </p>
       )}

@@ -1,4 +1,4 @@
-.chart {
+.monthlyChart {
   --plot-height: 180px;
 
   display: flex;
@@ -12,7 +12,7 @@
   box-shadow: var(--chakra-shadows-card);
 }
 
-.header {
+.monthlyChartHeader {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -20,7 +20,7 @@
   gap: 8px;
 }
 
-.title {
+.monthlyChartTitle {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
@@ -28,7 +28,7 @@
   color: var(--chakra-colors-fg);
 }
 
-.legend {
+.monthlyChartLegend {
   display: flex;
   gap: 14px;
   margin: 0;
@@ -38,13 +38,13 @@
   color: var(--chakra-colors-fg-muted);
 }
 
-.legend li {
+.monthlyChartLegend li {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.legend li::before {
+.monthlyChartLegend li::before {
   content: "";
   width: 10px;
   height: 10px;
@@ -52,29 +52,29 @@
   background: var(--swatch);
 }
 
-.legendIndividual {
+.monthlyChartLegendIndividual {
   --swatch: var(--chakra-colors-session-individual-accent);
 }
 
-.legendShared {
+.monthlyChartLegendShared {
   --swatch: var(--chakra-colors-session-shared-accent);
 }
 
-.empty {
+.monthlyChartEmpty {
   margin: 0;
   padding: 24px 0;
   text-align: center;
   color: var(--chakra-colors-fg-subtle);
 }
 
-.plot {
+.monthlyChartPlot {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 10px;
 }
 
 /* Axis labels: top, middle and bottom of the plot area */
-.yAxis {
+.monthlyChartYAxis {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -86,11 +86,11 @@
   color: var(--chakra-colors-fg-subtle);
 }
 
-.columnsArea {
+.monthlyChartColumnsArea {
   position: relative;
 }
 
-.grid {
+.monthlyChartGrid {
   position: absolute;
   inset: 0 0 auto 0;
   height: var(--plot-height);
@@ -100,12 +100,12 @@
   pointer-events: none;
 }
 
-.grid span {
+.monthlyChartGrid span {
   height: 1px;
   background: var(--chakra-colors-surface-border);
 }
 
-.columns {
+.monthlyChartColumns {
   position: relative;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -115,7 +115,7 @@
   list-style: none;
 }
 
-.column {
+.monthlyChartColumn {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -123,32 +123,32 @@
   min-width: 0;
 }
 
-.barArea {
+.monthlyChartBarArea {
   position: relative;
   width: 100%;
   height: var(--plot-height);
 }
 
-.bar {
+.monthlyChartBar {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.individual {
+.monthlyChartIndividual {
   fill: var(--chakra-colors-session-individual-accent);
 }
 
-.shared {
+.monthlyChartShared {
   fill: var(--chakra-colors-session-shared-accent);
 }
 
-.barArea:hover .individual,
-.barArea:hover .shared {
+.monthlyChartBarArea:hover .monthlyChartIndividual,
+.monthlyChartBarArea:hover .monthlyChartShared {
   opacity: 0.85;
 }
 
-.label {
+.monthlyChartLabel {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -157,12 +157,12 @@
   color: var(--chakra-colors-fg-subtle);
 }
 
-.year {
+.monthlyChartYear {
   font-size: 10px;
   opacity: 0.8;
 }
 
-.tooltip {
+.monthlyChartTooltip {
   position: absolute;
   bottom: calc(100% + 6px);
   left: 50%;
@@ -183,34 +183,34 @@
   pointer-events: none;
 }
 
-.barArea:hover .tooltip {
+.monthlyChartBarArea:hover .monthlyChartTooltip {
   display: flex;
 }
 
 /* Keep tooltips of the outer columns inside the card */
-.column:nth-child(-n + 2) .tooltip {
+.monthlyChartColumn:nth-child(-n + 2) .monthlyChartTooltip {
   left: 0;
   transform: none;
 }
 
-.column:nth-last-child(-n + 2) .tooltip {
+.monthlyChartColumn:nth-last-child(-n + 2) .monthlyChartTooltip {
   left: auto;
   right: 0;
   transform: none;
 }
 
 @media (max-width: 480px) {
-  .chart {
+  .monthlyChart {
     --plot-height: 140px;
 
     padding: 14px 12px 10px;
   }
 
-  .columns {
+  .monthlyChartColumns {
     gap: 3px;
   }
 
-  .year {
+  .monthlyChartYear {
     display: none;
   }
 }
