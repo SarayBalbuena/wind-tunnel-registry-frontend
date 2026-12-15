@@ -1,4 +1,4 @@
-.page {
+.dataTransferPage {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -7,24 +7,24 @@
   margin-inline: auto;
 }
 
-.header {
+.dataTransferHeader {
   text-align: center;
 }
 
-.title {
+.dataTransferTitle {
   margin: 0;
   font-size: 24px;
   font-weight: 700;
   color: var(--chakra-colors-fg);
 }
 
-.lead {
+.dataTransferLead {
   margin: 4px 0 0;
   color: var(--chakra-colors-fg-subtle);
 }
 
-.step,
-.exportBox {
+.dataTransferStep,
+.dataTransferExportBox {
   display: flex;
   gap: 16px;
   padding: 20px;
@@ -34,13 +34,13 @@
   box-shadow: var(--chakra-shadows-card);
 }
 
-.exportBox {
+.dataTransferExportBox {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
 }
 
-.number {
+.dataTransferNumber {
   flex: none;
   width: 32px;
   height: 32px;
@@ -53,7 +53,7 @@
   background: var(--chakra-colors-blue-600);
 }
 
-.body {
+.dataTransferBody {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -61,22 +61,22 @@
   gap: 12px;
 }
 
-.stepTitle {
+.dataTransferStepTitle {
   margin: 0;
   font-size: 17px;
   font-weight: 600;
   color: var(--chakra-colors-fg);
 }
 
-.text {
+.dataTransferText {
   margin: 0;
   font-size: 14px;
   line-height: 1.5;
   color: var(--chakra-colors-fg-muted);
 }
 
-.button,
-.primary {
+.dataTransferButton,
+.dataTransferPrimary {
   min-height: 40px;
   padding: 0 16px;
   border-radius: 10px;
@@ -86,53 +86,53 @@
   cursor: pointer;
 }
 
-.button {
+.dataTransferButton {
   color: var(--chakra-colors-blue-700);
   background: transparent;
   border: 1px solid var(--chakra-colors-blue-500);
 }
 
-:global(.dark) .button {
+:global(.dark) .dataTransferButton {
   color: var(--chakra-colors-blue-200);
 }
 
-.primary {
+.dataTransferPrimary {
   color: #fff;
   background: var(--chakra-colors-blue-600);
   border: 0;
 }
 
-.button:disabled,
-.primary:disabled {
+.dataTransferButton:disabled,
+.dataTransferPrimary:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.button:focus-visible,
-.primary:focus-visible {
+.dataTransferButton:focus-visible,
+.dataTransferPrimary:focus-visible {
   outline: 2px solid var(--chakra-colors-blue-500);
   outline-offset: 2px;
 }
 
-.tableWrap {
+.dataTransferTableWrap {
   overflow-x: auto;
 }
 
-.table {
+.dataTransferTable {
   width: 100%;
   min-width: 440px;
   border-collapse: collapse;
   font-size: 13px;
 }
 
-.table th,
-.table td {
+.dataTransferTable th,
+.dataTransferTable td {
   padding: 8px 10px;
   text-align: left;
   border: 1px solid var(--chakra-colors-surface-border);
 }
 
-.table th {
+.dataTransferTable th {
   font-family: ui-monospace, Menlo, monospace;
   background: color-mix(
     in srgb,
@@ -141,17 +141,17 @@
   );
 }
 
-.required td {
+.dataTransferRequired td {
   font-size: 12px;
   font-weight: 600;
   color: var(--chakra-colors-fg-subtle);
 }
 
-.table tbody td {
+.dataTransferTable tbody td {
   font-family: ui-monospace, Menlo, monospace;
 }
 
-.rules {
+.dataTransferRules {
   margin: 0;
   padding-left: 20px;
   list-style: disc;
@@ -163,7 +163,7 @@
   color: var(--chakra-colors-fg-muted);
 }
 
-.srOnly {
+.dataTransferSrOnly {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -172,8 +172,8 @@
 }
 
 @media (max-width: 480px) {
-  .step,
-  .exportBox {
+  .dataTransferStep,
+  .dataTransferExportBox {
     padding: 16px;
     gap: 12px;
   }

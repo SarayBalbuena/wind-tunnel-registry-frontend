@@ -24,7 +24,7 @@ export const MagicLinkConfirm = () => {
 
   if (!token || error) {
     return (
-      <div className={styles.card}>
+      <div className={styles.magicLinkConfirmCard}>
         <Text role="alert" color="fg.error">
           That login link is invalid, expired or already used.
         </Text>
@@ -36,7 +36,7 @@ export const MagicLinkConfirm = () => {
   }
 
   return (
-    <div className={styles.card}>
+    <div className={styles.magicLinkConfirmCard}>
       <Text fontWeight="medium">Ready to log in?</Text>
       <Text fontSize="sm" color="fg.muted">
         Confirm to finish logging in to Wind Tunnel Logbook.

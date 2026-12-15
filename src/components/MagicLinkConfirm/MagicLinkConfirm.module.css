@@ -1,4 +1,4 @@
-.card {
+.magicLinkConfirmCard {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -11,17 +11,17 @@
   background: var(--chakra-colors-bg-muted);
 }
 
-:global(.dark) .card {
+:global(.dark) .magicLinkConfirmCard {
   background: var(--chakra-colors-bg-subtle);
 }
 
 @media (max-width: 480px) {
-  .card {
+  .magicLinkConfirmCard {
     margin: 32px 16px;
   }
 
-  .card > button,
-  .card > a {
+  .magicLinkConfirmCard > button,
+  .magicLinkConfirmCard > a {
     width: 100%;
   }
 }

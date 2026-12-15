@@ -50,8 +50,8 @@ export const Layout = () => {
 
   return (
     <div className={styles.layoutContainer}>
-      <nav className={styles.nav}>
-        <div className={styles.navContainer}>
+      <nav className={styles.layoutNav}>
+        <div className={styles.layoutNavContainer}>
           <ChakraLink asChild variant="plain">
             <RouterLink to="/">
               <Heading size={{ base: 'xs', md: 'sm' }}>
@@ -60,7 +60,7 @@ export const Layout = () => {
             </RouterLink>
           </ChakraLink>
 
-          <div className={styles.navRight}>
+          <div className={styles.layoutNavRight}>
             {isAuthenticated && (
               <Button
                 colorPalette="blue"
@@ -73,8 +73,8 @@ export const Layout = () => {
                 aria-keyshortcuts="N"
               >
                 <Icon as={LuPlus} boxSize={{ base: 3.5, md: 4 }} />
-                <span className={styles.createButtonText}>New entry</span>
-                <kbd className={styles.shortcutHint}>N</kbd>
+                <span className={styles.layoutCreateButtonText}>New entry</span>
+                <kbd className={styles.layoutShortcutHint}>N</kbd>
               </Button>
             )}
 
@@ -83,7 +83,7 @@ export const Layout = () => {
         </div>
       </nav>
 
-      <main className={styles.mainContainer}>
+      <main className={styles.layoutMainContainer}>
         <Outlet />
       </main>
 

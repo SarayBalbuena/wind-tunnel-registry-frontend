@@ -31,7 +31,7 @@ export const MagicLinkForm = () => {
 
   if (sentTo) {
     return (
-      <div className={styles.sent} role="status">
+      <div className={styles.magicLinkFormSent} role="status">
         <Text fontWeight="medium">Check your inbox</Text>
         <Text fontSize="sm" color="fg.muted">
           If {sentTo} is valid, we sent a login link. It expires in 15 minutes
@@ -45,10 +45,14 @@ export const MagicLinkForm = () => {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit(onSubmit)} noValidate>
+    <form
+      className={styles.magicLinkForm}
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+    >
       <Field.Root invalid={!!errors.email || !!error}>
         <Field.Label srOnly>Email</Field.Label>
-        <div className={styles.row}>
+        <div className={styles.magicLinkFormRow}>
           <Input
             type="email"
             placeholder="you@example.com"
