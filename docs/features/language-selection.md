@@ -11,71 +11,84 @@
 
 ## Acceptance Criteria
 <!-- layer: ac = checkable in the deployed app/preview · regression = automated test in the repo · manual = judged by a person -->
-- [ ] **AC-01: Language options in the menu** `layer: regression`
+- [x] **AC-01: Language options in the menu** `layer: regression`
   - **Given** an authenticated user
   - **When** they open the user menu
   - **Then** they see a group titled "Language" with four radio options: "English", "Español", "Català" and "Français". `derived`: "having a multi language project with a setting in the user panel to change the language"
+  <!-- verified: src/components/UserMenu/LanguageSelector/LanguageSelector.test.tsx:24 · 2026-12-15 · jsdom × en -->
 
-- [ ] **AC-02: Current language checked** `layer: regression`
+- [x] **AC-02: Current language checked** `layer: regression`
   - **Given** the active language is `en`
   - **When** they open the user menu
   - **Then** the "English" option has `aria-checked="true"` and the other three do not. `derived`
+  <!-- verified: src/components/UserMenu/LanguageSelector/LanguageSelector.test.tsx:24,36 · 2026-12-15 · jsdom × en -->
 
-- [ ] **AC-03: Switch language** `layer: regression` `critical`
+- [x] **AC-03: Switch language** `layer: regression` `critical`
   - **Given** the active language is `en`
   - **When** they select "Français"
   - **Then** the group title becomes "Langue", `document.documentElement.lang` is `fr` and `localStorage['language']` is `fr`. `derived`
+  <!-- verified: src/components/UserMenu/LanguageSelector/LanguageSelector.test.tsx:46 · 2026-12-15 · jsdom × en→fr · beforeFix: not-run -->
 
-- [ ] **AC-04: Initial language** `layer: regression`
+- [x] **AC-04: Initial language** `layer: regression`
   - **Given** `localStorage['language']` is `ca`
   - **When** the application loads
   - **Then** the active language is `ca` and `<html lang>` is `ca`. `derived`
+  <!-- verified: src/i18n/i18n.coverage.test.ts:24 · 2026-12-15 · jsdom × ca -->
 
 - [ ] **AC-05: Persistence across visits** `layer: ac`
   - **Given** the user chose "Español"
   - **When** they reload the page
   - **Then** the language group title is still "Idioma" and "Español" is still checked. `derived`
+  <!-- last: 👀 only the user's manual evidence (no screenshot), desktop only; 320/768 missing and the "Idioma" title not confirmed -->
 
 - [ ] **AC-11: Texts translated across the application** `layer: ac` `critical`
   - **Given** the active language is `fr` and the session is started
   - **When** they go through the dashboard tabs
   - **Then** the tabs are named "Résumé", "Carnet de vols", "Statistiques" and "Paiements", and the header button says "Nouvelle entrée". `derived`: "multi language project"
+  <!-- last: 👀 critical: user's manual evidence on the preview (fr, desktop), no screenshot nor 320/768; the texts match fr.json -->
 
-- [ ] **AC-12: Dates follow the language** `layer: regression`
+- [x] **AC-12: Dates follow the language** `layer: regression`
   - **Given** the active language is `es` and there is an entry dated `2026-03-01`
   - **When** it is shown in the flight log
   - **Then** the date reads "1 mar 2026" and the month heading reads "marzo de 2026". `derived`
+  <!-- verified: src/components/Entries/Entries.helpers.i18n.test.ts:15 · 2026-12-15 · jsdom × es (helper level) -->
 
-- [ ] **AC-13: Correct plurals** `layer: regression`
+- [x] **AC-13: Correct plurals** `layer: regression`
   - **Given** the active language is `ca`
   - **When** one month has 1 flight and another has 2
   - **Then** the summaries read "1 vol" and "2 vols". `derived`
+  <!-- verified: src/i18n/i18n.coverage.test.ts:79 · 2026-12-15 · jsdom × ca (key entries.flightCount, used by Entries.tsx:120) -->
 
-- [ ] **AC-14: Translated validation messages** `layer: regression`
+- [x] **AC-14: Translated validation messages** `layer: regression`
   - **Given** the active language is `es` and the entry form is open
   - **When** it is submitted with 0 minutes
   - **Then** the error reads "Los minutos deben ser mayores que 0". `derived`
+  <!-- verified: src/i18n/i18n.coverage.test.ts:88 · 2026-12-15 · jsdom × es (form rule, form not submitted) -->
 
 ## Edge Cases and Validations
-- [ ] **AC-06: Unsupported stored value** `layer: regression`
+- [x] **AC-06: Unsupported stored value** `layer: regression`
   - **Given** `localStorage['language']` is `de`
   - **When** the application loads
   - **Then** the stored value is ignored and the browser language is used if it is `en`, `es`, `ca` or `fr`; otherwise `en`. `derived`
+  <!-- verified: src/i18n/i18n.coverage.test.ts:35 · 2026-12-15 · jsdom × fr/ca/es/en/de -->
 
-- [ ] **AC-07: No stored preference** `layer: regression`
+- [x] **AC-07: No stored preference** `layer: regression`
   - **Given** there is no `localStorage['language']` and `navigator.language` is `es-ES`
   - **When** the application loads
   - **Then** the active language is `es`. `derived`
+  <!-- verified: src/i18n/i18n.test.ts:31 · 2026-12-15 · jsdom × es-ES (at detectLanguage level) -->
 
-- [ ] **AC-08: localStorage unavailable** `layer: regression`
+- [x] **AC-08: localStorage unavailable** `layer: regression`
   - **Given** access to `localStorage` throws an exception
   - **When** the application loads or the user changes language
   - **Then** no visible error occurs; the language changes during the session but is not remembered on reload. `derived`
+  <!-- verified: src/i18n/i18n.coverage.test.ts:59 · 2026-12-15 · jsdom × es/fr -->
 
-- [ ] **AC-09: Complete translations** `layer: regression`
+- [x] **AC-09: Complete translations** `layer: regression`
   - **Given** the files `src/locales/en.json`, `es.json`, `ca.json` and `fr.json`
   - **When** the test suite runs
   - **Then** all four have exactly the same key tree. `derived`
+  <!-- verified: src/i18n/i18n.test.ts:53 · 2026-12-15 · en/es/ca/fr -->
 
 - [ ] **AC-10: Backend preference** `layer: manual` `needs-clarification`
   - **Given** the preference is only stored in `localStorage`
