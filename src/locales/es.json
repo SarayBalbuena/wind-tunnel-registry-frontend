@@ -7,5 +7,93 @@
       "ca": "Català",
       "fr": "Français"
     }
+  },
+  "layout": {
+    "brand": "Wind Tunnel Logbook",
+    "newEntry": "Nueva entrada",
+    "createNewEntry": "Crear nueva entrada"
+  },
+  "nav": {
+    "summary": "Resumen",
+    "flightLog": "Registro de vuelos",
+    "statistics": "Estadísticas",
+    "payments": "Pagos",
+    "sections": "Secciones del panel"
+  },
+  "userMenu": {
+    "label": "Menú de usuario",
+    "signedInAs": "Sesión iniciada como",
+    "importExport": "Importar / exportar",
+    "scheduleSync": "Programar sincronización",
+    "darkTheme": "Tema oscuro",
+    "lightTheme": "Tema claro",
+    "logout": "Cerrar sesión"
+  },
+  "auth": {
+    "continueWithGoogle": "Continuar con Google",
+    "or": "o",
+    "invalidLink": "Ese enlace de acceso no es válido, ha caducado o ya se ha usado.",
+    "invalidLinkRequestNew": "Ese enlace de acceso no es válido, ha caducado o ya se ha usado. Solicita uno nuevo abajo.",
+    "requestNewLink": "Solicitar un enlace nuevo",
+    "readyToLogIn": "¿Listo para entrar?",
+    "confirmLogIn": "Confirma para terminar de iniciar sesión en Wind Tunnel Logbook.",
+    "continueToLogIn": "Continuar para iniciar sesión"
+  },
+  "magicLink": {
+    "checkInbox": "Revisa tu bandeja de entrada",
+    "sentTo": "Si {{email}} es válido, hemos enviado un enlace de acceso. Caduca en 15 minutos y solo funciona una vez.",
+    "useAnotherEmail": "Usar otro correo",
+    "email": "Correo electrónico",
+    "emailRequired": "El correo electrónico es obligatorio",
+    "emailInvalid": "Introduce un correo electrónico válido",
+    "emailMeLink": "Envíame un enlace",
+    "sendFailed": "No se pudo enviar el enlace. Inténtalo de nuevo en unos minutos."
+  },
+  "home": {
+    "eyebrow": "Hecho para paracaidistas",
+    "headline": "Cada minuto en el túnel, <em>registrado.</em>",
+    "lead": "Registra tu tiempo de vuelo en el túnel de viento, añade sesiones individuales y compartidas y consulta tu progreso.",
+    "fine": "Uso gratuito. Inicia sesión con Google o con un enlace por correo, sin contraseña que recordar.",
+    "goToDashboard": "Ir al panel",
+    "features": {
+      "title": "Todo lo que necesitas para controlar tu tiempo",
+      "subtitle": "Añade un vuelo en segundos y comprueba cuánto tiempo llevas en el túnel.",
+      "log": {
+        "title": "Registra sesiones",
+        "description": "Anota vuelos individuales o en grupo con la fecha, los minutos volados y una nota opcional."
+      },
+      "totals": {
+        "title": "Consulta tus totales",
+        "description": "Tiempo total, individual y en grupo, siempre al día a medida que añades entradas."
+      },
+      "fix": {
+        "title": "Corrige errores cuando quieras",
+        "description": "Edita o elimina cualquier entrada pasada y tus totales se actualizan al instante."
+      }
+    },
+    "steps": {
+      "title": "Cómo funciona",
+      "subtitle": "Tres pasos y listo.",
+      "signIn": {
+        "title": "Inicia sesión",
+        "description": "Usa tu cuenta de Google."
+      },
+      "addFlight": {
+        "title": "Añade un vuelo",
+        "description": "Elige el tipo, la fecha y los minutos."
+      },
+      "watch": {
+        "title": "Míralo crecer",
+        "description": "Se actualizan tus totales y tu registro de vuelos."
+      }
+    },
+    "preview": {
+      "dashboard": "Panel",
+      "total": "Total",
+      "individual": "Individual",
+      "shared": "Grupo",
+      "entryIndividual": "Individual · 2 nov",
+      "entryShared": "Grupo · 28 oct"
+    }
   }
 }

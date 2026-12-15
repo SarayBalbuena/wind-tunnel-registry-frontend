@@ -7,5 +7,93 @@
       "ca": "Català",
       "fr": "Français"
     }
+  },
+  "layout": {
+    "brand": "Wind Tunnel Logbook",
+    "newEntry": "Nova entrada",
+    "createNewEntry": "Crea una nova entrada"
+  },
+  "nav": {
+    "summary": "Resum",
+    "flightLog": "Registre de vols",
+    "statistics": "Estadístiques",
+    "payments": "Pagaments",
+    "sections": "Seccions del tauler"
+  },
+  "userMenu": {
+    "label": "Menú d'usuari",
+    "signedInAs": "Sessió iniciada com a",
+    "importExport": "Importa / exporta",
+    "scheduleSync": "Programa la sincronització",
+    "darkTheme": "Tema fosc",
+    "lightTheme": "Tema clar",
+    "logout": "Tanca la sessió"
+  },
+  "auth": {
+    "continueWithGoogle": "Continua amb Google",
+    "or": "o",
+    "invalidLink": "Aquest enllaç d'accés no és vàlid, ha caducat o ja s'ha utilitzat.",
+    "invalidLinkRequestNew": "Aquest enllaç d'accés no és vàlid, ha caducat o ja s'ha utilitzat. Sol·licita'n un de nou a sota.",
+    "requestNewLink": "Sol·licita un enllaç nou",
+    "readyToLogIn": "Llest per entrar?",
+    "confirmLogIn": "Confirma per acabar d'iniciar la sessió a Wind Tunnel Logbook.",
+    "continueToLogIn": "Continua per iniciar la sessió"
+  },
+  "magicLink": {
+    "checkInbox": "Revisa la teva safata d'entrada",
+    "sentTo": "Si {{email}} és vàlid, hem enviat un enllaç d'accés. Caduca als 15 minuts i només funciona una vegada.",
+    "useAnotherEmail": "Utilitza un altre correu",
+    "email": "Correu electrònic",
+    "emailRequired": "El correu electrònic és obligatori",
+    "emailInvalid": "Introdueix un correu electrònic vàlid",
+    "emailMeLink": "Envia'm un enllaç",
+    "sendFailed": "No s'ha pogut enviar l'enllaç. Torna-ho a provar d'aquí a uns minuts."
+  },
+  "home": {
+    "eyebrow": "Fet per a paracaigudistes",
+    "headline": "Cada minut al túnel, <em>registrat.</em>",
+    "lead": "Registra el teu temps de vol al túnel de vent, afegeix sessions individuals i compartides i consulta el teu progrés.",
+    "fine": "Ús gratuït. Inicia la sessió amb Google o amb un enllaç per correu, sense contrasenya que recordar.",
+    "goToDashboard": "Ves al tauler",
+    "features": {
+      "title": "Tot el que necessites per controlar el teu temps",
+      "subtitle": "Afegeix un vol en segons i comprova quant temps portes al túnel.",
+      "log": {
+        "title": "Registra sessions",
+        "description": "Anota vols individuals o en grup amb la data, els minuts volats i una nota opcional."
+      },
+      "totals": {
+        "title": "Consulta els teus totals",
+        "description": "Temps total, individual i en grup, sempre al dia a mesura que afegeixes entrades."
+      },
+      "fix": {
+        "title": "Corregeix errors quan vulguis",
+        "description": "Edita o elimina qualsevol entrada passada i els teus totals s'actualitzen a l'instant."
+      }
+    },
+    "steps": {
+      "title": "Com funciona",
+      "subtitle": "Tres passos i llest.",
+      "signIn": {
+        "title": "Inicia la sessió",
+        "description": "Utilitza el teu compte de Google."
+      },
+      "addFlight": {
+        "title": "Afegeix un vol",
+        "description": "Tria el tipus, la data i els minuts."
+      },
+      "watch": {
+        "title": "Mira com creix",
+        "description": "S'actualitzen els teus totals i el registre de vols."
+      }
+    },
+    "preview": {
+      "dashboard": "Tauler",
+      "total": "Total",
+      "individual": "Individual",
+      "shared": "Grup",
+      "entryIndividual": "Individual · 2 nov.",
+      "entryShared": "Grup · 28 oct."
+    }
   }
 }

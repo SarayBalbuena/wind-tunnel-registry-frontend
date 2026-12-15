@@ -7,5 +7,93 @@
       "ca": "Català",
       "fr": "Français"
     }
+  },
+  "layout": {
+    "brand": "Wind Tunnel Logbook",
+    "newEntry": "New entry",
+    "createNewEntry": "Create new entry"
+  },
+  "nav": {
+    "summary": "Summary",
+    "flightLog": "Flight log",
+    "statistics": "Statistics",
+    "payments": "Payments",
+    "sections": "Dashboard sections"
+  },
+  "userMenu": {
+    "label": "User menu",
+    "signedInAs": "Signed in as",
+    "importExport": "Import / export",
+    "scheduleSync": "Schedule sync",
+    "darkTheme": "Dark Theme",
+    "lightTheme": "Light Theme",
+    "logout": "Logout"
+  },
+  "auth": {
+    "continueWithGoogle": "Continue with Google",
+    "or": "or",
+    "invalidLink": "That login link is invalid, expired or already used.",
+    "invalidLinkRequestNew": "That login link is invalid, expired or already used. Request a new one below.",
+    "requestNewLink": "Request a new link",
+    "readyToLogIn": "Ready to log in?",
+    "confirmLogIn": "Confirm to finish logging in to Wind Tunnel Logbook.",
+    "continueToLogIn": "Continue to log in"
+  },
+  "magicLink": {
+    "checkInbox": "Check your inbox",
+    "sentTo": "If {{email}} is valid, we sent a login link. It expires in 15 minutes and works once.",
+    "useAnotherEmail": "Use another email",
+    "email": "Email",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Enter a valid email",
+    "emailMeLink": "Email me a link",
+    "sendFailed": "Couldn't send the link. Please try again in a few minutes."
+  },
+  "home": {
+    "eyebrow": "Built for skydivers",
+    "headline": "Every minute in the tunnel, <em>logged.</em>",
+    "lead": "Track your wind tunnel flight time, add individual sessions, shared sessions and stay updated on your progress.",
+    "fine": "Free to use. Sign in with Google or an emailed link, no password to remember.",
+    "goToDashboard": "Go to dashboard",
+    "features": {
+      "title": "Everything you need to track your time",
+      "subtitle": "Add a flight in seconds and see exactly how much time you have in the tunnel.",
+      "log": {
+        "title": "Log sessions",
+        "description": "Record 1-on-1 or group flights with a date, the minutes flown and an optional note."
+      },
+      "totals": {
+        "title": "See your totals",
+        "description": "Total, 1-on-1 and group time, always up to date as you add entries."
+      },
+      "fix": {
+        "title": "Fix mistakes anytime",
+        "description": "Edit or delete any past entry, and your totals update right away."
+      }
+    },
+    "steps": {
+      "title": "How it works",
+      "subtitle": "Three steps, and you are set.",
+      "signIn": {
+        "title": "Sign in",
+        "description": "Use your Google account."
+      },
+      "addFlight": {
+        "title": "Add a flight",
+        "description": "Pick the type, date and minutes."
+      },
+      "watch": {
+        "title": "Watch it grow",
+        "description": "Your totals and flight log update."
+      }
+    },
+    "preview": {
+      "dashboard": "Dashboard",
+      "total": "Total",
+      "individual": "1-on-1",
+      "shared": "Group",
+      "entryIndividual": "1-on-1 · Nov 2",
+      "entryShared": "Group · Oct 28"
+    }
   }
 }

@@ -10,18 +10,24 @@ import {
   MenuTrigger,
 } from '@components/ui/menu';
 import { useAuth } from '@hooks/useAuth/useAuth.ts';
+import { useTranslation } from 'react-i18next';
 import { LuMenu } from 'react-icons/lu';
 import styles from './UserMenu.module.css';
 
 export const UserMenu = () => {
   const { name } = useAuth();
+  const { t } = useTranslation();
   const [isSyncSettingsOpen, setIsSyncSettingsOpen] = useState(false);
 
   return (
     <div className={styles.userMenuContainer}>
       <MenuRoot>
         <MenuTrigger asChild>
-          <IconButton variant="ghost" aria-label="User menu" size="sm">
+          <IconButton
+            variant="ghost"
+            aria-label={t('userMenu.label')}
+            size="sm"
+          >
             <LuMenu />
           </IconButton>
         </MenuTrigger>
@@ -32,7 +38,7 @@ export const UserMenu = () => {
 
             <VStack align="start" gap="0" minW={0}>
               <Text fontSize="xs" color="fg.muted" lineHeight="1.2">
-                Signed in as
+                {t('userMenu.signedInAs')}
               </Text>
               <Text
                 fontSize="sm"
