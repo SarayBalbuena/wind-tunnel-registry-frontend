@@ -1,5 +1,6 @@
 import {
   type PendingSlotsResponse,
+  type SyncHistoryEstimate,
   type SyncHistoryStatus,
   type SyncResult,
   type SyncSettings,
@@ -46,6 +47,14 @@ export const SYNC_HISTORY_IDLE_MOCK: SyncHistoryStatus = {
   alreadyLogged: 0,
   skipped: 0,
   failedDays: 0,
+};
+
+export const SYNC_HISTORY_ESTIMATE_MOCK: SyncHistoryEstimate = {
+  from: '2023-09-23',
+  to: '2024-03-26',
+  days: 27,
+  estimatedMinutes: 1,
+  complete: false,
 };
 
 /** Fictional account "Alex Rivera": both parts locked, first name chosen. */

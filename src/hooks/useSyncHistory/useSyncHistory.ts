@@ -4,6 +4,7 @@ import { useRevalidateEntries } from '@hooks/useRevalidateEntries/useRevalidateE
 import {
   cancelSyncHistory,
   getSyncHistory,
+  getSyncHistoryEstimate,
   startSyncHistory,
 } from '@services/syncService/sync.service.ts';
 import { ApiError } from '@services/utils/apiFetch.ts';
@@ -11,11 +12,13 @@ import useSWR from 'swr';
 import { POLL_MS } from './useSyncHistory.constants.ts';
 
 export const SYNC_HISTORY_KEY = 'sync-history';
+export const SYNC_HISTORY_ESTIMATE_KEY = 'sync-history-estimate';
 
 /**
- * The scan of the whole schedule history. The server runs it in the
- * background, so this polls its progress while it runs and refreshes the
- * entries and reports when it finishes.
+ * The scan of the schedule history, one period (about six months) at a time.
+ * The server runs it in the background, so this polls its progress while it
+ * runs and refreshes the entries, reports and the next estimate when it
+ * finishes.
  */
 export const useSyncHistory = () => {
   const { isAuthenticated } = useAuth();
@@ -31,14 +34,24 @@ export const useSyncHistory = () => {
     { revalidateOnFocus: false, refreshInterval: pollMs },
   );
 
+  // What the next scan would read, so the user can see it before starting
+  const { data: estimate, mutate: refreshEstimate } = useSWR(
+    isAuthenticated ? SYNC_HISTORY_ESTIMATE_KEY : null,
+    getSyncHistoryEstimate,
+    { revalidateOnFocus: false },
+  );
+
   const wasRunning = useRef(false);
   const isRunning = data?.running ?? false;
   useEffect(() => {
     setPollMs(isRunning ? POLL_MS : 0);
     // Only a scan seen running counts: an old finished one must not refresh
-    if (wasRunning.current && !isRunning) void revalidateEntries();
+    if (wasRunning.current && !isRunning) {
+      void revalidateEntries();
+      void refreshEstimate();
+    }
     wasRunning.current = isRunning;
-  }, [isRunning, revalidateEntries]);
+  }, [isRunning, revalidateEntries, refreshEstimate]);
 
   const start = async () => {
     setStartError(null);
@@ -62,5 +75,5 @@ export const useSyncHistory = () => {
     }
   };
 
-  return { history: data, isRunning, start, stop, startError };
+  return { history: data, estimate, isRunning, start, stop, startError };
 };

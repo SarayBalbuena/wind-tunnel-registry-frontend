@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { SyncSettingsDialog } from '@components/SyncSettings/SyncSettingsDialog';
+import { ConfirmDialog } from '@components/ui/confirm-dialog.tsx';
 import { usePendingSlots } from '@hooks/usePendingSlots/usePendingSlots';
 import { useSyncActions } from '@hooks/useSyncActions/useSyncActions';
 import { useSyncHistory } from '@hooks/useSyncHistory/useSyncHistory';
@@ -7,6 +8,7 @@ import { useSyncSettings } from '@hooks/useSyncSettings/useSyncSettings';
 import {
   activeBlock,
   describeBlock,
+  describeEstimate,
   describeHistory,
   describeSchedule,
   describeSlot,
@@ -29,8 +31,10 @@ export const PendingSessions = () => {
     refresh: refreshSettings,
   } = useSyncSettings();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isScanDialogOpen, setIsScanDialogOpen] = useState(false);
   const { pendingSlots, isLoading, error } = usePendingSlots();
-  const { history, isRunning, start, stop, startError } = useSyncHistory();
+  const { history, estimate, isRunning, start, stop, startError } =
+    useSyncHistory();
   const {
     confirm,
     dismiss,
@@ -52,6 +56,7 @@ export const PendingSessions = () => {
 
   const hasNames = settings.names.length > 0;
   const block = activeBlock(settings.blockedUntil);
+  const isHistoryComplete = Boolean(estimate?.complete);
 
   return (
     <section className={styles.panel} data-testid="pending-sessions">
@@ -67,14 +72,21 @@ export const PendingSessions = () => {
               My name
             </button>
           )}
-          {hasNames && (
+          {hasNames && (isRunning || !isHistoryComplete) && (
             <button
               type="button"
               className={styles.link}
-              onClick={isRunning ? stop : start}
+              onClick={
+                isRunning
+                  ? stop
+                  : // With the estimate the user confirms what it will read first
+                    estimate
+                    ? () => setIsScanDialogOpen(true)
+                    : start
+              }
               disabled={!isRunning && Boolean(block)}
             >
-              {isRunning ? 'Stop scan' : 'Scan full history'}
+              {isRunning ? 'Stop scan' : 'Scan history'}
             </button>
           )}
           <button
@@ -152,6 +164,11 @@ export const PendingSessions = () => {
         </ul>
       )}
 
+      {isHistoryComplete && !isRunning && (
+        <p className={styles.muted} data-testid="history-complete">
+          Your schedule history is fully scanned.
+        </p>
+      )}
       {history && history.chunks > 0 && (
         <p className={styles.muted} role="status" aria-live="polite">
           {describeHistory(history)}
@@ -171,6 +188,21 @@ export const PendingSessions = () => {
         <p className={styles.muted} role="status">
           {describeSync(lastResult)}
         </p>
+      )}
+      {estimate && (
+        <ConfirmDialog
+          open={isScanDialogOpen}
+          title="Scan the schedule history?"
+          description={describeEstimate(estimate)}
+          confirmText="Start scan"
+          colorPalette="blue"
+          onConfirm={async () => {
+            setIsScanDialogOpen(false);
+            await start();
+          }}
+          onCancel={() => setIsScanDialogOpen(false)}
+          onOpenChange={({ open }) => setIsScanDialogOpen(open)}
+        />
       )}
       <SyncSettingsDialog
         open={isSettingsOpen}

@@ -1,6 +1,7 @@
 import {
   type ConfirmReason,
   type PendingSlot,
+  type SyncHistoryEstimate,
   type SyncHistoryStatus,
   type SyncResult,
 } from '@services/syncService/sync.service.types.ts';
@@ -43,6 +44,15 @@ export const describeSync = ({ imported, pending, failedDays }: SyncResult) => {
   return parts.length ? parts.join(' · ') : 'Everything is up to date';
 };
 
+/** What a scan is about to do, for the confirmation: days, dates and time. */
+export const describeEstimate = ({
+  from,
+  to,
+  days,
+  estimatedMinutes,
+}: SyncHistoryEstimate) =>
+  `It will read ${days} ${days === 1 ? 'day' : 'days'} of the tunnel schedule, from ${formatSlotDate(from)} to ${formatSlotDate(to)}, in about ${estimatedMinutes} ${estimatedMinutes === 1 ? 'minute' : 'minutes'}. Days already read before are not asked again. Run it again to continue with the next period.`;
+
 /** "Scanning the schedule… 12 of 38" while running; the totals once done. */
 export const describeHistory = ({
   running,
@@ -74,7 +84,7 @@ export const describeHistory = ({
   if (stopped === 'UNREACHABLE') {
     return `The tunnel stopped answering, scan paused at ${done} of ${chunks}: ${summary}`;
   }
-  return `Full scan finished: ${summary}`;
+  return `Scan finished: ${summary}`;
 };
 
 const WEEKDAYS = [

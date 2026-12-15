@@ -1,6 +1,7 @@
 import { apiFetch } from '@services/utils/apiFetch';
 import {
   type PendingSlotsResponse,
+  type SyncHistoryEstimate,
   type SyncHistoryStatus,
   type SyncResult,
   type SyncSettings,
@@ -14,7 +15,11 @@ export const getPendingSlots = async (): Promise<PendingSlotsResponse> =>
 export const syncWindoor = async (): Promise<SyncResult> =>
   await apiFetch('/sync/windoor', { method: 'POST', body: '{}' });
 
-/** Starts the background scan from the first day of the logbook. */
+/** What the next scan would read, before starting it. */
+export const getSyncHistoryEstimate = async (): Promise<SyncHistoryEstimate> =>
+  await apiFetch('/sync/windoor/history/estimate');
+
+/** Starts the background scan of the next period (about six months). */
 export const startSyncHistory = async (): Promise<SyncHistoryStatus> =>
   await apiFetch('/sync/windoor/history', { method: 'POST', body: '{}' });
 
