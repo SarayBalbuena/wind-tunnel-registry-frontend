@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { i18n } from '@/i18n/i18n.ts';
 import {
   buildEntryPayload,
-  entryFormRules,
   getDefaultEntryFormValues,
+  getEntryFormRules,
   getEntryFormValues,
   getLocalDateISO,
   LAST_ENTRY_TYPE_KEY,
@@ -134,8 +135,8 @@ describe('EntryFormDialog helpers', () => {
 
   describe('when validating the minutes', () => {
     it('should accept 1 to 1440 minutes, like the backend', () => {
-      expect(entryFormRules.minutes.min.value).toBe(1);
-      expect(entryFormRules.minutes.max.value).toBe(1440);
+      expect(getEntryFormRules(i18n.t).minutes.min.value).toBe(1);
+      expect(getEntryFormRules(i18n.t).minutes.max.value).toBe(1440);
       expect(MAX_MINUTES).toBe(1440);
     });
 

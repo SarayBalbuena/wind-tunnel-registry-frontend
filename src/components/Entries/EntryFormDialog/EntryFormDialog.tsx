@@ -12,9 +12,10 @@ import { FormDialog } from '@components/ui/form-dialog.tsx';
 import { useEntryForm } from '@hooks/useEntryForm/useEntryForm.ts';
 import { type EntryType } from '@services/entriesService/entries.service.types.ts';
 import { Controller } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import {
   ENTRY_FORM_ID,
-  entryFormRules,
+  getEntryFormRules,
   getLocalDateISO,
   MAX_MINUTES,
   MINUTES_INPUT_ID,
@@ -37,16 +38,20 @@ import {
 
 const TYPE_OPTIONS: {
   value: EntryType;
-  label: string;
+  labelKey: string;
   colorPalette: 'blue' | 'purple';
 }[] = [
-  { value: 'INDIVIDUAL', label: '1-on-1', colorPalette: 'blue' },
-  { value: 'SHARED', label: 'Group', colorPalette: 'purple' },
+  {
+    value: 'INDIVIDUAL',
+    labelKey: 'entries.type.individual',
+    colorPalette: 'blue',
+  },
+  { value: 'SHARED', labelKey: 'entries.type.shared', colorPalette: 'purple' },
 ];
 
 const DAY_SHORTCUTS = [
-  { label: 'Today', daysAgo: 0 },
-  { label: 'Yesterday', daysAgo: 1 },
+  { id: 'today', labelKey: 'entries.form.today', daysAgo: 0 },
+  { id: 'yesterday', labelKey: 'entries.form.yesterday', daysAgo: 1 },
 ];
 
 export const EntryFormDialog = ({
@@ -57,6 +62,8 @@ export const EntryFormDialog = ({
   onSubmit,
   onOpenChange,
 }: EntryFormDialogProps) => {
+  const { t } = useTranslation();
+  const formRules = getEntryFormRules(t);
   const {
     control,
     register,
@@ -95,10 +102,16 @@ export const EntryFormDialog = ({
       open={open}
       onOpenChange={onOpenChange}
       onCancel={() => onOpenChange({ open: false })}
-      title={mode === 'create' ? 'Create entry' : 'Edit entry'}
+      title={
+        mode === 'create'
+          ? t('entries.form.createTitle')
+          : t('entries.form.editTitle')
+      }
       initialFocusEl={() => document.getElementById(MINUTES_INPUT_ID)}
-      submitText={mode === 'create' ? 'Create' : 'Save'}
-      cancelText="Cancel"
+      submitText={
+        mode === 'create' ? t('entries.form.create') : t('entries.form.save')
+      }
+      cancelText={t('common.cancel')}
       isLoading={isLoading}
       isSubmitDisabled={false}
       submitFormId={ENTRY_FORM_ID}
@@ -116,13 +129,18 @@ export const EntryFormDialog = ({
       >
         <VStack gap="4" align="stretch">
           <Field.Root invalid={!!errors.type}>
-            <Field.Label>Type</Field.Label>
+            <Field.Label>{t('entries.form.type')}</Field.Label>
             <Controller
               name="type"
               control={control}
-              rules={entryFormRules.type}
+              rules={formRules.type}
               render={({ field }) => (
-                <Flex gap="2" w="full" role="group" aria-label="Type">
+                <Flex
+                  gap="2"
+                  w="full"
+                  role="group"
+                  aria-label={t('entries.form.type')}
+                >
                   {TYPE_OPTIONS.map((option) => {
                     const selected = field.value === option.value;
 
@@ -138,7 +156,7 @@ export const EntryFormDialog = ({
                         aria-pressed={selected}
                         onClick={() => field.onChange(option.value)}
                       >
-                        {option.label}
+                        {t(option.labelKey)}
                         {mode === 'create' &&
                           lastEntryType === option.value && (
                             <Text
@@ -147,7 +165,7 @@ export const EntryFormDialog = ({
                               fontSize="xs"
                               fontWeight="normal"
                             >
-                              last used
+                              {t('entries.form.lastUsed')}
                             </Text>
                           )}
                       </Button>
@@ -162,20 +180,20 @@ export const EntryFormDialog = ({
           </Field.Root>
 
           <Field.Root invalid={!!errors.date}>
-            <Field.Label>Date</Field.Label>
+            <Field.Label>{t('entries.form.date')}</Field.Label>
             <Flex gap="2" wrap="wrap" align="center">
               <Input
                 type="date"
                 w="auto"
                 {...entryFieldStyles}
-                {...register('date', entryFormRules.date)}
+                {...register('date', formRules.date)}
               />
               {DAY_SHORTCUTS.map((shortcut) => {
                 const value = getLocalDateISO(shortcut.daysAgo);
 
                 return (
                   <Button
-                    key={shortcut.label}
+                    key={shortcut.id}
                     type="button"
                     variant={selectedDate === value ? 'subtle' : 'outline'}
                     colorPalette="blue"
@@ -183,7 +201,7 @@ export const EntryFormDialog = ({
                     onClick={() => setFieldValue('date', value)}
                     {...entryChipStyles}
                   >
-                    {shortcut.label}
+                    {t(shortcut.labelKey)}
                   </Button>
                 );
               })}
@@ -198,9 +216,9 @@ export const EntryFormDialog = ({
             ids={{ control: MINUTES_INPUT_ID }}
           >
             <Field.Label>
-              Minutes
+              {t('entries.form.minutes')}
               <Text as="span" ml="2" fontWeight="normal" color="fg.muted">
-                pick a common length or type your own
+                {t('entries.form.minutesHint')}
               </Text>
             </Field.Label>
             <Flex gap="2" wrap="wrap" align="center">
@@ -223,9 +241,9 @@ export const EntryFormDialog = ({
                 max={MAX_MINUTES}
                 inputMode="numeric"
                 w="24"
-                aria-label="Minutes"
+                aria-label={t('entries.form.minutes')}
                 {...entryFieldStyles}
-                {...register('minutes', entryFormRules.minutes)}
+                {...register('minutes', formRules.minutes)}
                 onFocus={(event) => event.currentTarget.select()}
               />
             </Flex>
@@ -236,9 +254,9 @@ export const EntryFormDialog = ({
 
           <Field.Root invalid={!!errors.price}>
             <Field.Label>
-              Price
+              {t('entries.form.price')}
               <Text as="span" ml="2" fontWeight="normal" color="fg.muted">
-                optional
+                {t('entries.form.optional')}
               </Text>
             </Field.Label>
             <Input
@@ -247,25 +265,23 @@ export const EntryFormDialog = ({
               step="any"
               inputMode="decimal"
               w="40"
-              aria-label="Price"
+              aria-label={t('entries.form.price')}
               {...entryFieldStyles}
-              {...register('price', entryFormRules.price)}
+              {...register('price', formRules.price)}
             />
-            <Field.HelperText>
-              Used for what you owe when a pack does not cover this flight.
-            </Field.HelperText>
+            <Field.HelperText>{t('entries.form.priceHelp')}</Field.HelperText>
             {errors.price && (
               <Field.ErrorText>{errors.price.message}</Field.ErrorText>
             )}
           </Field.Root>
 
           <Field.Root invalid={!!errors.note}>
-            <Field.Label>Note</Field.Label>
+            <Field.Label>{t('entries.form.note')}</Field.Label>
             <Textarea
               minH="100px"
               resize="vertical"
               {...entryFieldStyles}
-              {...register('note', entryFormRules.note)}
+              {...register('note', formRules.note)}
             />
             {errors.note && (
               <Field.ErrorText>{errors.note.message}</Field.ErrorText>

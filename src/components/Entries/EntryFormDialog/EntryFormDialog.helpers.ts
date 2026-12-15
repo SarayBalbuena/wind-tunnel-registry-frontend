@@ -2,6 +2,7 @@ import {
   type Entry,
   type EntryType,
 } from '@services/entriesService/entries.service.types.ts';
+import { type TFunction } from 'i18next';
 import { type EntryFormValues } from './EntryFormDialog.types.ts';
 
 export const ENTRY_FORM_ID = 'entry-form';
@@ -90,33 +91,36 @@ export const buildEntryPayload = (
   };
 };
 
-export const entryFormRules = {
-  type: {
-    required: 'Type is required',
-  },
-  date: {
-    required: 'Date is required',
-  },
-  minutes: {
-    required: 'Minutes is required',
-    valueAsNumber: true,
-    min: {
-      value: 1,
-      message: 'Minutes must be greater than 0',
+export const getEntryFormRules = (t: TFunction) =>
+  ({
+    type: {
+      required: t('entries.form.errors.typeRequired'),
     },
-    max: {
-      value: MAX_MINUTES,
-      message: `Minutes cannot exceed ${MAX_MINUTES}`,
+    date: {
+      required: t('entries.form.errors.dateRequired'),
     },
-  },
-  note: {
-    maxLength: {
-      value: 300,
-      message: 'Note cannot exceed 300 characters',
+    minutes: {
+      required: t('entries.form.errors.minutesRequired'),
+      valueAsNumber: true,
+      min: {
+        value: 1,
+        message: t('entries.form.errors.minutesMin'),
+      },
+      max: {
+        value: MAX_MINUTES,
+        message: t('entries.form.errors.minutesMax', { max: MAX_MINUTES }),
+      },
     },
-  },
-  price: {
-    validate: (value: string) =>
-      value.trim() === '' || Number(value) >= 0 || 'Price cannot be negative',
-  },
-} as const;
+    note: {
+      maxLength: {
+        value: 300,
+        message: t('entries.form.errors.noteMax'),
+      },
+    },
+    price: {
+      validate: (value: string) =>
+        value.trim() === '' ||
+        Number(value) >= 0 ||
+        t('entries.form.errors.priceNegative'),
+    },
+  }) as const;

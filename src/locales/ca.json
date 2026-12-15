@@ -95,5 +95,108 @@
       "entryIndividual": "Individual · 2 nov.",
       "entryShared": "Grup · 28 oct."
     }
+  },
+  "common": {
+    "cancel": "Cancel·la"
+  },
+  "entries": {
+    "deleted": "Entrada eliminada",
+    "undo": "Desfés",
+    "flightCount_one": "{{count}} vol",
+    "flightCount_other": "{{count}} vols",
+    "sort": {
+      "label": "Ordena les entrades",
+      "newest": "Més recents primer",
+      "oldest": "Més antigues primer",
+      "longest": "Més llargues primer"
+    },
+    "filters": {
+      "byType": "Filtra per tipus",
+      "all": "Tots",
+      "unpaidOnly": "Només sense pagar",
+      "byDate": "Filtra per data",
+      "searchNotes": "Cerca notes",
+      "clear": "Treu els filtres"
+    },
+    "type": {
+      "individual": "Individual",
+      "shared": "Grup",
+      "sharedShort": "grup",
+      "sessionType": "Tipus de sessió: {{type}}"
+    },
+    "payment": {
+      "paid": "Pagat",
+      "bonus": "Sessió gratuïta",
+      "partial": "Pagat en part",
+      "unpaid": "Sense pagar",
+      "uncovered": "{{time}} sense cobrir"
+    },
+    "card": {
+      "edit": "Edita el vol del {{date}}",
+      "delete": "Elimina el vol del {{date}}"
+    },
+    "state": {
+      "empty": {
+        "title": "Encara no hi ha vols registrats.",
+        "text": "Registra la teva primera sessió i els teus totals començaran a omplir-se.",
+        "action": "Registra el teu primer vol"
+      },
+      "noMatch": {
+        "title": "No s'han trobat vols",
+        "text": "Res coincideix amb els filtres actuals.",
+        "action": "Mostra tots els vols"
+      },
+      "error": {
+        "title": "Error en carregar les entrades",
+        "text": "Comprova la connexió i torna-ho a provar.",
+        "action": "Torna-ho a provar"
+      }
+    },
+    "form": {
+      "createTitle": "Crea una entrada",
+      "editTitle": "Edita l'entrada",
+      "create": "Crea",
+      "save": "Desa",
+      "type": "Tipus",
+      "lastUsed": "darrer utilitzat",
+      "date": "Data",
+      "today": "Avui",
+      "yesterday": "Ahir",
+      "minutes": "Minuts",
+      "minutesHint": "tria una durada habitual o escriu la teva",
+      "price": "Preu",
+      "optional": "opcional",
+      "priceHelp": "S'utilitza per calcular el que deus quan un pack no cobreix aquest vol.",
+      "note": "Nota",
+      "errors": {
+        "typeRequired": "El tipus és obligatori",
+        "dateRequired": "La data és obligatòria",
+        "minutesRequired": "Els minuts són obligatoris",
+        "minutesMin": "Els minuts han de ser més grans que 0",
+        "minutesMax": "Els minuts no poden superar {{max}}",
+        "noteMax": "La nota no pot superar els 300 caràcters",
+        "priceNegative": "El preu no pot ser negatiu"
+      }
+    },
+    "import": {
+      "title": "Importa vols",
+      "submit": "Importa",
+      "submitCount_one": "Importa {{count}} vol",
+      "submitCount_other": "Importa {{count}} vols",
+      "defaultTypeLabel": "Les files sense tipus s'importen com a",
+      "defaultType": "Tipus per defecte",
+      "flights_one": "{{count}} vol",
+      "flights_other": "{{count}} vols",
+      "toImport": "per importar",
+      "duplicatesSkipped_one": "{{count}} vol ja és al teu registre i s'omet",
+      "duplicatesSkipped_other": "{{count}} vols ja són al teu registre i s'ometen",
+      "errorRowsSkipped_one": "{{count}} fila amb errors, omesa",
+      "errorRowsSkipped_other": "{{count}} files amb errors, omeses",
+      "errorsLabel": "Files amb errors",
+      "errorLine": "Línia {{line}}: {{message}}",
+      "more": "…i {{count}} més",
+      "nothingNew": "No hi ha res de nou per importar."
+    },
+    "title": "Registre de vols"
   }
 }

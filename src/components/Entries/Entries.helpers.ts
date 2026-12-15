@@ -1,6 +1,8 @@
 import { type EntriesSort } from '@hooks/useEntriesFilters/useEntriesFilters.ts';
 import { type Entry } from '@services/entriesService/entries.service.types.ts';
 import { getTimeParts } from '@services/reportsService/utils/reports.utils.ts';
+import { getDateLocale } from '@/i18n/i18n.helpers.ts';
+import { i18n } from '@/i18n/i18n.ts';
 
 export interface EntriesGroup {
   key: string;
@@ -12,10 +14,10 @@ export interface EntriesGroup {
 /** How long the "Entry deleted" toast, with its Undo action, stays visible. */
 export const UNDO_DURATION_MS = 6000;
 
-export const SORT_OPTIONS: { value: EntriesSort; label: string }[] = [
-  { value: 'newest', label: 'Newest first' },
-  { value: 'oldest', label: 'Oldest first' },
-  { value: 'longest', label: 'Longest first' },
+export const SORT_OPTIONS: { value: EntriesSort; labelKey: string }[] = [
+  { value: 'newest', labelKey: 'entries.sort.newest' },
+  { value: 'oldest', labelKey: 'entries.sort.oldest' },
+  { value: 'longest', labelKey: 'entries.sort.longest' },
 ];
 
 /** "1 h 30 min", "45 min" */
@@ -26,20 +28,26 @@ export const formatMinutes = (minutes: number) =>
 
 /** "2026-07-28" -> "July 2026" (UTC, so the day never shifts with the timezone) */
 export const getMonthLabel = (date: string) =>
-  new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', {
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
+  new Date(`${date}T00:00:00Z`).toLocaleDateString(
+    getDateLocale(i18n.language),
+    {
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    },
+  );
 
 /** "2026-07-28" -> "Jul 28, 2026" */
 export const formatEntryDate = (date: string) =>
-  new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
+  new Date(`${date}T00:00:00Z`).toLocaleDateString(
+    getDateLocale(i18n.language),
+    {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      timeZone: 'UTC',
+    },
+  );
 
 export const filterEntriesByNote = (entries: Entry[], search: string) => {
   const query = search.trim().toLowerCase();
@@ -77,7 +85,7 @@ export const buildEntryGroups = (
     return [
       {
         key: 'longest',
-        label: 'Longest first',
+        label: i18n.t('entries.sort.longest'),
         entries: longest,
         totalMinutes: sumMinutes(longest),
       },
