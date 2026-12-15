@@ -10,6 +10,7 @@ import {
   describeBlock,
   describeEstimate,
   describeHistory,
+  describeScanPause,
   describeSchedule,
   describeSlot,
   describeSync,
@@ -57,6 +58,8 @@ export const PendingSessions = () => {
   const hasNames = settings.names.length > 0;
   const block = activeBlock(settings.blockedUntil);
   const isHistoryComplete = Boolean(estimate?.complete);
+  // activeBlock only checks that a date is still in the future
+  const scanPause = activeBlock(estimate?.nextScanAt);
 
   return (
     <section className={styles.panel} data-testid="pending-sessions">
@@ -84,7 +87,7 @@ export const PendingSessions = () => {
                     ? () => setIsScanDialogOpen(true)
                     : start
               }
-              disabled={!isRunning && Boolean(block)}
+              disabled={!isRunning && (Boolean(block) || Boolean(scanPause))}
             >
               {isRunning ? 'Stop scan' : 'Scan history'}
             </button>
@@ -164,6 +167,11 @@ export const PendingSessions = () => {
         </ul>
       )}
 
+      {scanPause && !isRunning && !isHistoryComplete && (
+        <p className={styles.muted} role="status" data-testid="scan-pause">
+          {describeScanPause(scanPause)}
+        </p>
+      )}
       {isHistoryComplete && !isRunning && (
         <p className={styles.muted} data-testid="history-complete">
           Your schedule history is fully scanned.

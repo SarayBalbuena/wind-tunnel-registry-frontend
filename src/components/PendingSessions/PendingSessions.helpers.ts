@@ -44,6 +44,13 @@ export const describeSync = ({ imported, pending, failedDays }: SyncResult) => {
   return parts.length ? parts.join(' · ') : 'Everything is up to date';
 };
 
+/** "Scans need a pause between them. The next one can start at 18:30." */
+export const describeScanPause = (until: Date) =>
+  `Scans need a pause between them. The next one can start at ${new Intl.DateTimeFormat(
+    'en-GB',
+    { hour: '2-digit', minute: '2-digit' },
+  ).format(until)}.`;
+
 /** What a scan is about to do, for the confirmation: days, dates and time. */
 export const describeEstimate = ({
   from,
@@ -83,6 +90,9 @@ export const describeHistory = ({
   }
   if (stopped === 'UNREACHABLE') {
     return `The tunnel stopped answering, scan paused at ${done} of ${chunks}: ${summary}`;
+  }
+  if (stopped === 'LIMIT') {
+    return `Scan paused at ${done} of ${chunks} because the hourly limit of requests to the tunnel was reached. Run it again later: ${summary}`;
   }
   return `Scan finished: ${summary}`;
 };

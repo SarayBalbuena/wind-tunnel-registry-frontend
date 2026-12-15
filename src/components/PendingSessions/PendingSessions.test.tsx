@@ -14,6 +14,7 @@ import {
   describeBlock,
   describeEstimate,
   describeHistory,
+  describeScanPause,
   describeSchedule,
   describeSlot,
   describeSync,
@@ -394,6 +395,42 @@ describe('PendingSessions', () => {
       await waitFor(() => expect(started).toBe(1));
     });
 
+    it('should disable the button during the pause between scans and say when it ends', async () => {
+      server.use(
+        http.get(`${API_URL}/sync/windoor/history/estimate`, () =>
+          HttpResponse.json({
+            ...SYNC_HISTORY_ESTIMATE_MOCK,
+            nextScanAt: new Date(Date.now() + 10 * 60 * 1000).toISOString(),
+          }),
+        ),
+      );
+      render(<PendingSessions />);
+
+      expect(await screen.findByTestId('scan-pause')).toHaveTextContent(
+        /The next one can start at \d{2}:\d{2}\./,
+      );
+      expect(
+        screen.getByRole('button', { name: 'Scan history' }),
+      ).toBeDisabled();
+    });
+
+    it('should offer the scan again once the pause is over', async () => {
+      server.use(
+        http.get(`${API_URL}/sync/windoor/history/estimate`, () =>
+          HttpResponse.json({
+            ...SYNC_HISTORY_ESTIMATE_MOCK,
+            nextScanAt: new Date(Date.now() - 60 * 1000).toISOString(),
+          }),
+        ),
+      );
+      render(<PendingSessions />);
+
+      expect(
+        await screen.findByRole('button', { name: 'Scan history' }),
+      ).toBeEnabled();
+      expect(screen.queryByTestId('scan-pause')).not.toBeInTheDocument();
+    });
+
     it('should hide the button once the whole history is scanned', async () => {
       server.use(
         http.get(`${API_URL}/sync/windoor/history/estimate`, () =>
@@ -539,6 +576,19 @@ describe('PendingSessions helpers', () => {
     );
     expect(describeHistory({ ...base, done: 38, failedDays: 3 })).toBe(
       'Scan finished: 3 days could not be read, scan again to retry',
+    );
+  });
+
+  it('should say the scan paused because of the hourly limit', () => {
+    const base = { ...SYNC_HISTORY_IDLE_MOCK, chunks: 6 };
+    expect(describeHistory({ ...base, done: 2, stopped: 'LIMIT' })).toBe(
+      'Scan paused at 2 of 6 because the hourly limit of requests to the tunnel was reached. Run it again later: nothing new found',
+    );
+  });
+
+  it('should name the time the next scan can start', () => {
+    expect(describeScanPause(new Date('2026-12-15T13:00:00Z'))).toMatch(
+      /The next one can start at \d{2}:\d{2}\.$/,
     );
   });
 
