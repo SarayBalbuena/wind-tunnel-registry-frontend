@@ -1,4 +1,4 @@
-.panel {
+.paymentStatusPanel {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -9,7 +9,7 @@
   box-shadow: var(--chakra-shadows-card);
 }
 
-.title {
+.paymentStatusTitle {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
@@ -17,13 +17,13 @@
   color: var(--chakra-colors-fg);
 }
 
-.muted {
+.paymentStatusMuted {
   margin: 0;
   font-size: 13px;
   color: var(--chakra-colors-fg-subtle);
 }
 
-.rows {
+.paymentStatusRows {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -32,13 +32,13 @@
   gap: 14px;
 }
 
-.row {
+.paymentStatusRow {
   display: flex;
   align-items: center;
   gap: 14px;
 }
 
-.ring {
+.paymentStatusRing {
   --covered: 0%;
 
   flex: none;
@@ -55,7 +55,7 @@
   );
 }
 
-.ring::before {
+.paymentStatusRing::before {
   content: "";
   position: absolute;
   inset: 6px;
@@ -63,14 +63,14 @@
   background: var(--chakra-colors-surface-card);
 }
 
-.ringValue {
+.paymentStatusRingValue {
   position: relative;
   font-size: 12px;
   font-weight: 700;
   color: var(--chakra-colors-fg);
 }
 
-.text {
+.paymentStatusText {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -78,42 +78,42 @@
   gap: 1px;
 }
 
-.rowTitle {
+.paymentStatusRowTitle {
   font-size: 14px;
   font-weight: 600;
   color: var(--chakra-colors-fg);
 }
 
-.summary {
+.paymentStatusSummary {
   font-size: 13px;
   font-weight: 600;
 }
 
-.ok {
+.paymentStatusOk {
   color: var(--chakra-colors-green-700);
 }
 
-.owed {
+.paymentStatusOwed {
   color: var(--chakra-colors-red-700);
 }
 
-.unknown {
+.paymentStatusUnknown {
   color: var(--chakra-colors-orange-700);
 }
 
-:global(.dark) .ok {
+:global(.dark) .paymentStatusOk {
   color: var(--chakra-colors-green-300);
 }
 
-:global(.dark) .owed {
+:global(.dark) .paymentStatusOwed {
   color: var(--chakra-colors-red-300);
 }
 
-:global(.dark) .unknown {
+:global(.dark) .paymentStatusUnknown {
   color: var(--chakra-colors-orange-300);
 }
 
-.link {
+.paymentStatusLink {
   flex: none;
   border: 0;
   padding: 4px 0;
@@ -125,15 +125,15 @@
   color: var(--chakra-colors-blue-600);
 }
 
-:global(.dark) .link {
+:global(.dark) .paymentStatusLink {
   color: var(--chakra-colors-blue-300);
 }
 
-.link:focus-visible {
+.paymentStatusLink:focus-visible {
   outline: 2px solid var(--chakra-colors-blue-500);
   outline-offset: 2px;
 }
 
-.unavailable {
+.paymentStatusUnavailable {
   align-items: flex-start;
 }

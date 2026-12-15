@@ -1,6 +1,7 @@
 import { type CSSProperties } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDashboardData } from '@hooks/useDashboard/useDashboard';
+import { getVariantClass } from '@services/utils/getVariantClass.ts';
 import {
   formatUnits,
   getCoveredPercent,
@@ -29,11 +30,11 @@ export const PaymentStatus = ({
   if (isPaymentStatusLoading || (!paymentStatus && !paymentStatusError)) {
     return (
       <section
-        className={styles.panel}
+        className={styles.paymentStatusPanel}
         aria-busy="true"
         data-testid="payment-status-loading"
       >
-        <h2 className={styles.title}>Payments</h2>
+        <h2 className={styles.paymentStatusTitle}>Payments</h2>
       </section>
     );
   }
@@ -43,17 +44,17 @@ export const PaymentStatus = ({
 
     return (
       <section
-        className={`${styles.panel} ${styles.unavailable}`}
+        className={`${styles.paymentStatusPanel} ${styles.paymentStatusUnavailable}`}
         data-testid="payment-status-error"
       >
-        <h2 className={styles.title}>Payments</h2>
-        <p className={styles.muted}>
+        <h2 className={styles.paymentStatusTitle}>Payments</h2>
+        <p className={styles.paymentStatusMuted}>
           Payment status is unavailable right now. Your flights are not
           affected.
         </p>
         <button
           type="button"
-          className={styles.link}
+          className={styles.paymentStatusLink}
           onClick={() => refetchPaymentStatus()}
         >
           Try again
@@ -63,10 +64,10 @@ export const PaymentStatus = ({
   }
 
   return (
-    <section className={styles.panel} data-testid="payment-status">
-      <h2 className={styles.title}>Payments</h2>
+    <section className={styles.paymentStatusPanel} data-testid="payment-status">
+      <h2 className={styles.paymentStatusTitle}>Payments</h2>
 
-      <ul className={styles.rows}>
+      <ul className={styles.paymentStatusRows}>
         {paymentStatus.byType.map((status) => {
           const summary = getPaymentSummary(status);
           const percent = getCoveredPercent(status);
@@ -75,24 +76,28 @@ export const PaymentStatus = ({
           return (
             <li
               key={status.type}
-              className={styles.row}
+              className={styles.paymentStatusRow}
               data-testid={`payment-card-${status.type}`}
             >
               <div
-                className={styles.ring}
+                className={styles.paymentStatusRing}
                 style={{ '--covered': `${percent}%` } as CSSProperties}
                 role="img"
                 aria-label={`${percent}% of ${label} flights covered`}
               >
-                <span className={styles.ringValue}>{percent}%</span>
+                <span className={styles.paymentStatusRingValue}>
+                  {percent}%
+                </span>
               </div>
 
-              <div className={styles.text}>
-                <span className={styles.rowTitle}>{label}</span>
-                <span className={`${styles.summary} ${styles[summary.tone]}`}>
+              <div className={styles.paymentStatusText}>
+                <span className={styles.paymentStatusRowTitle}>{label}</span>
+                <span
+                  className={`${styles.paymentStatusSummary} ${getVariantClass(styles, 'paymentStatus', summary.tone)}`}
+                >
                   {summary.text}
                 </span>
-                <span className={styles.muted}>
+                <span className={styles.paymentStatusMuted}>
                   {formatUnits(status.covered, status.unit)} of{' '}
                   {formatUnits(status.flown, status.unit)} covered
                 </span>
@@ -101,7 +106,7 @@ export const PaymentStatus = ({
               {summary.tone !== 'ok' && (
                 <button
                   type="button"
-                  className={styles.link}
+                  className={styles.paymentStatusLink}
                   onClick={() => navigate(`/log?type=${status.type}&unpaid=1`)}
                 >
                   Show unpaid

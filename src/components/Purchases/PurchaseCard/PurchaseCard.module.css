@@ -1,4 +1,4 @@
-.card {
+.purchaseCard {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -9,7 +9,7 @@
   box-shadow: var(--chakra-shadows-card);
 }
 
-.header {
+.purchaseCardHeader {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -17,55 +17,55 @@
   gap: 8px;
 }
 
-.title {
+.purchaseCardTitle {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
   color: var(--chakra-colors-fg);
 }
 
-.date {
+.purchaseCardDate {
   font-size: 13px;
   color: var(--chakra-colors-fg-subtle);
 }
 
-.price {
+.purchaseCardPrice {
   margin: 0;
   font-size: 14px;
   color: var(--chakra-colors-fg-muted);
 }
 
-.bar {
+.purchaseCardBar {
   height: 8px;
   overflow: hidden;
   border-radius: 4px;
   background: color-mix(in srgb, var(--chakra-colors-fg) 12%, transparent);
 }
 
-.fill {
+.purchaseCardFill {
   height: 100%;
   background: var(--chakra-colors-blue-500);
 }
 
-.usage {
+.purchaseCardUsage {
   margin: 0;
   font-size: 13px;
   color: var(--chakra-colors-fg-subtle);
 }
 
-.note {
+.purchaseCardNote {
   margin: 0;
   font-size: 14px;
   color: var(--chakra-colors-fg-muted);
 }
 
-.actions {
+.purchaseCardActions {
   display: flex;
   gap: 12px;
   margin-top: 4px;
 }
 
-.action {
+.purchaseCardAction {
   border: 0;
   padding: 4px 0;
   background: transparent;
@@ -76,19 +76,19 @@
   color: var(--chakra-colors-blue-600);
 }
 
-.danger {
+.purchaseCardDanger {
   color: var(--chakra-colors-red-600);
 }
 
-:global(.dark) .action {
+:global(.dark) .purchaseCardAction {
   color: var(--chakra-colors-blue-300);
 }
 
-:global(.dark) .danger {
+:global(.dark) .purchaseCardDanger {
   color: var(--chakra-colors-red-300);
 }
 
-.action:focus-visible {
+.purchaseCardAction:focus-visible {
   outline: 2px solid var(--chakra-colors-blue-500);
   outline-offset: 2px;
 }

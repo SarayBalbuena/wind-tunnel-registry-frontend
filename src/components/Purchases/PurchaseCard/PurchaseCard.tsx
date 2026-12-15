@@ -24,42 +24,51 @@ export const PurchaseCard = ({
       : '';
 
   return (
-    <article className={styles.card} data-testid="purchase-card">
-      <div className={styles.header}>
-        <h3 className={styles.title}>
+    <article className={styles.purchaseCard} data-testid="purchase-card">
+      <div className={styles.purchaseCardHeader}>
+        <h3 className={styles.purchaseCardTitle}>
           {label} · {formatUnits(quantity, unit)}
           {bundle}
         </h3>
-        <time className={styles.date} dateTime={purchase.date}>
+        <time className={styles.purchaseCardDate} dateTime={purchase.date}>
           {formatEntryDate(purchase.date)}
         </time>
       </div>
 
-      <p className={styles.price}>{describePurchase(purchase)}</p>
+      <p className={styles.purchaseCardPrice}>{describePurchase(purchase)}</p>
 
       <div
-        className={styles.bar}
+        className={styles.purchaseCardBar}
         role="progressbar"
         aria-label="Used"
         aria-valuemin={0}
         aria-valuemax={quantity}
         aria-valuenow={used}
       >
-        <div className={styles.fill} style={{ width: `${percent}%` }} />
+        <div
+          className={styles.purchaseCardFill}
+          style={{ width: `${percent}%` }}
+        />
       </div>
-      <p className={styles.usage}>
+      <p className={styles.purchaseCardUsage}>
         {formatUnits(used, unit)} of {formatUnits(quantity, unit)} used
       </p>
 
-      {purchase.note && <p className={styles.note}>{purchase.note}</p>}
+      {purchase.note && (
+        <p className={styles.purchaseCardNote}>{purchase.note}</p>
+      )}
 
-      <div className={styles.actions}>
-        <button type="button" className={styles.action} onClick={onEdit}>
+      <div className={styles.purchaseCardActions}>
+        <button
+          type="button"
+          className={styles.purchaseCardAction}
+          onClick={onEdit}
+        >
           Edit
         </button>
         <button
           type="button"
-          className={`${styles.action} ${styles.danger}`}
+          className={`${styles.purchaseCardAction} ${styles.purchaseCardDanger}`}
           onClick={onDelete}
         >
           Delete
