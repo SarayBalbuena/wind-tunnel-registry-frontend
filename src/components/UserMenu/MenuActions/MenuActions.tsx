@@ -5,6 +5,7 @@ import { ColorModeIcon, useColorMode } from '@components/ui/color-mode';
 import { MenuItem, MenuSeparator } from '@components/ui/menu';
 import { useLogout } from '@hooks/useLogout/useLogout.ts';
 import { useSyncSettings } from '@hooks/useSyncSettings/useSyncSettings.ts';
+import { useTranslation } from 'react-i18next';
 import { LuArrowLeftRight, LuCalendarSync, LuLogOut } from 'react-icons/lu';
 
 interface MenuActionsProps {
@@ -12,6 +13,7 @@ interface MenuActionsProps {
 }
 
 export const MenuActions = ({ onOpenSyncSettings }: MenuActionsProps) => {
+  const { t } = useTranslation();
   const { colorMode, toggleColorMode } = useColorMode();
   const { handleLogout } = useLogout();
   const navigate = useNavigate();
@@ -21,13 +23,13 @@ export const MenuActions = ({ onOpenSyncSettings }: MenuActionsProps) => {
     <>
       <MenuItem value="data" onClick={() => navigate('/data')}>
         <LuArrowLeftRight />
-        <Text>Import / export</Text>
+        <Text>{t('userMenu.importExport')}</Text>
       </MenuItem>
 
       {settings?.available && (
         <MenuItem value="sync" onClick={onOpenSyncSettings}>
           <LuCalendarSync />
-          <Text>Schedule sync</Text>
+          <Text>{t('userMenu.scheduleSync')}</Text>
         </MenuItem>
       )}
 
@@ -39,7 +41,11 @@ export const MenuActions = ({ onOpenSyncSettings }: MenuActionsProps) => {
         }}
       >
         <ColorModeIcon />
-        <Text>{colorMode === 'light' ? 'Dark Theme' : 'Light Theme'}</Text>
+        <Text>
+          {colorMode === 'light'
+            ? t('userMenu.darkTheme')
+            : t('userMenu.lightTheme')}
+        </Text>
       </MenuItem>
 
       <MenuSeparator />
@@ -55,7 +61,7 @@ export const MenuActions = ({ onOpenSyncSettings }: MenuActionsProps) => {
         _dark={{ color: 'red.400' }}
       >
         <LuLogOut />
-        <Text>Logout</Text>
+        <Text>{t('userMenu.logout')}</Text>
       </MenuItem>
     </>
   );

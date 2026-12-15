@@ -1,8 +1,11 @@
 import { Button, Icon } from '@chakra-ui/react';
 import { loginWithGoogle } from '@services/authService/auth.service';
+import { useTranslation } from 'react-i18next';
 import { FcGoogle } from 'react-icons/fc';
 
 export const LoginButton = () => {
+  const { t } = useTranslation();
+
   return (
     <Button
       onClick={loginWithGoogle}
@@ -17,7 +20,7 @@ export const LoginButton = () => {
       boxShadow="sm"
     >
       <Icon as={FcGoogle} boxSize={5} />
-      Continue with Google
+      {t('auth.continueWithGoogle')}
     </Button>
   );
 };

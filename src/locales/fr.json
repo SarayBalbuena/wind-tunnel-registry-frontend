@@ -7,5 +7,93 @@
       "ca": "Català",
       "fr": "Français"
     }
+  },
+  "layout": {
+    "brand": "Wind Tunnel Logbook",
+    "newEntry": "Nouvelle entrée",
+    "createNewEntry": "Créer une nouvelle entrée"
+  },
+  "nav": {
+    "summary": "Résumé",
+    "flightLog": "Carnet de vols",
+    "statistics": "Statistiques",
+    "payments": "Paiements",
+    "sections": "Sections du tableau de bord"
+  },
+  "userMenu": {
+    "label": "Menu utilisateur",
+    "signedInAs": "Connecté en tant que",
+    "importExport": "Importer / exporter",
+    "scheduleSync": "Planifier la synchronisation",
+    "darkTheme": "Thème sombre",
+    "lightTheme": "Thème clair",
+    "logout": "Se déconnecter"
+  },
+  "auth": {
+    "continueWithGoogle": "Continuer avec Google",
+    "or": "ou",
+    "invalidLink": "Ce lien de connexion est invalide, expiré ou déjà utilisé.",
+    "invalidLinkRequestNew": "Ce lien de connexion est invalide, expiré ou déjà utilisé. Demandez-en un nouveau ci-dessous.",
+    "requestNewLink": "Demander un nouveau lien",
+    "readyToLogIn": "Prêt à vous connecter ?",
+    "confirmLogIn": "Confirmez pour terminer la connexion à Wind Tunnel Logbook.",
+    "continueToLogIn": "Continuer pour se connecter"
+  },
+  "magicLink": {
+    "checkInbox": "Vérifiez votre boîte de réception",
+    "sentTo": "Si {{email}} est valide, nous avons envoyé un lien de connexion. Il expire dans 15 minutes et ne fonctionne qu'une fois.",
+    "useAnotherEmail": "Utiliser une autre adresse e-mail",
+    "email": "E-mail",
+    "emailRequired": "L'adresse e-mail est obligatoire",
+    "emailInvalid": "Saisissez une adresse e-mail valide",
+    "emailMeLink": "Envoyez-moi un lien",
+    "sendFailed": "Impossible d'envoyer le lien. Veuillez réessayer dans quelques minutes."
+  },
+  "home": {
+    "eyebrow": "Conçu pour les parachutistes",
+    "headline": "Chaque minute en soufflerie, <em>enregistrée.</em>",
+    "lead": "Suivez votre temps de vol en soufflerie, ajoutez des sessions individuelles et partagées et gardez un œil sur votre progression.",
+    "fine": "Gratuit. Connectez-vous avec Google ou un lien envoyé par e-mail, sans mot de passe à retenir.",
+    "goToDashboard": "Aller au tableau de bord",
+    "features": {
+      "title": "Tout ce qu'il faut pour suivre votre temps",
+      "subtitle": "Ajoutez un vol en quelques secondes et voyez exactement combien de temps vous avez passé en soufflerie.",
+      "log": {
+        "title": "Enregistrez vos sessions",
+        "description": "Notez vos vols individuels ou en groupe avec la date, les minutes volées et une note facultative."
+      },
+      "totals": {
+        "title": "Consultez vos totaux",
+        "description": "Temps total, individuel et en groupe, toujours à jour au fil de vos entrées."
+      },
+      "fix": {
+        "title": "Corrigez vos erreurs à tout moment",
+        "description": "Modifiez ou supprimez n'importe quelle entrée passée, et vos totaux se mettent à jour aussitôt."
+      }
+    },
+    "steps": {
+      "title": "Comment ça marche",
+      "subtitle": "Trois étapes, et c'est prêt.",
+      "signIn": {
+        "title": "Connectez-vous",
+        "description": "Utilisez votre compte Google."
+      },
+      "addFlight": {
+        "title": "Ajoutez un vol",
+        "description": "Choisissez le type, la date et les minutes."
+      },
+      "watch": {
+        "title": "Regardez-le grandir",
+        "description": "Vos totaux et votre carnet de vols se mettent à jour."
+      }
+    },
+    "preview": {
+      "dashboard": "Tableau de bord",
+      "total": "Total",
+      "individual": "Individuel",
+      "shared": "Groupe",
+      "entryIndividual": "Individuel · 2 nov.",
+      "entryShared": "Groupe · 28 oct."
+    }
   }
 }
