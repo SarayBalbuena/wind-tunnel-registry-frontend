@@ -9,6 +9,8 @@ import { render, screen, waitFor } from '@tests/testing.tsx';
 import { HttpResponse, http } from 'msw';
 import { describe, expect, it } from 'vitest';
 import {
+  activeBlock,
+  describeBlock,
   describeHistory,
   describeSchedule,
   describeSlot,
@@ -57,6 +59,51 @@ describe('PendingSessions', () => {
 
       expect(await screen.findByTestId('sync-schedule')).toHaveTextContent(
         'Only Mondays and Thursdays are read. It also syncs by itself every morning.',
+      );
+    });
+  });
+
+  describe('when the tunnel is blocking requests', () => {
+    const inOneHour = () => new Date(Date.now() + 60 * 60 * 1000).toISOString();
+
+    it('should say until when and pause the sync buttons', async () => {
+      useSettings({ blockedUntil: inOneHour() });
+      render(<PendingSessions />);
+
+      expect(await screen.findByTestId('sync-blocked')).toHaveTextContent(
+        /Syncing is paused until \d{2}:\d{2}\./,
+      );
+      expect(screen.getByRole('button', { name: 'Sync now' })).toBeDisabled();
+      expect(
+        screen.getByRole('button', { name: 'Scan full history' }),
+      ).toBeDisabled();
+    });
+
+    it('should say nothing once the block is over', async () => {
+      useSettings({
+        blockedUntil: new Date(Date.now() - 60 * 1000).toISOString(),
+      });
+      render(<PendingSessions />);
+
+      await screen.findByTestId('pending-sessions');
+      expect(screen.queryByTestId('sync-blocked')).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Sync now' })).toBeEnabled();
+    });
+  });
+
+  describe('activeBlock and describeBlock', () => {
+    it('should only report a block that has not ended', () => {
+      const now = Date.parse('2026-12-15T12:00:00Z');
+      expect(activeBlock(undefined, now)).toBeUndefined();
+      expect(activeBlock('2026-12-15T11:00:00Z', now)).toBeUndefined();
+      expect(activeBlock('2026-12-15T13:00:00Z', now)).toEqual(
+        new Date('2026-12-15T13:00:00Z'),
+      );
+    });
+
+    it('should name the time the sync resumes', () => {
+      expect(describeBlock(new Date('2026-12-15T13:00:00Z'))).toMatch(
+        /paused until \d{2}:\d{2}\.$/,
       );
     });
   });

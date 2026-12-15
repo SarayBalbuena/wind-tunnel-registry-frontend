@@ -57,6 +57,11 @@ export interface ScheduleName {
 export interface SyncSettings {
   /** The server can read the tunnel schedule right now. */
   available: boolean;
+  /**
+   * Set while the tunnel is refusing requests (ISO date): nothing is asked of
+   * it before then, so syncing fails until that moment.
+   */
+  blockedUntil?: string;
   /** Weekdays read for the user, 0 (Sunday) to 6 (Saturday). */
   weekdays: number[];
   /** Also read every morning; when false, only on request. */

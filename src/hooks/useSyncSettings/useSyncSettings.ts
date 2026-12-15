@@ -21,5 +21,5 @@ export const useSyncSettings = () => {
     await mutate(await updateSyncSettings(payload), { revalidate: false });
   };
 
-  return { settings: data, isLoading, error, saveSettings };
+  return { settings: data, isLoading, error, saveSettings, refresh: mutate };
 };

@@ -15,6 +15,19 @@ export const formatSlotDate = (date: string) =>
     timeZone: 'UTC',
   }).format(new Date(`${date}T12:00:00Z`));
 
+/** The block end as a Date while it still lasts; undefined otherwise. */
+export const activeBlock = (blockedUntil?: string, now = Date.now()) => {
+  const until = blockedUntil ? Date.parse(blockedUntil) : Number.NaN;
+  return until > now ? new Date(until) : undefined;
+};
+
+/** "The tunnel is not answering requests right now. Syncing resumes after 18:30." */
+export const describeBlock = (until: Date) =>
+  `The tunnel is not accepting requests right now. Syncing is paused until ${new Intl.DateTimeFormat(
+    'en-GB',
+    { hour: '2-digit', minute: '2-digit' },
+  ).format(until)}.`;
+
 /** One line on what a sync did, e.g. "2 flights added · 1 to confirm". */
 export const describeSync = ({ imported, pending, failedDays }: SyncResult) => {
   const parts = [
