@@ -82,6 +82,11 @@
   - **Cuando** el usuario inicia sesión desde otro navegador o dispositivo
   - **Entonces** falta definir si debe recuperar su idioma. Pendiente: endpoint de perfil en el backend (`TODO(backend)` en `src/i18n/i18n.helpers.ts`).
 
+- [ ] **AC-15: Textos largos en francés no se salen de la tarjeta en móvil** `layer: ac`
+  - **Dado** que el idioma activo es `fr`, el ancho de pantalla es 390 px y se muestra "Vols à confirmer"
+  - **Cuando** se ve la fila de acciones "Mon nom", "Analyser l'historique" y "Synchroniser maintenant"
+  - **Entonces** el borde derecho de "Synchroniser maintenant" queda dentro de los 390 px (antes terminaba en x=420; en `en` termina en x=271) y la fila salta de línea sin cortar ningún texto. `derived`: hallado en la preview al comprobar AC-11 a 390 px
+
 ## Comprobaciones manuales
 - [ ] El menú de usuario con el grupo de idioma no se corta ni desborda en 320 px, 768 px y 1440 px, en tema claro y oscuro.
 - [ ] Las traducciones de `ca` y `fr` suenan naturales para un hablante nativo.
