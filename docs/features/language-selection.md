@@ -86,6 +86,7 @@
   - **Dado** que el idioma activo es `fr`, el ancho de pantalla es 390 px y se muestra "Vols à confirmer"
   - **Cuando** se ve la fila de acciones "Mon nom", "Analyser l'historique" y "Synchroniser maintenant"
   - **Entonces** el borde derecho de "Synchroniser maintenant" queda dentro de los 390 px (antes terminaba en x=420; en `en` termina en x=271) y la fila salta de línea sin cortar ningún texto. `derived`: hallado en la preview al comprobar AC-11 a 390 px
+  - **Y** a 320 px, en "Paiements", el título "Individuel" cabe en una línea (altura 21 px, no 42 px) y "Voir les impayés" va debajo del texto, no a su lado (antes dejaba la columna de texto en 63 px; en `en` eran 85 px). `derived`: hallado en la preview al comprobar AC-11 a 320 px
 
 ## Comprobaciones manuales
 - [ ] El menú de usuario con el grupo de idioma no se corta ni desborda en 320 px, 768 px y 1440 px, en tema claro y oscuro.
