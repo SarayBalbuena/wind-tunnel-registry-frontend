@@ -15,7 +15,7 @@
     box-shadow 150ms ease;
 }
 
-.entriesCard:has(.individualBadge) {
+.entriesCard:has(.entriesCardIndividualBadge) {
   border-left-color: var(--chakra-colors-session-individual-accent);
   background: linear-gradient(
     145deg,
@@ -24,7 +24,7 @@
   );
 }
 
-.entriesCard:has(.sharedBadge) {
+.entriesCard:has(.entriesCardSharedBadge) {
   border-left-color: var(--chakra-colors-session-shared-accent);
   background: linear-gradient(
     145deg,
@@ -48,21 +48,21 @@
   }
 }
 
-.header {
+.entriesCardHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
 }
 
-.date {
+.entriesCardDate {
   font-size: 13px;
   color: var(--chakra-colors-fg-subtle);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
-.content {
+.entriesCardContent {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -72,29 +72,29 @@
   flex-wrap: wrap;
 }
 
-.individualBadge,
-.sharedBadge {
+.entriesCardIndividualBadge,
+.entriesCardSharedBadge {
   font-weight: 600;
 }
 
-.individualBadge {
+.entriesCardIndividualBadge {
   background: var(--chakra-colors-session-individual-subtle);
   color: var(--chakra-colors-session-individual-fg);
 }
 
-.sharedBadge {
+.entriesCardSharedBadge {
   background: var(--chakra-colors-session-shared-subtle);
   color: var(--chakra-colors-session-shared-fg);
 }
 
-.timeValues {
+.entriesCardTimeValues {
   flex: none;
   display: flex;
   align-items: baseline;
   gap: 4px;
 }
 
-.minutesValue {
+.entriesCardMinutesValue {
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -103,13 +103,13 @@
   line-height: 1;
 }
 
-.minutesUnit {
+.entriesCardMinutesUnit {
   font-size: 14px;
   font-weight: 600;
   color: var(--chakra-colors-fg-subtle);
 }
 
-.note {
+.entriesCardNote {
   font-size: 14px;
   color: var(--chakra-colors-fg-muted);
   display: -webkit-box;
@@ -118,26 +118,26 @@
   overflow: hidden;
 }
 
-.actions {
+.entriesCardActions {
   margin-top: auto;
   opacity: 0;
   transition: opacity 150ms ease;
 }
 
-.entriesCard:hover .actions,
-.entriesCard:focus-within .actions {
+.entriesCard:hover .entriesCardActions,
+.entriesCard:focus-within .entriesCardActions {
   opacity: 1;
 }
 
 /* No hover on touch devices: keep the actions visible */
 @media (hover: none) {
-  .actions {
+  .entriesCardActions {
     opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .actions {
+  .entriesCardActions {
     transition: none;
   }
 }
@@ -146,19 +146,19 @@
    grid keeps the pill as wide as its text (a flex-basis of 100% stretched it
    into a full-width bar) and still lets a long label truncate. */
 @media (max-width: 480px) {
-  .content {
+  .entriesCardContent {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     justify-items: start;
     gap: 8px;
   }
 
-  .payment {
+  .entriesCardPayment {
     margin-right: 0;
   }
 }
 
-.payment {
+.entriesCardPayment {
   margin-right: auto;
   max-width: 100%;
   white-space: nowrap;
@@ -170,27 +170,27 @@
   font-weight: 600;
 }
 
-.paymentPAID {
+.entriesCardPaymentPAID {
   background: var(--chakra-colors-green-100);
   color: var(--chakra-colors-green-800);
 }
 
-.paymentBONUS {
+.entriesCardPaymentBONUS {
   background: var(--chakra-colors-blue-100);
   color: var(--chakra-colors-blue-800);
 }
 
-.paymentPARTIAL {
+.entriesCardPaymentPARTIAL {
   background: var(--chakra-colors-orange-100);
   color: var(--chakra-colors-orange-800);
 }
 
-.paymentUNPAID {
+.entriesCardPaymentUNPAID {
   background: var(--chakra-colors-red-100);
   color: var(--chakra-colors-red-800);
 }
 
-:global(.dark) .paymentPAID {
+:global(.dark) .entriesCardPaymentPAID {
   background: color-mix(
     in srgb,
     var(--chakra-colors-green-500) 22%,
@@ -199,7 +199,7 @@
   color: var(--chakra-colors-green-200);
 }
 
-:global(.dark) .paymentBONUS {
+:global(.dark) .entriesCardPaymentBONUS {
   background: color-mix(
     in srgb,
     var(--chakra-colors-blue-500) 22%,
@@ -208,7 +208,7 @@
   color: var(--chakra-colors-blue-200);
 }
 
-:global(.dark) .paymentPARTIAL {
+:global(.dark) .entriesCardPaymentPARTIAL {
   background: color-mix(
     in srgb,
     var(--chakra-colors-orange-500) 22%,
@@ -217,7 +217,7 @@
   color: var(--chakra-colors-orange-200);
 }
 
-:global(.dark) .paymentUNPAID {
+:global(.dark) .entriesCardPaymentUNPAID {
   background: color-mix(in srgb, var(--chakra-colors-red-500) 22%, transparent);
   color: var(--chakra-colors-red-200);
 }

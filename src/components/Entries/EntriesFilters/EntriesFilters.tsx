@@ -27,17 +27,20 @@ export const EntriesFilters = ({
   onSortChange,
   onClear,
 }: EntriesFiltersProps) => (
-  <div className={styles.filters}>
-    <fieldset className={styles.segment} aria-label="Filter by type">
+  <div className={styles.entriesFilters}>
+    <fieldset
+      className={styles.entriesFiltersSegment}
+      aria-label="Filter by type"
+    >
       {TYPE_OPTIONS.map((option) => (
         <button
           key={option.value}
           type="button"
           aria-pressed={typeFilter === option.value}
           className={getClassNames({
-            [styles.segmentButton]: true,
-            [styles.individual]: option.value === 'INDIVIDUAL',
-            [styles.shared]: option.value === 'SHARED',
+            [styles.entriesFiltersSegmentButton]: true,
+            [styles.entriesFiltersIndividual]: option.value === 'INDIVIDUAL',
+            [styles.entriesFiltersShared]: option.value === 'SHARED',
           })}
           onClick={() => onTypeChange(option.value)}
         >
@@ -49,7 +52,7 @@ export const EntriesFilters = ({
     <button
       type="button"
       aria-pressed={unpaidOnly}
-      className={styles.unpaidToggle}
+      className={styles.entriesFiltersUnpaidToggle}
       onClick={() => onUnpaidChange(!unpaidOnly)}
     >
       Unpaid only
@@ -58,20 +61,20 @@ export const EntriesFilters = ({
     <div className={styles.dateField}>
       <input
         type="date"
-        className={styles.input}
+        className={styles.entriesFiltersInput}
         value={dateFilter}
         aria-label="Filter by date"
         onChange={(event) => onDateChange(event.target.value)}
       />
     </div>
 
-    <label className={styles.search}>
+    <label className={styles.entriesFiltersSearch}>
       <LuSearch aria-hidden="true" />
       <input
         type="search"
         className={getClassNames({
-          [styles.input]: true,
-          [styles.searchInput]: true,
+          [styles.entriesFiltersInput]: true,
+          [styles.entriesFiltersSearchInput]: true,
         })}
         id={ENTRIES_SEARCH_ID}
         aria-keyshortcuts="/"
@@ -80,11 +83,11 @@ export const EntriesFilters = ({
         aria-label="Search notes"
         onChange={(event) => onSearchChange(event.target.value)}
       />
-      <kbd className={styles.shortcut}>/</kbd>
+      <kbd className={styles.entriesFiltersShortcut}>/</kbd>
     </label>
 
     <select
-      className={styles.select}
+      className={styles.entriesFiltersSelect}
       value={sort}
       aria-label="Sort entries"
       onChange={(event) => onSortChange(event.target.value as EntriesSort)}
@@ -97,7 +100,11 @@ export const EntriesFilters = ({
     </select>
 
     {hasActiveFilters && (
-      <button type="button" className={styles.clear} onClick={onClear}>
+      <button
+        type="button"
+        className={styles.entriesFiltersClear}
+        onClick={onClear}
+      >
         <LuX aria-hidden="true" />
         Clear filters
       </button>

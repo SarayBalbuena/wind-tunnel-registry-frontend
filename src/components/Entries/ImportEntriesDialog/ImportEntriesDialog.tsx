@@ -76,16 +76,16 @@ export const ImportEntriesDialog = ({
       }}
       cancelButtonProps={entryDialogCancelButtonStyles}
     >
-      <p className={styles.fileName}>{fileName}</p>
+      <p className={styles.importEntriesDialogFileName}>{fileName}</p>
 
       {parsed.fatalError ? (
-        <p className={styles.fatal} role="alert">
+        <p className={styles.importEntriesDialogFatal} role="alert">
           {parsed.fatalError}
         </p>
       ) : (
         <>
           {needsDefaultType && (
-            <div className={styles.typeRow}>
+            <div className={styles.importEntriesDialogTypeRow}>
               <span>Rows without a type are imported as</span>
               <Flex gap="2" role="group" aria-label="Default type">
                 {TYPE_OPTIONS.map((option) => (
@@ -108,19 +108,19 @@ export const ImportEntriesDialog = ({
             </div>
           )}
 
-          <ul className={styles.summary}>
+          <ul className={styles.importEntriesDialogSummary}>
             <li>
               <strong>{plural(fresh.length, 'flight', 'flights')}</strong> to
               import
               {fresh.length > 0 && (
-                <span className={styles.muted}>
+                <span className={styles.importEntriesDialogMuted}>
                   {' '}
                   · {formatMinutes(totalMinutes)}
                 </span>
               )}
             </li>
             {duplicates.length > 0 && (
-              <li className={styles.muted}>
+              <li className={styles.importEntriesDialogMuted}>
                 {plural(duplicates.length, 'flight', 'flights')} already in your
                 log, skipped
               </li>
@@ -134,7 +134,10 @@ export const ImportEntriesDialog = ({
           </ul>
 
           {listedErrors.length > 0 && (
-            <ul className={styles.errors} aria-label="Rows with errors">
+            <ul
+              className={styles.importEntriesDialogErrors}
+              aria-label="Rows with errors"
+            >
               {listedErrors.map((error) => (
                 <li key={error.line}>
                   Line {error.line}: {error.message}
@@ -145,7 +148,9 @@ export const ImportEntriesDialog = ({
           )}
 
           {fresh.length === 0 && parsed.errors.length === 0 && (
-            <p className={styles.hint}>There is nothing new to import.</p>
+            <p className={styles.importEntriesDialogHint}>
+              There is nothing new to import.
+            </p>
           )}
         </>
       )}

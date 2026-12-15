@@ -15,6 +15,7 @@ import {
 import { type EntryCoverageStatus } from '@services/entriesService/entries.service.types.ts';
 import { getTimeParts } from '@services/reportsService/utils/reports.utils.ts';
 import { getClassNames } from '@services/utils/getClassNames.ts';
+import { getVariantClass } from '@services/utils/getVariantClass.ts';
 import {
   HiOutlinePencil,
   HiOutlineTrash,
@@ -32,11 +33,11 @@ export const EntriesCard = ({ children, className }: EntriesCardProps) => {
 };
 
 const Header = ({ children }: EntriesCardHeaderProps) => (
-  <div className={styles.header}>{children}</div>
+  <div className={styles.entriesCardHeader}>{children}</div>
 );
 
 const EntryDate = ({ date }: EntriesCardDateProps) => (
-  <time className={styles.date} dateTime={date}>
+  <time className={styles.entriesCardDate} dateTime={date}>
     {formatEntryDate(date)}
   </time>
 );
@@ -52,12 +53,12 @@ const TYPE_CONFIG: Record<
   INDIVIDUAL: {
     icon: HiOutlineUser,
     label: '1-on-1',
-    className: styles.individualBadge,
+    className: styles.entriesCardIndividualBadge,
   },
   DEFAULT: {
     icon: HiOutlineUsers,
     label: 'group',
-    className: styles.sharedBadge,
+    className: styles.entriesCardSharedBadge,
   },
 };
 
@@ -82,17 +83,17 @@ const Type = ({ type }: EntriesCardTypeProps) => {
 };
 
 const Content = ({ children }: EntriesCardContentProps) => (
-  <div className={styles.content}>{children}</div>
+  <div className={styles.entriesCardContent}>{children}</div>
 );
 
 const Minutes = ({ minutes }: EntriesCardMinutesProps) => {
   const timeParts = getTimeParts(minutes);
   return (
-    <div className={styles.timeValues}>
+    <div className={styles.entriesCardTimeValues}>
       {timeParts.map((part) => (
         <React.Fragment key={`${part.value}-${part.unit}`}>
-          <span className={styles.minutesValue}>{part.value}</span>
-          <span className={styles.minutesUnit}>{part.unit}</span>
+          <span className={styles.entriesCardMinutesValue}>{part.value}</span>
+          <span className={styles.entriesCardMinutesUnit}>{part.unit}</span>
         </React.Fragment>
       ))}
     </div>
@@ -118,8 +119,9 @@ const Payment = ({ coverage }: EntriesCardPaymentProps) => {
   return (
     <span
       className={getClassNames({
-        [styles.payment]: true,
-        [styles[`payment${coverage.status}`]]: true,
+        [styles.entriesCardPayment]: true,
+        [getVariantClass(styles, 'entriesCard', `payment${coverage.status}`)]:
+          true,
       })}
       data-testid="entry-payment"
     >
@@ -131,7 +133,7 @@ const Payment = ({ coverage }: EntriesCardPaymentProps) => {
 
 const Note = ({ note }: EntriesCardNoteProps) => {
   if (!note) return null;
-  return <p className={styles.note}>{note}</p>;
+  return <p className={styles.entriesCardNote}>{note}</p>;
 };
 
 // Rounded tinted icon buttons that lift slightly on hover
@@ -148,7 +150,7 @@ const actionButtonStyles = {
 
 // Hidden until hover or keyboard focus on pointer devices (see the CSS module)
 const Actions = ({ onEdit, onDelete, date }: EntriesCardActionsProps) => (
-  <Flex gap="1" justify="flex-end" className={styles.actions}>
+  <Flex gap="1" justify="flex-end" className={styles.entriesCardActions}>
     <IconButton
       variant="subtle"
       colorPalette="blue"
