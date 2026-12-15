@@ -198,5 +198,120 @@
       "nothingNew": "No hay nada nuevo que importar."
     },
     "title": "Registro de vuelos"
+  },
+  "sync": {
+    "flightsAdded_one": "{{count}} vuelo añadido",
+    "flightsAdded_other": "{{count}} vuelos añadidos",
+    "toConfirm_one": "{{count}} por confirmar",
+    "toConfirm_other": "{{count}} por confirmar",
+    "daysUnread_one": "No se pudo leer {{count}} día",
+    "daysUnread_other": "No se pudieron leer {{count}} días",
+    "upToDate": "Todo está al día",
+    "block": "El túnel no acepta solicitudes ahora mismo. La sincronización está en pausa hasta las {{time}}.",
+    "scanPause": "Los escaneos necesitan una pausa entre ellos. El siguiente puede empezar a las {{time}}.",
+    "dayCount_one": "{{count}} día",
+    "dayCount_other": "{{count}} días",
+    "minuteCount_one": "{{count}} minuto",
+    "minuteCount_other": "{{count}} minutos",
+    "estimate": "Leerá {{days}} del horario del túnel, del {{from}} al {{to}}, en unos {{minutes}}. Los días ya leídos antes no se vuelven a consultar. Ejecútalo de nuevo para continuar con el siguiente periodo.",
+    "history": {
+      "scanning": "Escaneando el horario… {{done}} de {{chunks}}",
+      "alreadyLogged_one": "{{count}} ya está en tu registro",
+      "alreadyLogged_other": "{{count}} ya están en tu registro",
+      "daysUnreadRetry_one": "No se pudo leer {{count}} día, vuelve a escanear para reintentarlo",
+      "daysUnreadRetry_other": "No se pudieron leer {{count}} días, vuelve a escanear para reintentarlo",
+      "nothingNew": "no se encontró nada nuevo",
+      "stopped": "Escaneo detenido en {{done}} de {{chunks}}: {{summary}}",
+      "unreachable": "El túnel dejó de responder, escaneo en pausa en {{done}} de {{chunks}}: {{summary}}",
+      "limit": "Escaneo en pausa en {{done}} de {{chunks}} porque se alcanzó el límite horario de solicitudes al túnel. Vuelve a ejecutarlo más tarde: {{summary}}",
+      "finished": "Escaneo terminado: {{summary}}"
+    },
+    "weekdays": {
+      "0": "Domingo",
+      "1": "Lunes",
+      "2": "Martes",
+      "3": "Miércoles",
+      "4": "Jueves",
+      "5": "Viernes",
+      "6": "Sábado"
+    },
+    "weekdaysPlural": {
+      "0": "los domingos",
+      "1": "los lunes",
+      "2": "los martes",
+      "3": "los miércoles",
+      "4": "los jueves",
+      "5": "los viernes",
+      "6": "los sábados"
+    },
+    "schedule": {
+      "everyDay": "Se lee todos los días.",
+      "only": "Solo se leen {{days}}.",
+      "and": "y",
+      "auto": "{{days}} También se sincroniza solo cada mañana.",
+      "manual": "{{days}} Nada se sincroniza solo: pulsa Sincronizar ahora después de volar."
+    },
+    "reasons": {
+      "UNVERIFIED": "Encontrado con un apellido o alias que añadiste",
+      "OTHER_USER": "Otra cuenta tiene el mismo nombre",
+      "DUPLICATE_NAME": "Tu nombre aparece dos veces en este turno",
+      "FIRST_NAME": "Encontrado solo con tu nombre de pila",
+      "SHARED": "Sesión compartida"
+    }
+  },
+  "pending": {
+    "title": "Vuelos por confirmar",
+    "myName": "Mi nombre",
+    "stopScan": "Detener escaneo",
+    "scanHistory": "Escanear historial",
+    "syncing": "Sincronizando…",
+    "syncNow": "Sincronizar ahora",
+    "chooseNameHint": "Elige el nombre con el que apareces en el horario del túnel para empezar a importar tus vuelos.",
+    "chooseMyName": "Elegir mi nombre",
+    "none": "No tienes vuelos pendientes.",
+    "iFlewLabel": "Volé {{label}}",
+    "iFlewIt": "Lo volé",
+    "dismissLabel": "Descartar {{label}}",
+    "dismiss": "Descartar",
+    "historyComplete": "El historial de tu horario está escaneado por completo.",
+    "error": "Algo salió mal. Inténtalo de nuevo en un momento.",
+    "scanTitle": "¿Escanear el historial del horario?",
+    "startScan": "Iniciar escaneo"
+  },
+  "syncSettings": {
+    "saved": "Guardado",
+    "savedHint": "Se usará la próxima vez que se sincronice el horario.",
+    "saveFailed": "No se pudo guardar",
+    "lockedHint": "Viene de tu cuenta",
+    "intro": "Tus vuelos se encuentran por tu nombre en el horario del túnel. Tu nombre viene de tu cuenta, así que solo puedes encontrar tus propios vuelos.",
+    "firstName": "Nombre",
+    "lastName": "Apellido(s)",
+    "lastNamePlaceholder": "Como en el horario",
+    "lettersOnly": "Usa solo letras",
+    "noSurname": "Tu cuenta no tiene apellido. Los vuelos encontrados con él siempre te preguntan antes.",
+    "aliases": "Alias",
+    "removeAlias": "Quitar el alias {{alias}}",
+    "aliasPlaceholder": "Un apodo en el horario",
+    "add": "Añadir",
+    "aliasHint": "Por si el túnel te escribe con un apodo. Los vuelos encontrados con él siempre te preguntan antes.",
+    "days": "Días que vuelas",
+    "pickDay": "Elige al menos un día",
+    "daysHint": "Solo se leen del túnel estos días. Cada día extra supone más solicitudes al sistema del centro.",
+    "lookFor": "Buscar",
+    "nothingToLookFor": "El nombre de tu cuenta no tiene letras utilizables, así que no hay nada que buscar.",
+    "untick": "Desmarca todo para pausar la sincronización.",
+    "trustFirstName": "Importar vuelos que solo muestran mi nombre de pila",
+    "trustHint": "Desactivado por defecto: otras personas pueden compartir tu nombre de pila, así que esos vuelos te preguntan antes.",
+    "alias": {
+      "length": "Usa de 2 a 40 caracteres",
+      "characters": "Usa letras, números, espacios, puntos o guiones",
+      "duplicate": "Ya añadido"
+    },
+    "name": {
+      "alias": "Alias · siempre pregunta antes",
+      "profile": "Del apellido que añadiste · siempre pregunta antes",
+      "full": "Nombre completo",
+      "first": "Solo el nombre de pila"
+    }
   }
 }

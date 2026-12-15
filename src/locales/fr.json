@@ -198,5 +198,120 @@
       "nothingNew": "Il n'y a rien de nouveau à importer."
     },
     "title": "Carnet de vols"
+  },
+  "sync": {
+    "flightsAdded_one": "{{count}} vol ajouté",
+    "flightsAdded_other": "{{count}} vols ajoutés",
+    "toConfirm_one": "{{count}} à confirmer",
+    "toConfirm_other": "{{count}} à confirmer",
+    "daysUnread_one": "{{count}} jour n'a pas pu être lu",
+    "daysUnread_other": "{{count}} jours n'ont pas pu être lus",
+    "upToDate": "Tout est à jour",
+    "block": "La soufflerie n'accepte pas de requêtes pour le moment. La synchronisation est suspendue jusqu'à {{time}}.",
+    "scanPause": "Les analyses doivent être espacées. La prochaine peut commencer à {{time}}.",
+    "dayCount_one": "{{count}} jour",
+    "dayCount_other": "{{count}} jours",
+    "minuteCount_one": "{{count}} minute",
+    "minuteCount_other": "{{count}} minutes",
+    "estimate": "Elle lira {{days}} du planning de la soufflerie, du {{from}} au {{to}}, en environ {{minutes}}. Les jours déjà lus ne sont pas redemandés. Relancez-la pour continuer avec la période suivante.",
+    "history": {
+      "scanning": "Analyse du planning… {{done}} sur {{chunks}}",
+      "alreadyLogged_one": "{{count}} déjà dans votre carnet",
+      "alreadyLogged_other": "{{count}} déjà dans votre carnet",
+      "daysUnreadRetry_one": "{{count}} jour n'a pas pu être lu, relancez l'analyse pour réessayer",
+      "daysUnreadRetry_other": "{{count}} jours n'ont pas pu être lus, relancez l'analyse pour réessayer",
+      "nothingNew": "rien de nouveau trouvé",
+      "stopped": "Analyse arrêtée à {{done}} sur {{chunks}} : {{summary}}",
+      "unreachable": "La soufflerie ne répond plus, analyse suspendue à {{done}} sur {{chunks}} : {{summary}}",
+      "limit": "Analyse suspendue à {{done}} sur {{chunks}} car la limite horaire de requêtes vers la soufflerie a été atteinte. Relancez-la plus tard : {{summary}}",
+      "finished": "Analyse terminée : {{summary}}"
+    },
+    "weekdays": {
+      "0": "Dimanche",
+      "1": "Lundi",
+      "2": "Mardi",
+      "3": "Mercredi",
+      "4": "Jeudi",
+      "5": "Vendredi",
+      "6": "Samedi"
+    },
+    "weekdaysPlural": {
+      "0": "les dimanches",
+      "1": "les lundis",
+      "2": "les mardis",
+      "3": "les mercredis",
+      "4": "les jeudis",
+      "5": "les vendredis",
+      "6": "les samedis"
+    },
+    "schedule": {
+      "everyDay": "Tous les jours sont lus.",
+      "only": "Seuls {{days}} sont lus.",
+      "and": "et",
+      "auto": "{{days}} Elle se synchronise aussi toute seule chaque matin.",
+      "manual": "{{days}} Rien ne se synchronise tout seul : appuyez sur Synchroniser maintenant après votre vol."
+    },
+    "reasons": {
+      "UNVERIFIED": "Trouvé avec un nom de famille ou un alias que vous avez ajouté",
+      "OTHER_USER": "Un autre compte porte le même nom",
+      "DUPLICATE_NAME": "Votre nom apparaît deux fois dans ce créneau",
+      "FIRST_NAME": "Trouvé avec votre seul prénom",
+      "SHARED": "Session partagée"
+    }
+  },
+  "pending": {
+    "title": "Vols à confirmer",
+    "myName": "Mon nom",
+    "stopScan": "Arrêter l'analyse",
+    "scanHistory": "Analyser l'historique",
+    "syncing": "Synchronisation…",
+    "syncNow": "Synchroniser maintenant",
+    "chooseNameHint": "Choisissez le nom sous lequel vous apparaissez dans le planning de la soufflerie pour commencer à importer vos vols.",
+    "chooseMyName": "Choisir mon nom",
+    "none": "Aucun vol en attente.",
+    "iFlewLabel": "J'ai volé {{label}}",
+    "iFlewIt": "J'ai volé",
+    "dismissLabel": "Ignorer {{label}}",
+    "dismiss": "Ignorer",
+    "historyComplete": "L'historique de votre planning est entièrement analysé.",
+    "error": "Une erreur s'est produite. Réessayez dans un instant.",
+    "scanTitle": "Analyser l'historique du planning ?",
+    "startScan": "Lancer l'analyse"
+  },
+  "syncSettings": {
+    "saved": "Enregistré",
+    "savedHint": "Utilisé à la prochaine synchronisation du planning.",
+    "saveFailed": "Échec de l'enregistrement",
+    "lockedHint": "Provient de votre compte",
+    "intro": "Vos vols sont retrouvés grâce à votre nom dans le planning de la soufflerie. Votre nom provient de votre compte : vous ne pouvez donc retrouver que vos propres vols.",
+    "firstName": "Prénom",
+    "lastName": "Nom(s) de famille",
+    "lastNamePlaceholder": "Comme sur le planning",
+    "lettersOnly": "Utilisez uniquement des lettres",
+    "noSurname": "Votre compte n'a pas de nom de famille. Les vols trouvés avec celui-ci vous demandent toujours confirmation.",
+    "aliases": "Alias",
+    "removeAlias": "Supprimer l'alias {{alias}}",
+    "aliasPlaceholder": "Un surnom sur le planning",
+    "add": "Ajouter",
+    "aliasHint": "Si la soufflerie vous inscrit sous un surnom. Les vols trouvés avec celui-ci vous demandent toujours confirmation.",
+    "days": "Jours où vous volez",
+    "pickDay": "Choisissez au moins un jour",
+    "daysHint": "Seuls ces jours sont lus pour vous dans la soufflerie. Chaque jour supplémentaire ajoute des requêtes au système du centre.",
+    "lookFor": "Rechercher",
+    "nothingToLookFor": "Le nom de votre compte ne contient aucune lettre exploitable : il n'y a donc rien à rechercher.",
+    "untick": "Décochez tout pour mettre la synchronisation en pause.",
+    "trustFirstName": "Importer les vols qui n'affichent que mon prénom",
+    "trustHint": "Désactivé par défaut : d'autres personnes peuvent avoir le même prénom, ces vols vous demandent donc confirmation.",
+    "alias": {
+      "length": "Utilisez de 2 à 40 caractères",
+      "characters": "Utilisez des lettres, des chiffres, des espaces, des points ou des tirets",
+      "duplicate": "Déjà ajouté"
+    },
+    "name": {
+      "alias": "Alias · demande toujours confirmation",
+      "profile": "Du nom de famille ajouté · demande toujours confirmation",
+      "full": "Nom complet",
+      "first": "Prénom seulement"
+    }
   }
 }

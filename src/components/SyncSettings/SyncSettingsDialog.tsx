@@ -24,6 +24,7 @@ import { FormDialog } from '@components/ui/form-dialog.tsx';
 import { toaster } from '@components/ui/toaster.tsx';
 import { useSyncSettings } from '@hooks/useSyncSettings/useSyncSettings.ts';
 import { ApiError } from '@services/utils/apiFetch.ts';
+import { useTranslation } from 'react-i18next';
 import { LuX } from 'react-icons/lu';
 import {
   aliasError,
@@ -52,6 +53,7 @@ export const SyncSettingsDialog = ({
   open,
   onOpenChange,
 }: SyncSettingsDialogProps) => {
+  const { t } = useTranslation();
   const { settings, saveSettings } = useSyncSettings();
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -120,14 +122,14 @@ export const SyncSettingsDialog = ({
       onOpenChange({ open: false });
       toaster.create({
         type: 'success',
-        title: 'Saved',
-        description: 'Used the next time the schedule syncs.',
+        title: t('syncSettings.saved'),
+        description: t('syncSettings.savedHint'),
         closable: true,
       });
     } catch (error) {
       toaster.create({
         type: 'error',
-        title: 'Could not save',
+        title: t('syncSettings.saveFailed'),
         description: error instanceof ApiError ? error.details : undefined,
         closable: true,
       });
@@ -136,16 +138,16 @@ export const SyncSettingsDialog = ({
     }
   };
 
-  const lockedHint = 'From your account';
+  const lockedHint = t('syncSettings.lockedHint');
 
   return (
     <FormDialog
       open={open}
       onOpenChange={onOpenChange}
       onCancel={() => onOpenChange({ open: false })}
-      title="Schedule sync"
-      submitText="Save"
-      cancelText="Cancel"
+      title={t('userMenu.scheduleSync')}
+      submitText={t('entries.form.save')}
+      cancelText={t('common.cancel')}
       isLoading={isSaving}
       isSubmitDisabled={
         firstNameError || lastNameError || weekdays.length === 0
@@ -162,8 +164,7 @@ export const SyncSettingsDialog = ({
       <form id={SYNC_SETTINGS_FORM_ID} onSubmit={submit}>
         <VStack gap="5" align="stretch">
           <Text color="fg.muted" fontSize="sm">
-            Your flights are found by your name on the tunnel schedule. Your
-            name comes from your account, so you can only find your own flights.
+            {t('syncSettings.intro')}
           </Text>
 
           <Flex gap="4" wrap="wrap">
@@ -173,7 +174,7 @@ export const SyncSettingsDialog = ({
               disabled={!firstNameEditable}
               invalid={firstNameError}
             >
-              <Field.Label>First name</Field.Label>
+              <Field.Label>{t('syncSettings.firstName')}</Field.Label>
               <Input
                 value={firstName}
                 onChange={(event) => setFirstName(event.target.value)}
@@ -182,7 +183,9 @@ export const SyncSettingsDialog = ({
               />
               {firstNameEditable ? (
                 firstNameError && (
-                  <Field.ErrorText>Use letters only</Field.ErrorText>
+                  <Field.ErrorText>
+                    {t('syncSettings.lettersOnly')}
+                  </Field.ErrorText>
                 )
               ) : (
                 <Field.HelperText>{lockedHint}</Field.HelperText>
@@ -195,21 +198,24 @@ export const SyncSettingsDialog = ({
               disabled={!lastNameEditable}
               invalid={lastNameError}
             >
-              <Field.Label>Surname(s)</Field.Label>
+              <Field.Label>{t('syncSettings.lastName')}</Field.Label>
               <Input
                 value={lastName}
                 onChange={(event) => setLastName(event.target.value)}
-                placeholder={lastNameEditable ? 'As on the schedule' : ''}
+                placeholder={
+                  lastNameEditable ? t('syncSettings.lastNamePlaceholder') : ''
+                }
                 autoComplete="family-name"
                 {...entryFieldStyles}
               />
               {lastNameEditable ? (
                 lastNameError ? (
-                  <Field.ErrorText>Use letters only</Field.ErrorText>
+                  <Field.ErrorText>
+                    {t('syncSettings.lettersOnly')}
+                  </Field.ErrorText>
                 ) : (
                   <Field.HelperText>
-                    Your account has no surname. Flights found with it always
-                    ask you first.
+                    {t('syncSettings.noSurname')}
                   </Field.HelperText>
                 )
               ) : (
@@ -219,7 +225,7 @@ export const SyncSettingsDialog = ({
           </Flex>
 
           <Field.Root invalid={Boolean(aliasMessage)}>
-            <Field.Label>Aliases</Field.Label>
+            <Field.Label>{t('syncSettings.aliases')}</Field.Label>
             {aliases.length > 0 && (
               <HStack gap="2" wrap="wrap" mb="2">
                 {aliases.map((alias) => (
@@ -237,7 +243,7 @@ export const SyncSettingsDialog = ({
                         variant="ghost"
                         size="2xs"
                         className={styles.syncSettingsDialogAliasRemove}
-                        aria-label={`Remove alias ${alias}`}
+                        aria-label={t('syncSettings.removeAlias', { alias })}
                         onClick={() => removeAlias(alias)}
                       >
                         <LuX />
@@ -260,7 +266,7 @@ export const SyncSettingsDialog = ({
                     event.preventDefault();
                     addAlias();
                   }}
-                  placeholder="A nickname on the schedule"
+                  placeholder={t('syncSettings.aliasPlaceholder')}
                   {...entryFieldStyles}
                 />
                 <Button
@@ -268,17 +274,14 @@ export const SyncSettingsDialog = ({
                   onClick={addAlias}
                   disabled={!aliasDraft.trim()}
                 >
-                  Add
+                  {t('syncSettings.add')}
                 </Button>
               </HStack>
             )}
             {aliasMessage ? (
               <Field.ErrorText>{aliasMessage}</Field.ErrorText>
             ) : (
-              <Field.HelperText>
-                If the tunnel writes you under a nickname. Flights found with it
-                always ask you first.
-              </Field.HelperText>
+              <Field.HelperText>{t('syncSettings.aliasHint')}</Field.HelperText>
             )}
           </Field.Root>
 
@@ -289,7 +292,7 @@ export const SyncSettingsDialog = ({
             aria-labelledby="sync-days"
           >
             <Text id="sync-days" fontSize="sm" fontWeight="medium">
-              Days you fly
+              {t('syncSettings.days')}
             </Text>
             <div className={styles.syncSettingsDialogDays}>
               {WEEKDAY_OPTIONS.map((day) => (
@@ -302,18 +305,17 @@ export const SyncSettingsDialog = ({
                 >
                   <Checkbox.HiddenInput />
                   <Checkbox.Control />
-                  <Checkbox.Label>{day.label}</Checkbox.Label>
+                  <Checkbox.Label>{t(day.labelKey)}</Checkbox.Label>
                 </Checkbox.Root>
               ))}
             </div>
             {weekdays.length === 0 ? (
               <Text fontSize="xs" color="red.500" role="alert">
-                Pick at least one day
+                {t('syncSettings.pickDay')}
               </Text>
             ) : (
               <Text fontSize="xs" color="fg.muted">
-                Only these days are read from the tunnel for you. Each extra day
-                means more requests to the centre's system.
+                {t('syncSettings.daysHint')}
               </Text>
             )}
           </VStack>
@@ -325,13 +327,10 @@ export const SyncSettingsDialog = ({
             aria-labelledby="sync-look-for"
           >
             <Text id="sync-look-for" fontSize="sm" fontWeight="medium">
-              Look for
+              {t('syncSettings.lookFor')}
             </Text>
             {names.length === 0 ? (
-              <Text fontSize="sm">
-                Your account name has no usable letters, so there is nothing to
-                look for.
-              </Text>
+              <Text fontSize="sm">{t('syncSettings.nothingToLookFor')}</Text>
             ) : (
               names.map((entry, index) => {
                 const descriptionId = `sync-name-${index}`;
@@ -359,7 +358,7 @@ export const SyncSettingsDialog = ({
               })
             )}
             <Text fontSize="xs" color="fg.muted">
-              Untick all to pause the sync.
+              {t('syncSettings.untick')}
             </Text>
           </VStack>
 
@@ -374,11 +373,10 @@ export const SyncSettingsDialog = ({
             <Checkbox.Control mt="0.5" />
             <VStack gap="0" align="start">
               <Checkbox.Label>
-                Import flights that only show my first name
+                {t('syncSettings.trustFirstName')}
               </Checkbox.Label>
               <Text id="sync-trust-hint" fontSize="xs" color="fg.muted">
-                Off by default: other people may share your first name, so those
-                flights ask you first.
+                {t('syncSettings.trustHint')}
               </Text>
             </VStack>
           </Checkbox.Root>
