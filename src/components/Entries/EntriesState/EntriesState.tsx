@@ -34,13 +34,13 @@ export const EntriesState = ({ variant, onAction }: EntriesStateProps) => {
   return (
     <div
       className={getClassNames({
-        [styles.state]: true,
-        [styles.error]: variant === 'error',
+        [styles.entriesState]: true,
+        [styles.entriesStateError]: variant === 'error',
       })}
       role={variant === 'error' ? 'alert' : undefined}
     >
       <svg
-        className={styles.art}
+        className={styles.entriesStateArt}
         viewBox="0 0 88 64"
         aria-hidden="true"
         focusable="false"
@@ -49,8 +49,8 @@ export const EntriesState = ({ variant, onAction }: EntriesStateProps) => {
         <path d="M2 32 C 22 44, 44 20, 64 32 S 80 40, 86 30" />
         <path d="M2 50 C 26 42, 40 58, 62 48 S 80 46, 86 52" />
       </svg>
-      <h3 className={styles.title}>{content.title}</h3>
-      <p className={styles.text}>{content.text}</p>
+      <h3 className={styles.entriesStateTitle}>{content.title}</h3>
+      <p className={styles.entriesStateText}>{content.text}</p>
       <Button
         size="sm"
         colorPalette={variant === 'error' ? 'red' : 'blue'}

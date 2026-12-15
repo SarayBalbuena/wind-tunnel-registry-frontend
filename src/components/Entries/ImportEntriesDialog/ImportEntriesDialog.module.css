@@ -1,4 +1,4 @@
-.summary {
+.importEntriesDialogSummary {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -9,18 +9,18 @@
   color: var(--chakra-colors-fg);
 }
 
-.muted {
+.importEntriesDialogMuted {
   color: var(--chakra-colors-fg-subtle);
 }
 
-.fileName {
+.importEntriesDialogFileName {
   margin: 0 0 12px;
   font-size: 13px;
   color: var(--chakra-colors-fg-subtle);
   overflow-wrap: anywhere;
 }
 
-.typeRow {
+.importEntriesDialogTypeRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -29,7 +29,7 @@
   font-size: 13px;
 }
 
-.errors {
+.importEntriesDialogErrors {
   animation: rise 260ms ease 200ms both;
   max-height: 160px;
   overflow-y: auto;
@@ -41,36 +41,36 @@
   background: color-mix(in srgb, var(--chakra-colors-red-500) 8%, transparent);
 }
 
-:global(.dark) .errors {
+:global(.dark) .importEntriesDialogErrors {
   color: var(--chakra-colors-red-300);
 }
 
-.fatal {
+.importEntriesDialogFatal {
   margin: 0;
   font-size: 14px;
   color: var(--chakra-colors-red-600);
 }
 
-:global(.dark) .fatal {
+:global(.dark) .importEntriesDialogFatal {
   color: var(--chakra-colors-red-300);
 }
 
-.hint {
+.importEntriesDialogHint {
   margin: 12px 0 0;
   font-size: 13px;
   color: var(--chakra-colors-fg-subtle);
 }
 
 /* Summary lines appear one after another, then the error list */
-.summary li {
+.importEntriesDialogSummary li {
   animation: rise 260ms ease both;
 }
 
-.summary li:nth-child(2) {
+.importEntriesDialogSummary li:nth-child(2) {
   animation-delay: 70ms;
 }
 
-.summary li:nth-child(3) {
+.importEntriesDialogSummary li:nth-child(3) {
   animation-delay: 140ms;
 }
 
@@ -82,8 +82,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .summary li,
-  .errors {
+  .importEntriesDialogSummary li,
+  .importEntriesDialogErrors {
     animation: none;
   }
 }

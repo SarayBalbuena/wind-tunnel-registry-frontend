@@ -1,9 +1,9 @@
-.month {
+.entriesMonth {
   display: flex;
   flex-direction: column;
 }
 
-.header {
+.entriesMonthHeader {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -11,7 +11,7 @@
   padding: 16px 4px 10px;
 }
 
-.label {
+.entriesMonthLabel {
   margin: 0;
   font-size: 15px;
   font-weight: 700;
@@ -19,20 +19,20 @@
   color: var(--chakra-colors-fg);
 }
 
-.summary {
+.entriesMonthSummary {
   font-size: 13px;
   color: var(--chakra-colors-fg-subtle);
   font-variant-numeric: tabular-nums;
 }
 
-.grid {
+.entriesMonthGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 12px;
 }
 
 @media (max-width: 480px) {
-  .header {
+  .entriesMonthHeader {
     padding: 12px 4px 8px;
   }
 }

@@ -1,4 +1,4 @@
-.state {
+.entriesState {
   display: grid;
   justify-items: center;
   gap: 10px;
@@ -15,7 +15,7 @@
   );
 }
 
-.error {
+.entriesStateError {
   border-color: color-mix(
     in srgb,
     var(--chakra-colors-red-500) 40%,
@@ -28,12 +28,12 @@
   );
 }
 
-.art {
+.entriesStateArt {
   width: 88px;
   height: 64px;
 }
 
-.art path {
+.entriesStateArt path {
   fill: none;
   stroke-width: 2;
   stroke-linecap: round;
@@ -41,15 +41,15 @@
   animation: drift 10s linear infinite;
 }
 
-.art path:nth-child(1) {
+.entriesStateArt path:nth-child(1) {
   stroke: var(--chakra-colors-session-individual-accent);
 }
 
-.art path:nth-child(2) {
+.entriesStateArt path:nth-child(2) {
   stroke: var(--chakra-colors-session-shared-accent);
 }
 
-.art path:nth-child(3) {
+.entriesStateArt path:nth-child(3) {
   stroke: var(--chakra-colors-session-total-accent);
 }
 
@@ -59,7 +59,7 @@
   }
 }
 
-.title {
+.entriesStateTitle {
   margin: 6px 0 0;
   font-size: 18px;
   font-weight: 600;
@@ -67,14 +67,14 @@
   color: var(--chakra-colors-fg);
 }
 
-.text {
+.entriesStateText {
   margin: 0 0 6px;
   max-width: 44ch;
   color: var(--chakra-colors-fg-subtle);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .art path {
+  .entriesStateArt path {
     animation: none;
   }
 }

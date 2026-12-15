@@ -6,11 +6,11 @@ export const EntriesMonth = ({
   summary,
   children,
 }: EntriesMonthProps) => (
-  <section className={styles.month} aria-label={label}>
-    <div className={styles.header}>
-      <h3 className={styles.label}>{label}</h3>
-      <span className={styles.summary}>{summary}</span>
+  <section className={styles.entriesMonth} aria-label={label}>
+    <div className={styles.entriesMonthHeader}>
+      <h3 className={styles.entriesMonthLabel}>{label}</h3>
+      <span className={styles.entriesMonthSummary}>{summary}</span>
     </div>
-    <div className={styles.grid}>{children}</div>
+    <div className={styles.entriesMonthGrid}>{children}</div>
   </section>
 );

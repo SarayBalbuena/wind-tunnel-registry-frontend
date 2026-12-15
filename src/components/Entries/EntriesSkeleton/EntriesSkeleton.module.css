@@ -5,20 +5,20 @@
   gap: 24px;
 }
 
-.entriesGrid {
+.entriesSkeletonGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 12px;
 }
 
-.loading,
-.error,
-.empty {
+.entriesSkeletonLoading,
+.entriesSkeletonError,
+.entriesSkeletonEmpty {
   padding: 40px;
   text-align: center;
   color: var(--chakra-colors-fg-subtle);
 }
 
-.error {
+.entriesSkeletonError {
   color: var(--chakra-colors-red-500);
 }
