@@ -36,6 +36,26 @@
   - **Cuando** recarga la página
   - **Entonces** el título del grupo de idioma sigue siendo "Idioma" y "Español" sigue marcado. `derived`
 
+- [ ] **AC-11: Textos traducidos en toda la aplicación** `layer: ac` `critical`
+  - **Dado** que el idioma activo es `fr` y la sesión está iniciada
+  - **Cuando** recorre las pestañas del panel
+  - **Entonces** las pestañas se llaman "Résumé", "Carnet de vols", "Statistiques" y "Paiements", y el botón de la cabecera dice "Nouvelle entrée". `derived`: "multi language project"
+
+- [ ] **AC-12: Fechas según el idioma** `layer: regression`
+  - **Dado** que el idioma activo es `es` y existe una entrada con fecha `2026-03-01`
+  - **Cuando** se muestra en el registro de vuelos
+  - **Entonces** la fecha se ve como "1 mar 2026" y el encabezado del mes como "marzo de 2026". `derived`
+
+- [ ] **AC-13: Plurales correctos** `layer: regression`
+  - **Dado** que el idioma activo es `ca`
+  - **Cuando** un mes tiene 1 vuelo y otro tiene 2
+  - **Entonces** los resúmenes dicen "1 vol" y "2 vols". `derived`
+
+- [ ] **AC-14: Mensajes de validación traducidos** `layer: regression`
+  - **Dado** que el idioma activo es `es` y el formulario de entrada está abierto
+  - **Cuando** se envía con 0 minutos
+  - **Entonces** el error dice "Los minutos deben ser mayores que 0". `derived`
+
 ## Edge Cases y Validaciones
 - [ ] **AC-06: Valor guardado no soportado** `layer: regression`
   - **Dado** que `localStorage['language']` vale `de`

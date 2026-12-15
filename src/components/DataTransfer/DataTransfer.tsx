@@ -1,17 +1,17 @@
 import { downloadCsvTemplate } from '@components/DataTransfer/DataTransfer.helpers.ts';
 import { useEntriesCsv } from '@hooks/useEntriesCsv/useEntriesCsv.tsx';
+import { Trans, useTranslation } from 'react-i18next';
 import styles from './DataTransfer.module.css';
 
 export const DataTransfer = () => {
+  const { t } = useTranslation();
   const csv = useEntriesCsv();
 
   return (
     <div className={styles.dataTransferPage}>
       <div className={styles.dataTransferHeader}>
-        <h2 className={styles.dataTransferTitle}>Import and export</h2>
-        <p className={styles.dataTransferLead}>
-          Bring your flights in from a spreadsheet, or take them out to one.
-        </p>
+        <h2 className={styles.dataTransferTitle}>{t('data.title')}</h2>
+        <p className={styles.dataTransferLead}>{t('data.lead')}</p>
       </div>
 
       <section className={styles.dataTransferStep}>
@@ -20,19 +20,16 @@ export const DataTransfer = () => {
         </span>
         <div className={styles.dataTransferBody}>
           <h3 className={styles.dataTransferStepTitle}>
-            Download the template
+            {t('data.step1.title')}
           </h3>
-          <p className={styles.dataTransferText}>
-            A CSV with the header row and two example flights. Open it in Excel,
-            Numbers or Google Sheets.
-          </p>
+          <p className={styles.dataTransferText}>{t('data.step1.text')}</p>
           <div>
             <button
               type="button"
               className={styles.dataTransferButton}
               onClick={downloadCsvTemplate}
             >
-              Download template
+              {t('data.step1.button')}
             </button>
           </div>
         </div>
@@ -43,16 +40,15 @@ export const DataTransfer = () => {
           2
         </span>
         <div className={styles.dataTransferBody}>
-          <h3 className={styles.dataTransferStepTitle}>Fill in your flights</h3>
-          <p className={styles.dataTransferText}>
-            One row per flight. Keep the first row as it is and delete the two
-            examples.
-          </p>
+          <h3 className={styles.dataTransferStepTitle}>
+            {t('data.step2.title')}
+          </h3>
+          <p className={styles.dataTransferText}>{t('data.step2.text')}</p>
 
           <div className={styles.dataTransferTableWrap}>
             <table className={styles.dataTransferTable}>
               <caption className={styles.dataTransferSrOnly}>
-                Template columns with an example
+                {t('data.step2.caption')}
               </caption>
               <thead>
                 <tr>
@@ -62,10 +58,10 @@ export const DataTransfer = () => {
                   <th scope="col">note</th>
                 </tr>
                 <tr className={styles.dataTransferRequired}>
-                  <td>Required</td>
-                  <td>Optional</td>
-                  <td>Required</td>
-                  <td>Optional</td>
+                  <td>{t('data.required')}</td>
+                  <td>{t('data.optional')}</td>
+                  <td>{t('data.required')}</td>
+                  <td>{t('data.optional')}</td>
                 </tr>
               </thead>
               <tbody>
@@ -73,7 +69,7 @@ export const DataTransfer = () => {
                   <td>2026-03-09</td>
                   <td>INDIVIDUAL</td>
                   <td>20</td>
-                  <td>First session</td>
+                  <td>{t('data.exampleNote')}</td>
                 </tr>
                 <tr>
                   <td>2026-03-10</td>
@@ -87,16 +83,22 @@ export const DataTransfer = () => {
 
           <ul className={styles.dataTransferRules}>
             <li>
-              <strong>date</strong>: <code>2026-03-09</code>, or day first as{' '}
-              <code>09/03/26</code>. A date without a year is skipped.
+              <Trans
+                i18nKey="data.rules.date"
+                components={{ strong: <strong />, code: <code /> }}
+              />
             </li>
             <li>
-              <strong>type</strong>: <code>INDIVIDUAL</code> (1-on-1) or{' '}
-              <code>SHARED</code> (group). If it is empty you choose one for
-              those rows.
+              <Trans
+                i18nKey="data.rules.type"
+                components={{ strong: <strong />, code: <code /> }}
+              />
             </li>
             <li>
-              <strong>minutes</strong>: flight time in minutes, up to 1440.
+              <Trans
+                i18nKey="data.rules.minutes"
+                components={{ strong: <strong /> }}
+              />
             </li>
           </ul>
         </div>
@@ -108,13 +110,9 @@ export const DataTransfer = () => {
         </span>
         <div className={styles.dataTransferBody}>
           <h3 className={styles.dataTransferStepTitle}>
-            Upload it and check the preview
+            {t('data.step3.title')}
           </h3>
-          <p className={styles.dataTransferText}>
-            Before anything is saved you see how many flights will be added and
-            which rows are skipped. Flights already in your log are skipped, so
-            uploading the same file twice is safe.
-          </p>
+          <p className={styles.dataTransferText}>{t('data.step3.text')}</p>
           <div>
             <button
               type="button"
@@ -122,7 +120,7 @@ export const DataTransfer = () => {
               disabled={!csv.canImport}
               onClick={csv.chooseFile}
             >
-              Choose CSV file
+              {t('data.step3.button')}
             </button>
           </div>
         </div>
@@ -130,10 +128,10 @@ export const DataTransfer = () => {
 
       <section className={styles.dataTransferExportBox}>
         <div>
-          <h3 className={styles.dataTransferStepTitle}>Export</h3>
-          <p className={styles.dataTransferText}>
-            Your whole log as a CSV, in the same format as the template.
-          </p>
+          <h3 className={styles.dataTransferStepTitle}>
+            {t('data.export.title')}
+          </h3>
+          <p className={styles.dataTransferText}>{t('data.export.text')}</p>
         </div>
         <button
           type="button"
@@ -141,7 +139,7 @@ export const DataTransfer = () => {
           disabled={!csv.canExport}
           onClick={csv.exportCsv}
         >
-          Export CSV
+          {t('data.export.button')}
         </button>
       </section>
 

@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n/i18n.ts';
 import {
   type CsvRowError,
   type ParsedCsvEntry,
@@ -256,7 +257,7 @@ export const parseEntriesCsv = (input: string): ParsedEntriesCsv => {
   const rows = parseCsvRows(text, detectDelimiter(text));
 
   if (rows.length === 0) {
-    return { entries: [], errors: [], fatalError: 'The file is empty.' };
+    return { entries: [], errors: [], fatalError: i18n.t('csv.empty') };
   }
 
   // Skip title lines above the real header
@@ -268,8 +269,7 @@ export const parseEntriesCsv = (input: string): ParsedEntriesCsv => {
     return {
       entries: [],
       errors: [],
-      fatalError:
-        'No header row found. The file needs a row with at least a date and a minutes column (date, minutes, type, note).',
+      fatalError: i18n.t('csv.noHeader'),
     };
   }
 
@@ -280,7 +280,7 @@ export const parseEntriesCsv = (input: string): ParsedEntriesCsv => {
     return {
       entries: [],
       errors: [],
-      fatalError: `The file has more than ${MAX_CSV_ROWS} rows. Split it and import it in parts.`,
+      fatalError: i18n.t('csv.tooManyRows', { max: MAX_CSV_ROWS }),
     };
   }
 
@@ -298,7 +298,8 @@ export const parseEntriesCsv = (input: string): ParsedEntriesCsv => {
 
   blocks.forEach((block, blockIndex) => {
     const blockType = titleType(block);
-    const label = blocks.length > 1 ? ` (table ${blockIndex + 1})` : '';
+    const label =
+      blocks.length > 1 ? i18n.t('csv.table', { n: blockIndex + 1 }) : '';
 
     const read = (cells: string[], column: Column) => {
       const index = block[column];
@@ -317,37 +318,40 @@ export const parseEntriesCsv = (input: string): ParsedEntriesCsv => {
       const problems: string[] = [];
 
       const date = parseCsvDate(rawDate);
-      if (!rawDate) problems.push('missing date');
+      if (!rawDate) problems.push(i18n.t('csv.missingDate'));
       else if (!date) {
         problems.push(
           /^\d{1,2}[/.-]\d{1,2}$/.test(rawDate)
-            ? `date "${rawDate}" has no year`
-            : `invalid date "${rawDate}"`,
+            ? i18n.t('csv.noYear', { value: rawDate })
+            : i18n.t('csv.invalidDate', { value: rawDate }),
         );
       }
 
       const minutes = /^\d+$/.test(rawMinutes)
         ? Number(rawMinutes)
         : Number.NaN;
-      if (!rawMinutes) problems.push('missing minutes');
+      if (!rawMinutes) problems.push(i18n.t('csv.missingMinutes'));
       else if (
         !Number.isInteger(minutes) ||
         minutes < 1 ||
         minutes > MAX_CSV_MINUTES
       ) {
         problems.push(
-          `minutes "${rawMinutes}" must be a whole number from 1 to ${MAX_CSV_MINUTES}`,
+          i18n.t('csv.minutesRange', {
+            value: rawMinutes,
+            max: MAX_CSV_MINUTES,
+          }),
         );
       }
 
       let type: EntryType | null = blockType;
       if (rawType) {
         type = TYPE_ALIASES[rawType.toLowerCase()] ?? null;
-        if (!type) problems.push(`unknown type "${rawType}"`);
+        if (!type) problems.push(i18n.t('csv.unknownType', { value: rawType }));
       }
 
       if (note.length > MAX_CSV_NOTE_LENGTH) {
-        problems.push(`note is longer than ${MAX_CSV_NOTE_LENGTH} characters`);
+        problems.push(i18n.t('csv.noteLong', { max: MAX_CSV_NOTE_LENGTH }));
       }
 
       if (problems.length > 0 || !date) {

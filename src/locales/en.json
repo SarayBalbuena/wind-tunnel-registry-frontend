@@ -27,7 +27,8 @@
     "scheduleSync": "Schedule sync",
     "darkTheme": "Dark Theme",
     "lightTheme": "Light Theme",
-    "logout": "Logout"
+    "logout": "Logout",
+    "toggleColorMode": "Toggle color mode"
   },
   "auth": {
     "continueWithGoogle": "Continue with Google",
@@ -260,7 +261,9 @@
       "DUPLICATE_NAME": "Your name appears twice in this slot",
       "FIRST_NAME": "Found with your first name only",
       "SHARED": "Shared session"
-    }
+    },
+    "startFailed": "Could not start the scan. Try again in a moment.",
+    "stopFailed": "Could not stop the scan. Try again in a moment."
   },
   "pending": {
     "title": "Flights to confirm",
@@ -426,5 +429,57 @@
     "noFlightsOn": "No flights on {{date}}",
     "less": "Less",
     "more": "More"
+  },
+  "csv": {
+    "empty": "The file is empty.",
+    "noHeader": "No header row found. The file needs a row with at least a date and a minutes column (date, minutes, type, note).",
+    "tooManyRows": "The file has more than {{max}} rows. Split it and import it in parts.",
+    "table": " (table {{n}})",
+    "missingDate": "missing date",
+    "noYear": "date \"{{value}}\" has no year",
+    "invalidDate": "invalid date \"{{value}}\"",
+    "missingMinutes": "missing minutes",
+    "minutesRange": "minutes \"{{value}}\" must be a whole number from 1 to {{max}}",
+    "unknownType": "unknown type \"{{value}}\"",
+    "noteLong": "note is longer than {{max}} characters",
+    "readFailed": "Could not read the file",
+    "importDone": "Import complete",
+    "importDoneCount_one": "{{count}} flight added to your log.",
+    "importDoneCount_other": "{{count}} flights added to your log.",
+    "importFailed": "Import failed",
+    "importFailedHint": "{{reason}}Some flights may have been saved. Import the file again: flights already in your log are skipped.",
+    "fileLabel": "CSV file to import"
+  },
+  "data": {
+    "title": "Import and export",
+    "lead": "Bring your flights in from a spreadsheet, or take them out to one.",
+    "step1": {
+      "title": "Download the template",
+      "text": "A CSV with the header row and two example flights. Open it in Excel, Numbers or Google Sheets.",
+      "button": "Download template"
+    },
+    "step2": {
+      "title": "Fill in your flights",
+      "text": "One row per flight. Keep the first row as it is and delete the two examples.",
+      "caption": "Template columns with an example"
+    },
+    "required": "Required",
+    "optional": "Optional",
+    "exampleNote": "First session",
+    "rules": {
+      "date": "<strong>date</strong>: <code>2026-03-09</code>, or day first as <code>09/03/26</code>. A date without a year is skipped.",
+      "type": "<strong>type</strong>: <code>INDIVIDUAL</code> (1-on-1) or <code>SHARED</code> (group). If it is empty you choose one for those rows.",
+      "minutes": "<strong>minutes</strong>: flight time in minutes, up to 1440."
+    },
+    "step3": {
+      "title": "Upload it and check the preview",
+      "text": "Before anything is saved you see how many flights will be added and which rows are skipped. Flights already in your log are skipped, so uploading the same file twice is safe.",
+      "button": "Choose CSV file"
+    },
+    "export": {
+      "title": "Export",
+      "text": "Your whole log as a CSV, in the same format as the template.",
+      "button": "Export CSV"
+    }
   }
 }

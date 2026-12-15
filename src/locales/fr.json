@@ -27,7 +27,8 @@
     "scheduleSync": "Planifier la synchronisation",
     "darkTheme": "Thème sombre",
     "lightTheme": "Thème clair",
-    "logout": "Se déconnecter"
+    "logout": "Se déconnecter",
+    "toggleColorMode": "Changer le mode de couleur"
   },
   "auth": {
     "continueWithGoogle": "Continuer avec Google",
@@ -260,7 +261,9 @@
       "DUPLICATE_NAME": "Votre nom apparaît deux fois dans ce créneau",
       "FIRST_NAME": "Trouvé avec votre seul prénom",
       "SHARED": "Session partagée"
-    }
+    },
+    "startFailed": "Impossible de lancer l'analyse. Réessayez dans un instant.",
+    "stopFailed": "Impossible d'arrêter l'analyse. Réessayez dans un instant."
   },
   "pending": {
     "title": "Vols à confirmer",
@@ -426,5 +429,57 @@
     "noFlightsOn": "Aucun vol le {{date}}",
     "less": "Moins",
     "more": "Plus"
+  },
+  "csv": {
+    "empty": "Le fichier est vide.",
+    "noHeader": "Aucune ligne d'en-tête trouvée. Le fichier doit contenir une ligne avec au moins une colonne de date et une colonne de minutes (date, minutes, type, note).",
+    "tooManyRows": "Le fichier contient plus de {{max}} lignes. Découpez-le et importez-le en plusieurs fois.",
+    "table": " (tableau {{n}})",
+    "missingDate": "date manquante",
+    "noYear": "la date « {{value}} » n'a pas d'année",
+    "invalidDate": "date invalide « {{value}} »",
+    "missingMinutes": "minutes manquantes",
+    "minutesRange": "les minutes « {{value}} » doivent être un nombre entier de 1 à {{max}}",
+    "unknownType": "type inconnu « {{value}} »",
+    "noteLong": "la note dépasse {{max}} caractères",
+    "readFailed": "Impossible de lire le fichier",
+    "importDone": "Import terminé",
+    "importDoneCount_one": "{{count}} vol ajouté à votre carnet.",
+    "importDoneCount_other": "{{count}} vols ajoutés à votre carnet.",
+    "importFailed": "Échec de l'import",
+    "importFailedHint": "{{reason}}Certains vols ont peut-être été enregistrés. Importez à nouveau le fichier : les vols déjà dans votre carnet sont ignorés.",
+    "fileLabel": "Fichier CSV à importer"
+  },
+  "data": {
+    "title": "Importer et exporter",
+    "lead": "Importez vos vols depuis un tableur, ou exportez-les vers un tableur.",
+    "step1": {
+      "title": "Téléchargez le modèle",
+      "text": "Un CSV avec la ligne d'en-tête et deux vols d'exemple. Ouvrez-le dans Excel, Numbers ou Google Sheets.",
+      "button": "Télécharger le modèle"
+    },
+    "step2": {
+      "title": "Remplissez vos vols",
+      "text": "Une ligne par vol. Gardez la première ligne telle quelle et supprimez les deux exemples.",
+      "caption": "Colonnes du modèle avec un exemple"
+    },
+    "required": "Obligatoire",
+    "optional": "Facultatif",
+    "exampleNote": "Première session",
+    "rules": {
+      "date": "<strong>date</strong> : <code>2026-03-09</code>, ou jour en premier comme <code>09/03/26</code>. Une date sans année est ignorée.",
+      "type": "<strong>type</strong> : <code>INDIVIDUAL</code> (individuel) ou <code>SHARED</code> (groupe). S'il est vide, vous en choisissez un pour ces lignes.",
+      "minutes": "<strong>minutes</strong> : temps de vol en minutes, jusqu'à 1440."
+    },
+    "step3": {
+      "title": "Importez-le et vérifiez l'aperçu",
+      "text": "Avant tout enregistrement, vous voyez combien de vols seront ajoutés et quelles lignes sont ignorées. Les vols déjà dans votre carnet sont ignorés : importer deux fois le même fichier ne pose donc aucun problème.",
+      "button": "Choisir un fichier CSV"
+    },
+    "export": {
+      "title": "Exporter",
+      "text": "Tout votre carnet en CSV, au même format que le modèle.",
+      "button": "Exporter en CSV"
+    }
   }
 }

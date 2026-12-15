@@ -27,7 +27,8 @@
     "scheduleSync": "Programa la sincronització",
     "darkTheme": "Tema fosc",
     "lightTheme": "Tema clar",
-    "logout": "Tanca la sessió"
+    "logout": "Tanca la sessió",
+    "toggleColorMode": "Canvia el mode de color"
   },
   "auth": {
     "continueWithGoogle": "Continua amb Google",
@@ -260,7 +261,9 @@
       "DUPLICATE_NAME": "El teu nom apareix dues vegades en aquest torn",
       "FIRST_NAME": "Trobat només amb el teu nom",
       "SHARED": "Sessió compartida"
-    }
+    },
+    "startFailed": "No s'ha pogut iniciar l'escaneig. Torna-ho a provar d'aquí a un moment.",
+    "stopFailed": "No s'ha pogut aturar l'escaneig. Torna-ho a provar d'aquí a un moment."
   },
   "pending": {
     "title": "Vols per confirmar",
@@ -426,5 +429,57 @@
     "noFlightsOn": "Cap vol el {{date}}",
     "less": "Menys",
     "more": "Més"
+  },
+  "csv": {
+    "empty": "El fitxer és buit.",
+    "noHeader": "No s'ha trobat la fila de capçalera. El fitxer necessita una fila amb almenys una columna de data i una de minuts (date, minutes, type, note).",
+    "tooManyRows": "El fitxer té més de {{max}} files. Divideix-lo i importa'l per parts.",
+    "table": " (taula {{n}})",
+    "missingDate": "falta la data",
+    "noYear": "la data \"{{value}}\" no té any",
+    "invalidDate": "data no vàlida \"{{value}}\"",
+    "missingMinutes": "falten els minuts",
+    "minutesRange": "els minuts \"{{value}}\" han de ser un nombre enter d'1 a {{max}}",
+    "unknownType": "tipus desconegut \"{{value}}\"",
+    "noteLong": "la nota supera els {{max}} caràcters",
+    "readFailed": "No s'ha pogut llegir el fitxer",
+    "importDone": "Importació completada",
+    "importDoneCount_one": "S'ha afegit {{count}} vol al teu registre.",
+    "importDoneCount_other": "S'han afegit {{count}} vols al teu registre.",
+    "importFailed": "Error en importar",
+    "importFailedHint": "{{reason}}Pot ser que s'hagin desat alguns vols. Torna a importar el fitxer: els vols que ja són al teu registre s'ometen.",
+    "fileLabel": "Fitxer CSV per importar"
+  },
+  "data": {
+    "title": "Importa i exporta",
+    "lead": "Porta els teus vols des d'un full de càlcul, o endu-te'ls a un.",
+    "step1": {
+      "title": "Descarrega la plantilla",
+      "text": "Un CSV amb la fila de capçalera i dos vols d'exemple. Obre'l a Excel, Numbers o Google Sheets.",
+      "button": "Descarrega la plantilla"
+    },
+    "step2": {
+      "title": "Omple els teus vols",
+      "text": "Una fila per vol. Deixa la primera fila tal com és i esborra els dos exemples.",
+      "caption": "Columnes de la plantilla amb un exemple"
+    },
+    "required": "Obligatori",
+    "optional": "Opcional",
+    "exampleNote": "Primera sessió",
+    "rules": {
+      "date": "<strong>date</strong>: <code>2026-03-09</code>, o amb el dia primer com <code>09/03/26</code>. Una data sense any s'omet.",
+      "type": "<strong>type</strong>: <code>INDIVIDUAL</code> (individual) o <code>SHARED</code> (grup). Si és buit, en tries un per a aquestes files.",
+      "minutes": "<strong>minutes</strong>: temps de vol en minuts, fins a 1440."
+    },
+    "step3": {
+      "title": "Puja'l i revisa la vista prèvia",
+      "text": "Abans de desar res veus quants vols s'afegiran i quines files s'ometen. Els vols que ja són al teu registre s'ometen, així que pujar el mateix fitxer dues vegades és segur.",
+      "button": "Tria un fitxer CSV"
+    },
+    "export": {
+      "title": "Exporta",
+      "text": "Tot el teu registre en un CSV, amb el mateix format que la plantilla.",
+      "button": "Exporta CSV"
+    }
   }
 }
