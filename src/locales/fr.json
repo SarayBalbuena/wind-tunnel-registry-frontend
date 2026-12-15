@@ -97,7 +97,10 @@
     }
   },
   "common": {
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "tryAgain": "Réessayer",
+    "edit": "Modifier",
+    "delete": "Supprimer"
   },
   "entries": {
     "deleted": "Entrée supprimée",
@@ -313,5 +316,115 @@
       "full": "Nom complet",
       "first": "Prénom seulement"
     }
+  },
+  "purchases": {
+    "title": "Achats",
+    "new": "Nouvel achat",
+    "loading": "Chargement des achats…",
+    "unavailable": "Les achats sont indisponibles pour le moment.",
+    "empty": "Aucun achat pour l'instant. Ajoutez un forfait ou un carnet et vos vols impayés seront couverts automatiquement.",
+    "saved": "Achat enregistré",
+    "savedHint": "Les vols qui n'étaient pas payés sont de nouveau couverts.",
+    "saveFailed": "Impossible d'enregistrer l'achat",
+    "deleteFailed": "Impossible de supprimer l'achat",
+    "deleteTitle": "Supprimer l'achat ?",
+    "deleteDescription": "Les vols qu'il couvrait redeviennent impayés, sauf si un autre achat les couvre.",
+    "hoursInPack": "Heures du forfait",
+    "sessionsInBundle": "Sessions du carnet",
+    "perHour": "{{price}} par heure",
+    "perSession": "{{price}} par session",
+    "priceUnknown": "Prix inconnu",
+    "card": {
+      "pack": "Forfait individuel",
+      "bundle": "Carnet de groupe",
+      "pay": ", vous en payez {{count}}",
+      "used": "Utilisé",
+      "usage": "{{used}} utilisés sur {{total}}"
+    },
+    "form": {
+      "editTitle": "Modifier l'achat",
+      "required": "Ce champ est obligatoire",
+      "positive": "Doit être supérieur à 0",
+      "sessionsYouPay": "Sessions que vous payez",
+      "allOfThem": "Toutes",
+      "paidRange": "Entre 1 et le nombre de sessions du carnet",
+      "totalPrice": "Prix total",
+      "priceEach": "Prix unitaire",
+      "noPrice": "Pas encore de prix",
+      "pricePerHour": "Prix par heure",
+      "pricePerSession": "Prix par session",
+      "previewTotal": "Total {{total}}.",
+      "autoCover": "À l'enregistrement, les vols pas encore payés sont couverts automatiquement, en commençant par les plus anciens."
+    }
+  },
+  "payments": {
+    "title": "Paiements",
+    "sessions_one": "{{count}} session",
+    "sessions_other": "{{count}} sessions",
+    "allPaid": "Tout est payé",
+    "unpaidUnknown": "{{units}} impayées · prix inconnu",
+    "owe": "Vous devez {{amount}}",
+    "nothing": "Rien",
+    "pending": "En attente",
+    "type": {
+      "INDIVIDUAL": "Individuel",
+      "SHARED": "Groupe"
+    },
+    "unavailable": "L'état des paiements est indisponible pour le moment. Vos vols ne sont pas affectés.",
+    "coveredAria": "{{percent}} % des vols {{type}} couverts",
+    "coveredOf": "{{covered}} couvertes sur {{flown}}",
+    "coveredOfFlown": "couvertes sur {{flown}} volées",
+    "showUnpaid": "Voir les impayés",
+    "showUnpaidFlights": "Voir les vols impayés",
+    "stats": {
+      "paid": "Payé",
+      "leftInPacks": "Restant dans les forfaits",
+      "stillToPay": "Reste à payer"
+    }
+  },
+  "reports": {
+    "cards": {
+      "total": {
+        "label": "Total",
+        "description": "Temps total cumulé en soufflerie."
+      },
+      "individual": {
+        "label": "Individuel",
+        "description": "Vols effectués avec un instructeur."
+      },
+      "shared": {
+        "label": "Groupe",
+        "description": "Vols effectués avec d'autres parachutistes."
+      }
+    },
+    "error": "Erreur de chargement des rapports. Veuillez réessayer plus tard.",
+    "trend": "+{{duration}} ce mois-ci",
+    "noFlightsThisMonth": "Aucun vol ce mois-ci"
+  },
+  "chart": {
+    "title": "Heures par mois",
+    "legend": "Légende",
+    "empty": "Aucun vol au cours des 12 derniers mois.",
+    "columns": "Heures par mois, mois par mois",
+    "pointAria": "{{month}} : {{total}} (individuel {{individual}}, groupe {{shared}})",
+    "total": "Total {{time}}",
+    "individual": "Individuel {{time}}",
+    "shared": "Groupe {{time}}"
+  },
+  "heatmap": {
+    "weekdays": {
+      "mon": "Lun",
+      "wed": "Mer",
+      "fri": "Ven"
+    },
+    "summary_one": "{{count}} vol au cours de la dernière année",
+    "summary_other": "{{count}} vols au cours de la dernière année",
+    "viewLog": "Voir le carnet complet",
+    "activity": "Activité : {{summary}}",
+    "onDay": "{{time}} le {{date}}",
+    "openInLog": "{{time}} le {{date}}, ouvrir dans le carnet de vols",
+    "noFlightsOn": "Aucun vol le {{date}}",
+    "less": "Moins",
+    "more": "Plus"
   }
 }

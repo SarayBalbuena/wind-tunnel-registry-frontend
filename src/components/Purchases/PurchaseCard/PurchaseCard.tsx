@@ -1,6 +1,7 @@
 import { formatEntryDate } from '@components/Entries/Entries.helpers.ts';
 import { formatUnits } from '@components/PaymentStatus/PaymentStatus.helpers.ts';
 import { type Purchase } from '@services/purchasesService/purchases.service.types.ts';
+import { useTranslation } from 'react-i18next';
 import { describePurchase } from '../Purchases.helpers.ts';
 import styles from './PurchaseCard.module.css';
 
@@ -15,12 +16,17 @@ export const PurchaseCard = ({
   onEdit,
   onDelete,
 }: PurchaseCardProps) => {
+  const { t } = useTranslation();
+
   const { type, unit, quantity, paidQuantity, used = 0 } = purchase;
-  const label = type === 'INDIVIDUAL' ? '1-on-1 pack' : 'Group bundle';
+  const label =
+    type === 'INDIVIDUAL'
+      ? t('purchases.card.pack')
+      : t('purchases.card.bundle');
   const percent = Math.min(100, Math.round((used / quantity) * 100));
   const bundle =
     paidQuantity !== undefined && paidQuantity < quantity
-      ? `, pay ${paidQuantity}`
+      ? t('purchases.card.pay', { count: paidQuantity })
       : '';
 
   return (
@@ -40,7 +46,7 @@ export const PurchaseCard = ({
       <div
         className={styles.purchaseCardBar}
         role="progressbar"
-        aria-label="Used"
+        aria-label={t('purchases.card.used')}
         aria-valuemin={0}
         aria-valuemax={quantity}
         aria-valuenow={used}
@@ -51,7 +57,10 @@ export const PurchaseCard = ({
         />
       </div>
       <p className={styles.purchaseCardUsage}>
-        {formatUnits(used, unit)} of {formatUnits(quantity, unit)} used
+        {t('purchases.card.usage', {
+          used: formatUnits(used, unit),
+          total: formatUnits(quantity, unit),
+        })}
       </p>
 
       {purchase.note && (
@@ -64,14 +73,14 @@ export const PurchaseCard = ({
           className={styles.purchaseCardAction}
           onClick={onEdit}
         >
-          Edit
+          {t('common.edit')}
         </button>
         <button
           type="button"
           className={`${styles.purchaseCardAction} ${styles.purchaseCardDanger}`}
           onClick={onDelete}
         >
-          Delete
+          {t('common.delete')}
         </button>
       </div>
     </article>

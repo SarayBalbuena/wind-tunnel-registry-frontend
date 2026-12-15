@@ -1,12 +1,15 @@
 import { Skeleton } from '@chakra-ui/react';
 import { formatMinutes } from '@components/Entries/Entries.helpers.ts';
 import { useDashboardData } from '@hooks/useDashboard/useDashboard.ts';
+import { useTranslation } from 'react-i18next';
 import { buildMonthlySeries, getAxisMaxHours } from './MonthlyChart.helpers.ts';
 import styles from './MonthlyChart.module.css';
 
 const BAR_VIEWBOX = 100;
 
 export const MonthlyChart = () => {
+  const { t } = useTranslation();
+
   const { allEntries, allEntriesError } = useDashboardData();
 
   if (allEntriesError) return null;
@@ -34,18 +37,23 @@ export const MonthlyChart = () => {
     >
       <div className={styles.monthlyChartHeader}>
         <h2 id="monthly-chart-title" className={styles.monthlyChartTitle}>
-          Hours per month
+          {t('chart.title')}
         </h2>
-        <ul className={styles.monthlyChartLegend} aria-label="Legend">
-          <li className={styles.monthlyChartLegendIndividual}>1-on-1</li>
-          <li className={styles.monthlyChartLegendShared}>Group</li>
+        <ul
+          className={styles.monthlyChartLegend}
+          aria-label={t('chart.legend')}
+        >
+          <li className={styles.monthlyChartLegendIndividual}>
+            {t('entries.type.individual')}
+          </li>
+          <li className={styles.monthlyChartLegendShared}>
+            {t('entries.type.shared')}
+          </li>
         </ul>
       </div>
 
       {!hasFlights ? (
-        <p className={styles.monthlyChartEmpty}>
-          No flights in the last 12 months.
-        </p>
+        <p className={styles.monthlyChartEmpty}>{t('chart.empty')}</p>
       ) : (
         <div className={styles.monthlyChartPlot}>
           <div className={styles.monthlyChartYAxis} aria-hidden="true">
@@ -63,7 +71,7 @@ export const MonthlyChart = () => {
 
             <ul
               className={styles.monthlyChartColumns}
-              aria-label="Hours per month, by month"
+              aria-label={t('chart.columns')}
             >
               {series.map((point) => {
                 const individualHeight =
@@ -76,7 +84,12 @@ export const MonthlyChart = () => {
                     <div
                       className={styles.monthlyChartBarArea}
                       role="img"
-                      aria-label={`${point.fullLabel}: ${formatMinutes(point.total)} (1-on-1 ${formatMinutes(point.individual)}, group ${formatMinutes(point.shared)})`}
+                      aria-label={t('chart.pointAria', {
+                        month: point.fullLabel,
+                        total: formatMinutes(point.total),
+                        individual: formatMinutes(point.individual),
+                        shared: formatMinutes(point.shared),
+                      })}
                     >
                       <svg
                         className={styles.monthlyChartBar}
@@ -106,9 +119,21 @@ export const MonthlyChart = () => {
                         aria-hidden="true"
                       >
                         <b>{point.fullLabel}</b>
-                        <span>Total {formatMinutes(point.total)}</span>
-                        <span>1-on-1 {formatMinutes(point.individual)}</span>
-                        <span>Group {formatMinutes(point.shared)}</span>
+                        <span>
+                          {t('chart.total', {
+                            time: formatMinutes(point.total),
+                          })}
+                        </span>
+                        <span>
+                          {t('chart.individual', {
+                            time: formatMinutes(point.individual),
+                          })}
+                        </span>
+                        <span>
+                          {t('chart.shared', {
+                            time: formatMinutes(point.shared),
+                          })}
+                        </span>
                       </div>
                     </div>
 

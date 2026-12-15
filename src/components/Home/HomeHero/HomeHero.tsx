@@ -12,6 +12,7 @@ import styles from './HomeHero.module.css';
 import { type HomeHeroProps } from './HomeHero.types.ts';
 
 const Totals = () => {
+  const { t } = useTranslation();
   const { reports } = useDashboardData();
 
   if (!reports?.cards?.length) return null;
@@ -26,7 +27,7 @@ const Totals = () => {
             [getVariantClass(styles, 'homeHero', card.type)]: true,
           })}
         >
-          <small>{card.label}</small>
+          <small>{t(`reports.cards.${card.type}.label`)}</small>
           <b>
             {card.timeParts
               .map((part) => `${part.value} ${part.unit}`)

@@ -4,20 +4,26 @@ import {
   formatUnits,
   getCoveredPercent,
   getPaymentSummary,
-  PAYMENT_TYPE_LABELS,
+  PAYMENT_TYPE_LABEL_KEYS,
 } from '@components/PaymentStatus/PaymentStatus.helpers.ts';
 import { useDashboardData } from '@hooks/useDashboard/useDashboard.ts';
 import { type PaymentStatusByType } from '@services/reportsService/reports.service.types.ts';
 import { getVariantClass } from '@services/utils/getVariantClass.ts';
+import { useTranslation } from 'react-i18next';
+import { i18n } from '@/i18n/i18n.ts';
 import styles from './PaymentOverview.module.css';
 
 const getOwedLabel = ({ uncovered, amountOwed }: PaymentStatusByType) => {
-  if (uncovered === 0) return 'Nothing';
-  return amountOwed === null ? 'Price unknown' : String(amountOwed);
+  if (uncovered === 0) return i18n.t('payments.nothing');
+  return amountOwed === null
+    ? i18n.t('purchases.priceUnknown')
+    : String(amountOwed);
 };
 
 /** Payments page header: one card per type with coverage, money paid and what is left. */
 export const PaymentOverview = () => {
+  const { t } = useTranslation();
+
   const {
     paymentStatus,
     isPaymentStatusLoading,
@@ -50,15 +56,14 @@ export const PaymentOverview = () => {
         data-testid="payment-overview-error"
       >
         <p className={styles.paymentOverviewMuted}>
-          Payment status is unavailable right now. Your flights are not
-          affected.
+          {t('payments.unavailable')}
         </p>
         <button
           type="button"
           className={styles.paymentOverviewLink}
           onClick={() => refetchPaymentStatus()}
         >
-          Try again
+          {t('common.tryAgain')}
         </button>
       </div>
     );
@@ -68,7 +73,7 @@ export const PaymentOverview = () => {
     <div className={styles.paymentOverviewGrid} data-testid="payment-overview">
       {paymentStatus.byType.map((status) => {
         const percent = getCoveredPercent(status);
-        const label = PAYMENT_TYPE_LABELS[status.type];
+        const label = t(PAYMENT_TYPE_LABEL_KEYS[status.type]);
         const summary = getPaymentSummary(status);
         const variant =
           status.type === 'INDIVIDUAL'
@@ -86,7 +91,9 @@ export const PaymentOverview = () => {
               <span
                 className={`${styles.paymentOverviewPill} ${getVariantClass(styles, 'paymentOverview', summary.tone)}`}
               >
-                {summary.tone === 'ok' ? 'All paid' : 'Pending'}
+                {summary.tone === 'ok'
+                  ? t('payments.allPaid')
+                  : t('payments.pending')}
               </span>
             </header>
 
@@ -95,7 +102,7 @@ export const PaymentOverview = () => {
                 className={styles.paymentOverviewRing}
                 style={{ '--covered': `${percent}%` } as CSSProperties}
                 role="img"
-                aria-label={`${percent}% of ${label} flights covered`}
+                aria-label={t('payments.coveredAria', { percent, type: label })}
               >
                 <span className={styles.paymentOverviewRingValue}>
                   {percent}%
@@ -103,21 +110,23 @@ export const PaymentOverview = () => {
               </div>
               <p className={styles.paymentOverviewCovered}>
                 <strong>{formatUnits(status.covered, status.unit)}</strong>{' '}
-                covered of {formatUnits(status.flown, status.unit)} flown
+                {t('payments.coveredOfFlown', {
+                  flown: formatUnits(status.flown, status.unit),
+                })}
               </p>
             </div>
 
             <dl className={styles.paymentOverviewStats}>
               <div className={styles.paymentOverviewStat}>
-                <dt>Paid</dt>
+                <dt>{t('payments.stats.paid')}</dt>
                 <dd>{status.amountPaid}</dd>
               </div>
               <div className={styles.paymentOverviewStat}>
-                <dt>Left in packs</dt>
+                <dt>{t('payments.stats.leftInPacks')}</dt>
                 <dd>{formatUnits(status.packRemaining, status.unit)}</dd>
               </div>
               <div className={styles.paymentOverviewStat}>
-                <dt>Still to pay</dt>
+                <dt>{t('payments.stats.stillToPay')}</dt>
                 <dd
                   className={getVariantClass(
                     styles,
@@ -136,7 +145,7 @@ export const PaymentOverview = () => {
                 className={styles.paymentOverviewLink}
                 onClick={() => navigate(`/log?type=${status.type}&unpaid=1`)}
               >
-                Show unpaid flights
+                {t('payments.showUnpaidFlights')}
               </button>
             )}
           </article>

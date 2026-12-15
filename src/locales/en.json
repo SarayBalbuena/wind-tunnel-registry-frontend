@@ -97,7 +97,10 @@
     }
   },
   "common": {
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "tryAgain": "Try again",
+    "edit": "Edit",
+    "delete": "Delete"
   },
   "entries": {
     "deleted": "Entry deleted",
@@ -313,5 +316,115 @@
       "full": "Full name",
       "first": "First name only"
     }
+  },
+  "purchases": {
+    "title": "Purchases",
+    "new": "New purchase",
+    "loading": "Loading purchases…",
+    "unavailable": "Purchases are unavailable right now.",
+    "empty": "No purchases yet. Add a pack or a bundle and your unpaid flights are covered automatically.",
+    "saved": "Purchase saved",
+    "savedHint": "Flights that were not paid are covered again.",
+    "saveFailed": "Could not save the purchase",
+    "deleteFailed": "Could not delete the purchase",
+    "deleteTitle": "Delete purchase?",
+    "deleteDescription": "Flights it covered become unpaid again unless another purchase covers them.",
+    "hoursInPack": "Hours in the pack",
+    "sessionsInBundle": "Sessions in the bundle",
+    "perHour": "{{price}} per hour",
+    "perSession": "{{price}} per session",
+    "priceUnknown": "Price unknown",
+    "card": {
+      "pack": "1-on-1 pack",
+      "bundle": "Group bundle",
+      "pay": ", pay {{count}}",
+      "used": "Used",
+      "usage": "{{used}} of {{total}} used"
+    },
+    "form": {
+      "editTitle": "Edit purchase",
+      "required": "This is required",
+      "positive": "Must be greater than 0",
+      "sessionsYouPay": "Sessions you pay",
+      "allOfThem": "All of them",
+      "paidRange": "Between 1 and the sessions in the bundle",
+      "totalPrice": "Total price",
+      "priceEach": "Price each",
+      "noPrice": "No price yet",
+      "pricePerHour": "Price per hour",
+      "pricePerSession": "Price per session",
+      "previewTotal": "Total {{total}}.",
+      "autoCover": "When you save, flights that were not paid yet are covered automatically, oldest first."
+    }
+  },
+  "payments": {
+    "title": "Payments",
+    "sessions_one": "{{count}} session",
+    "sessions_other": "{{count}} sessions",
+    "allPaid": "All paid",
+    "unpaidUnknown": "{{units}} unpaid · price unknown",
+    "owe": "You owe {{amount}}",
+    "nothing": "Nothing",
+    "pending": "Pending",
+    "type": {
+      "INDIVIDUAL": "Individual",
+      "SHARED": "Group"
+    },
+    "unavailable": "Payment status is unavailable right now. Your flights are not affected.",
+    "coveredAria": "{{percent}}% of {{type}} flights covered",
+    "coveredOf": "{{covered}} of {{flown}} covered",
+    "coveredOfFlown": "covered of {{flown}} flown",
+    "showUnpaid": "Show unpaid",
+    "showUnpaidFlights": "Show unpaid flights",
+    "stats": {
+      "paid": "Paid",
+      "leftInPacks": "Left in packs",
+      "stillToPay": "Still to pay"
+    }
+  },
+  "reports": {
+    "cards": {
+      "total": {
+        "label": "Total",
+        "description": "Total time accumulated in the wind tunnel."
+      },
+      "individual": {
+        "label": "1-on-1",
+        "description": "Flights performed with an instructor."
+      },
+      "shared": {
+        "label": "Group",
+        "description": "Flights performed with other skydivers."
+      }
+    },
+    "error": "Error loading reports. Please try again later.",
+    "trend": "+{{duration}} this month",
+    "noFlightsThisMonth": "No flights this month"
+  },
+  "chart": {
+    "title": "Hours per month",
+    "legend": "Legend",
+    "empty": "No flights in the last 12 months.",
+    "columns": "Hours per month, by month",
+    "pointAria": "{{month}}: {{total}} (1-on-1 {{individual}}, group {{shared}})",
+    "total": "Total {{time}}",
+    "individual": "1-on-1 {{time}}",
+    "shared": "Group {{time}}"
+  },
+  "heatmap": {
+    "weekdays": {
+      "mon": "Mon",
+      "wed": "Wed",
+      "fri": "Fri"
+    },
+    "summary_one": "{{count}} flight in the last year",
+    "summary_other": "{{count}} flights in the last year",
+    "viewLog": "View full log",
+    "activity": "Activity: {{summary}}",
+    "onDay": "{{time}} on {{date}}",
+    "openInLog": "{{time}} on {{date}}, open in the flight log",
+    "noFlightsOn": "No flights on {{date}}",
+    "less": "Less",
+    "more": "More"
   }
 }

@@ -7,9 +7,12 @@ import { ReportsError } from '@components/Reports/ReportsError/ReportsError.tsx'
 import { ReportsLoading } from '@components/Reports/ReportsLoading/ReportsLoading.tsx';
 import { useDashboardData } from '@hooks/useDashboard/useDashboard';
 import { useEntriesFilters } from '@hooks/useEntriesFilters/useEntriesFilters.ts';
+import { useTranslation } from 'react-i18next';
 import styles from './Reports.module.css';
 
 export const Reports = () => {
+  useTranslation(); // re-render when the language changes
+
   const { reports, isReportsLoading, reportsError, allEntries } =
     useDashboardData();
   const { dateFilter } = useEntriesFilters();

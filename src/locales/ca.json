@@ -97,7 +97,10 @@
     }
   },
   "common": {
-    "cancel": "Cancel·la"
+    "cancel": "Cancel·la",
+    "tryAgain": "Torna-ho a provar",
+    "edit": "Edita",
+    "delete": "Elimina"
   },
   "entries": {
     "deleted": "Entrada eliminada",
@@ -313,5 +316,115 @@
       "full": "Nom complet",
       "first": "Només el nom"
     }
+  },
+  "purchases": {
+    "title": "Compres",
+    "new": "Nova compra",
+    "loading": "Carregant compres…",
+    "unavailable": "Les compres no estan disponibles ara mateix.",
+    "empty": "Encara no hi ha compres. Afegeix un pack o un bo i els teus vols sense pagar es cobriran automàticament.",
+    "saved": "Compra desada",
+    "savedHint": "Els vols que no estaven pagats tornen a quedar coberts.",
+    "saveFailed": "No s'ha pogut desar la compra",
+    "deleteFailed": "No s'ha pogut eliminar la compra",
+    "deleteTitle": "Vols eliminar la compra?",
+    "deleteDescription": "Els vols que cobria tornen a quedar sense pagar, tret que una altra compra els cobreixi.",
+    "hoursInPack": "Hores del pack",
+    "sessionsInBundle": "Sessions del bo",
+    "perHour": "{{price}} per hora",
+    "perSession": "{{price}} per sessió",
+    "priceUnknown": "Preu desconegut",
+    "card": {
+      "pack": "Pack individual",
+      "bundle": "Bo de grup",
+      "pay": ", pagues {{count}}",
+      "used": "Utilitzat",
+      "usage": "{{used}} de {{total}} utilitzats"
+    },
+    "form": {
+      "editTitle": "Edita la compra",
+      "required": "Aquest camp és obligatori",
+      "positive": "Ha de ser més gran que 0",
+      "sessionsYouPay": "Sessions que pagues",
+      "allOfThem": "Totes",
+      "paidRange": "Entre 1 i les sessions del bo",
+      "totalPrice": "Preu total",
+      "priceEach": "Preu per unitat",
+      "noPrice": "Sense preu encara",
+      "pricePerHour": "Preu per hora",
+      "pricePerSession": "Preu per sessió",
+      "previewTotal": "Total {{total}}.",
+      "autoCover": "En desar, els vols que encara no estaven pagats es cobreixen automàticament, començant pels més antics."
+    }
+  },
+  "payments": {
+    "title": "Pagaments",
+    "sessions_one": "{{count}} sessió",
+    "sessions_other": "{{count}} sessions",
+    "allPaid": "Tot pagat",
+    "unpaidUnknown": "{{units}} sense pagar · preu desconegut",
+    "owe": "Deus {{amount}}",
+    "nothing": "Res",
+    "pending": "Pendent",
+    "type": {
+      "INDIVIDUAL": "Individual",
+      "SHARED": "Grup"
+    },
+    "unavailable": "L'estat dels pagaments no està disponible ara mateix. Els teus vols no es veuen afectats.",
+    "coveredAria": "{{percent}}% dels vols {{type}} coberts",
+    "coveredOf": "{{covered}} de {{flown}} coberts",
+    "coveredOfFlown": "coberts de {{flown}} volats",
+    "showUnpaid": "Mostra els sense pagar",
+    "showUnpaidFlights": "Mostra els vols sense pagar",
+    "stats": {
+      "paid": "Pagat",
+      "leftInPacks": "Restant en packs",
+      "stillToPay": "Pendent de pagament"
+    }
+  },
+  "reports": {
+    "cards": {
+      "total": {
+        "label": "Total",
+        "description": "Temps total acumulat al túnel de vent."
+      },
+      "individual": {
+        "label": "Individual",
+        "description": "Vols fets amb un instructor."
+      },
+      "shared": {
+        "label": "Grup",
+        "description": "Vols fets amb altres paracaigudistes."
+      }
+    },
+    "error": "Error en carregar els informes. Torna-ho a provar més tard.",
+    "trend": "+{{duration}} aquest mes",
+    "noFlightsThisMonth": "Cap vol aquest mes"
+  },
+  "chart": {
+    "title": "Hores per mes",
+    "legend": "Llegenda",
+    "empty": "Cap vol en els darrers 12 mesos.",
+    "columns": "Hores per mes, per mes",
+    "pointAria": "{{month}}: {{total}} (individual {{individual}}, grup {{shared}})",
+    "total": "Total {{time}}",
+    "individual": "Individual {{time}}",
+    "shared": "Grup {{time}}"
+  },
+  "heatmap": {
+    "weekdays": {
+      "mon": "Dl",
+      "wed": "Dc",
+      "fri": "Dv"
+    },
+    "summary_one": "{{count}} vol en l'últim any",
+    "summary_other": "{{count}} vols en l'últim any",
+    "viewLog": "Veure el registre complet",
+    "activity": "Activitat: {{summary}}",
+    "onDay": "{{time}} el {{date}}",
+    "openInLog": "{{time}} el {{date}}, obre al registre de vols",
+    "noFlightsOn": "Cap vol el {{date}}",
+    "less": "Menys",
+    "more": "Més"
   }
 }
