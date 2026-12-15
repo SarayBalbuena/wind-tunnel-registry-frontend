@@ -1,8 +1,8 @@
-.section {
+.homeFeaturesSection {
   padding: 24px 0 32px;
 }
 
-.title {
+.homeFeaturesTitle {
   font-size: 26px;
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -11,35 +11,35 @@
   color: var(--chakra-colors-fg);
 }
 
-.subtitle {
+.homeFeaturesSubtitle {
   margin: 0 0 22px;
   max-width: 56ch;
   color: var(--chakra-colors-fg-subtle);
 }
 
-.tiles {
+.homeFeaturesTiles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 14px;
 }
 
 /* --- Variants --- */
-.individual {
+.homeFeaturesIndividual {
   --accent: var(--chakra-colors-session-individual-accent);
   --value-color: var(--chakra-colors-session-individual-fg);
 }
 
-.shared {
+.homeFeaturesShared {
   --accent: var(--chakra-colors-session-shared-accent);
   --value-color: var(--chakra-colors-session-shared-fg);
 }
 
-.total {
+.homeFeaturesTotal {
   --accent: var(--chakra-colors-session-total-accent);
   --value-color: var(--chakra-colors-session-total-fg);
 }
 
-.tile {
+.homeFeaturesTile {
   padding: 20px;
   border-radius: var(--chakra-radii-card);
   background: var(--chakra-colors-surface-card);
@@ -50,12 +50,12 @@
     box-shadow 150ms ease;
 }
 
-.tile:hover {
+.homeFeaturesTile:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
 }
 
-.iconChip {
+.homeFeaturesIconChip {
   width: 40px;
   height: 40px;
   border-radius: 11px;
@@ -71,20 +71,20 @@
   border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
-.tileTitle {
+.homeFeaturesTileTitle {
   margin: 0 0 6px;
   font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
-.tileText {
+.homeFeaturesTileText {
   margin: 0;
   font-size: 14px;
   color: var(--chakra-colors-fg-subtle);
 }
 
-.steps {
+.homeFeaturesSteps {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -94,14 +94,14 @@
   counter-reset: step;
 }
 
-.step {
+.homeFeaturesStep {
   display: flex;
   gap: 14px;
   align-items: flex-start;
   counter-increment: step;
 }
 
-.step::before {
+.homeFeaturesStep::before {
   content: counter(step);
   flex: none;
   width: 30px;
@@ -119,31 +119,31 @@
   );
 }
 
-.step b {
+.homeFeaturesStep b {
   display: block;
 }
 
-.step span {
+.homeFeaturesStep span {
   font-size: 14px;
   color: var(--chakra-colors-fg-subtle);
 }
 
 @media (max-width: 480px) {
-  .section {
+  .homeFeaturesSection {
     padding: 16px 0 24px;
   }
 
-  .title {
+  .homeFeaturesTitle {
     font-size: 22px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile {
+  .homeFeaturesTile {
     transition: none;
   }
 
-  .tile:hover {
+  .homeFeaturesTile:hover {
     transform: none;
   }
 }

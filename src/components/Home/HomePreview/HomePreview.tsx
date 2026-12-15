@@ -1,4 +1,5 @@
 import { getClassNames } from '@services/utils/getClassNames.ts';
+import { getVariantClass } from '@services/utils/getVariantClass.ts';
 import styles from './HomePreview.module.css';
 import { type PreviewCard, type PreviewEntry } from './HomePreview.types.ts';
 
@@ -27,22 +28,22 @@ const PREVIEW_ENTRIES: PreviewEntry[] = [
 
 /** Decorative sample of the dashboard. Uses fake data, hidden from assistive tech. */
 export const HomePreview = () => (
-  <div className={styles.stage} aria-hidden="true">
-    <div className={styles.preview}>
-      <div className={styles.windowBar}>
+  <div className={styles.homePreviewStage} aria-hidden="true">
+    <div className={styles.homePreview}>
+      <div className={styles.homePreviewWindowBar}>
         <i />
         <i />
         <i />
         <span>Dashboard</span>
       </div>
 
-      <div className={styles.cards}>
+      <div className={styles.homePreviewCards}>
         {PREVIEW_CARDS.map((card) => (
           <div
             key={card.type}
             className={getClassNames({
-              [styles.card]: true,
-              [styles[card.type]]: true,
+              [styles.homePreviewCard]: true,
+              [getVariantClass(styles, 'homePreview', card.type)]: true,
             })}
           >
             <small>{card.label}</small>
@@ -56,19 +57,22 @@ export const HomePreview = () => (
         ))}
       </div>
 
-      <div className={styles.bars}>
+      <div className={styles.homePreviewBars}>
         {PREVIEW_BARS.map((bar) => (
-          <span key={bar.id} className={styles[bar.type]} />
+          <span
+            key={bar.id}
+            className={getVariantClass(styles, 'homePreview', bar.type)}
+          />
         ))}
       </div>
 
-      <div className={styles.entries}>
+      <div className={styles.homePreviewEntries}>
         {PREVIEW_ENTRIES.map((entry) => (
           <div
             key={entry.label}
             className={getClassNames({
-              [styles.entry]: true,
-              [styles[entry.type]]: true,
+              [styles.homePreviewEntry]: true,
+              [getVariantClass(styles, 'homePreview', entry.type)]: true,
             })}
           >
             <span>{entry.label}</span>

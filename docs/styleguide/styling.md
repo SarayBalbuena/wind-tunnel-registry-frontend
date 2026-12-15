@@ -79,6 +79,15 @@ const classes = getClassNames({
 });
 ```
 
+When the variant comes from data, keep the class prefixed and look it up with `getVariantClass`:
+
+```ts
+import { getVariantClass } from '@services/utils/getVariantClass';
+
+// styles.homeHeroTotal / styles.homeHeroShared ...
+[getVariantClass(styles, 'homeHero', card.type)]: true,
+```
+
 ## Typography scale in use
 
 | Role | Size / weight |
@@ -91,6 +100,6 @@ const classes = getClassNames({
 
 ## CSS module conventions
 
-- camelCase class names, prefixed by component (`.reportsCardLabel`).
+- camelCase class names, prefixed by component, then the part: `.reportsCardLabel`. The root element is just the component name (`.reportsCard`). Enforced by `.claude/hooks/check-styleguide.mjs`.
 - Comments in English (`/* --- Variants: Total --- */`).
 - Order inside a file: base block → variants → dark mode → elements → `@supports` fallback → `@media`.
