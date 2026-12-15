@@ -79,6 +79,7 @@ Deeper docs:
   - `PreToolUse` on `Bash`: `block-main-commit.sh` blocks `git commit` while on `main`.
   - `Stop`: `verify-on-stop.sh` runs `tsc -b` and `vitest related` on the changed `src/` files before Claude can finish, and sends failures back so they get fixed. Skipped when no `src/` file changed.
 - Permissions: plain `pnpm test` (watch mode), pushes to `main` and force pushes are denied; use `pnpm test -- --run`.
+- Feature validation: `.claude/validation/VALIDATION.md` holds the rules `/ac-suite:spec-validator` follows (user's Chrome via `claude --chrome`, widths, themes, languages, evidence, `beforeFix`).
 - Command `/verify`: lint, build, tests and `pnpm audit` in one pass, with a per-step report.
 - CI also runs `pnpm audit --prod --audit-level=high`. Fix a vulnerable transitive dependency with an `overrides` entry in `pnpm-workspace.yaml` (comment the advisory).
 - Commands (`.claude/commands/`) also include `sync-docs` (check the docs against the code). `REVIEW.md` says what a review should and should not report.
