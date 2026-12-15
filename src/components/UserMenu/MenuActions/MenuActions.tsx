@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { Text } from '@chakra-ui/react';
+import { LanguageSelector } from '@components/UserMenu/LanguageSelector/LanguageSelector.tsx';
 import { ColorModeIcon, useColorMode } from '@components/ui/color-mode';
 import { MenuItem, MenuSeparator } from '@components/ui/menu';
 import { useLogout } from '@hooks/useLogout/useLogout.ts';
@@ -40,6 +41,10 @@ export const MenuActions = ({ onOpenSyncSettings }: MenuActionsProps) => {
         <ColorModeIcon />
         <Text>{colorMode === 'light' ? 'Dark Theme' : 'Light Theme'}</Text>
       </MenuItem>
+
+      <MenuSeparator />
+
+      <LanguageSelector />
 
       <MenuSeparator />
 
