@@ -32,6 +32,14 @@ describe('LanguageSelector', () => {
         screen.getByRole('menuitemradio', { name: 'English' }),
       ).toBeChecked();
     });
+
+    it('should leave the other three languages unchecked', () => {
+      renderSelector();
+
+      for (const name of ['Español', 'Català', 'Français']) {
+        expect(screen.getByRole('menuitemradio', { name })).not.toBeChecked();
+      }
+    });
   });
 
   describe('when choosing another language', () => {
