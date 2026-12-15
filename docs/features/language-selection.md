@@ -35,17 +35,17 @@
   - **Then** the active language is `ca` and `<html lang>` is `ca`. `derived`
   <!-- verified: src/i18n/i18n.coverage.test.ts:24 · 2026-12-15 · jsdom × ca -->
 
-- [ ] **AC-05: Persistence across visits** `layer: ac`
+- [x] **AC-05: Persistence across visits** `layer: ac`
   - **Given** the user chose "Español"
   - **When** they reload the page
   - **Then** the language group title is still "Idioma" and "Español" is still checked. `derived`
-  <!-- last: 👀 only the user's manual evidence (no screenshot), desktop only; 320/768 missing and the "Idioma" title not confirmed -->
+  <!-- verified: wind-tunnel-registry-frontend.vercel.app (production) · 2026-12-15 · 320/768/1440 × light/dark × es · after iframe reload: localStorage.language=es, <html lang>=es, group title "Idioma", radios English:false Español:true Català:false Français:false; menu inside viewport (320: x 86–306 of 318; 768: 522–742 of 766; 1440: 1194–1414 of 1438); no screenshots (numbers only, the menu shows the user's name) -->
 
 - [ ] **AC-11: Texts translated across the application** `layer: ac` `critical`
   - **Given** the active language is `fr` and the session is started
   - **When** they go through the dashboard tabs
   - **Then** the tabs are named "Résumé", "Carnet de vols", "Statistiques" and "Paiements", and the header button says "Nouvelle entrée". `derived`: "multi language project"
-  <!-- last: 👀 critical: user's manual evidence on the preview (fr, desktop), no screenshot nor 320/768; the texts match fr.json -->
+  <!-- last: 👀 critical: on production (320/390/768/1440, fr) the tabs read "Résumé", "Carnet de vols", "Statistiques", "Paiements" (themes: only the stored one, dark, was measured for the tabs). The header button shows the text "Nouvelle entrée" only at 768 and 1440; at 320 and 390 it is icon-only (aria-label "Créer une nouvelle entrée"). Clarify whether the criterion applies to the visible text at mobile widths. beforeFix: not-run -->
 
 - [x] **AC-12: Dates follow the language** `layer: regression`
   - **Given** the active language is `es` and there is an entry dated `2026-03-01`
@@ -95,11 +95,12 @@
   - **When** the user logs in from another browser or device
   - **Then** it is still undefined whether they should get their language back. Pending: profile endpoint in the backend (`TODO(backend)` in `src/i18n/i18n.helpers.ts`).
 
-- [ ] **AC-15: Long French texts do not overflow the card on mobile** `layer: ac`
+- [x] **AC-15: Long French texts do not overflow the card on mobile** `layer: ac`
   - **Given** the active language is `fr`, the screen width is 390 px and "Vols à confirmer" is shown
   - **When** the action row "Mon nom", "Analyser l'historique" and "Synchroniser maintenant" is viewed
   - **Then** the right edge of "Synchroniser maintenant" stays within the 390 px (before it ended at x=420; in `en` it ends at x=271) and the row wraps without cutting any text. `derived`: found on the preview while checking AC-11 at 390 px
   - **And** at 320 px, in "Paiements", the title "Individuel" fits on one line (height 21 px, not 42 px) and "Voir les impayés" goes below the text, not beside it (before it left the text column 63 px wide; in `en` it was 85 px). `derived`: found on the preview while checking AC-11 at 320 px
+  <!-- verified: wind-tunnel-registry-frontend.vercel.app (production) · 2026-12-15 · 390 and 320 × light/dark × fr · 390: "Synchroniser maintenant" right edge x=195 of 388 (row wraps: buttons at top 305 and 341), no button scrollWidth>clientWidth, page scrollWidth=clientWidth=388; 320: payment-card title height 21 px (Individuel/Groupe), text column 178 px wide, "Voir les impayés" top y=744 = text column bottom y=744 (below the text), li scrollWidth=clientWidth=244; en comparison and 480px not measured; beforeFix: not-run (not critical) -->
 
 ## Manual checks
 - [ ] The user menu with the language group is not cut off and does not overflow at 320 px, 768 px and 1440 px, in light and dark themes.
