@@ -8,6 +8,7 @@ import {
 } from '@components/PaymentStatus/PaymentStatus.helpers.ts';
 import { useDashboardData } from '@hooks/useDashboard/useDashboard.ts';
 import { type PaymentStatusByType } from '@services/reportsService/reports.service.types.ts';
+import { getVariantClass } from '@services/utils/getVariantClass.ts';
 import styles from './PaymentOverview.module.css';
 
 const getOwedLabel = ({ uncovered, amountOwed }: PaymentStatusByType) => {
@@ -28,26 +29,33 @@ export const PaymentOverview = () => {
   if (isPaymentStatusLoading || (!paymentStatus && !paymentStatusError)) {
     return (
       <div
-        className={styles.grid}
+        className={styles.paymentOverviewGrid}
         aria-busy="true"
         data-testid="payment-overview-loading"
       >
-        <div className={`${styles.card} ${styles.skeleton}`} />
-        <div className={`${styles.card} ${styles.skeleton}`} />
+        <div
+          className={`${styles.paymentOverviewCard} ${styles.paymentOverviewSkeleton}`}
+        />
+        <div
+          className={`${styles.paymentOverviewCard} ${styles.paymentOverviewSkeleton}`}
+        />
       </div>
     );
   }
 
   if (paymentStatusError || !paymentStatus) {
     return (
-      <div className={styles.error} data-testid="payment-overview-error">
-        <p className={styles.muted}>
+      <div
+        className={styles.paymentOverviewError}
+        data-testid="payment-overview-error"
+      >
+        <p className={styles.paymentOverviewMuted}>
           Payment status is unavailable right now. Your flights are not
           affected.
         </p>
         <button
           type="button"
-          className={styles.link}
+          className={styles.paymentOverviewLink}
           onClick={() => refetchPaymentStatus()}
         >
           Try again
@@ -57,61 +65,75 @@ export const PaymentOverview = () => {
   }
 
   return (
-    <div className={styles.grid} data-testid="payment-overview">
+    <div className={styles.paymentOverviewGrid} data-testid="payment-overview">
       {paymentStatus.byType.map((status) => {
         const percent = getCoveredPercent(status);
         const label = PAYMENT_TYPE_LABELS[status.type];
         const summary = getPaymentSummary(status);
         const variant =
-          status.type === 'INDIVIDUAL' ? styles.individual : styles.shared;
+          status.type === 'INDIVIDUAL'
+            ? styles.paymentOverviewIndividual
+            : styles.paymentOverviewShared;
 
         return (
           <article
             key={status.type}
-            className={`${styles.card} ${variant}`}
+            className={`${styles.paymentOverviewCard} ${variant}`}
             data-testid={`payment-overview-${status.type}`}
           >
-            <header className={styles.header}>
-              <h2 className={styles.label}>{label}</h2>
-              <span className={`${styles.pill} ${styles[summary.tone]}`}>
+            <header className={styles.paymentOverviewHeader}>
+              <h2 className={styles.paymentOverviewLabel}>{label}</h2>
+              <span
+                className={`${styles.paymentOverviewPill} ${getVariantClass(styles, 'paymentOverview', summary.tone)}`}
+              >
                 {summary.tone === 'ok' ? 'All paid' : 'Pending'}
               </span>
             </header>
 
-            <div className={styles.hero}>
+            <div className={styles.paymentOverviewHero}>
               <div
-                className={styles.ring}
+                className={styles.paymentOverviewRing}
                 style={{ '--covered': `${percent}%` } as CSSProperties}
                 role="img"
                 aria-label={`${percent}% of ${label} flights covered`}
               >
-                <span className={styles.ringValue}>{percent}%</span>
+                <span className={styles.paymentOverviewRingValue}>
+                  {percent}%
+                </span>
               </div>
-              <p className={styles.covered}>
+              <p className={styles.paymentOverviewCovered}>
                 <strong>{formatUnits(status.covered, status.unit)}</strong>{' '}
                 covered of {formatUnits(status.flown, status.unit)} flown
               </p>
             </div>
 
-            <dl className={styles.stats}>
-              <div className={styles.stat}>
+            <dl className={styles.paymentOverviewStats}>
+              <div className={styles.paymentOverviewStat}>
                 <dt>Paid</dt>
                 <dd>{status.amountPaid}</dd>
               </div>
-              <div className={styles.stat}>
+              <div className={styles.paymentOverviewStat}>
                 <dt>Left in packs</dt>
                 <dd>{formatUnits(status.packRemaining, status.unit)}</dd>
               </div>
-              <div className={styles.stat}>
+              <div className={styles.paymentOverviewStat}>
                 <dt>Still to pay</dt>
-                <dd className={styles[summary.tone]}>{getOwedLabel(status)}</dd>
+                <dd
+                  className={getVariantClass(
+                    styles,
+                    'paymentOverview',
+                    summary.tone,
+                  )}
+                >
+                  {getOwedLabel(status)}
+                </dd>
               </div>
             </dl>
 
             {status.uncovered > 0 && (
               <button
                 type="button"
-                className={styles.link}
+                className={styles.paymentOverviewLink}
                 onClick={() => navigate(`/log?type=${status.type}&unpaid=1`)}
               >
                 Show unpaid flights

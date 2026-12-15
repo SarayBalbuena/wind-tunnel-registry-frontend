@@ -1,10 +1,10 @@
-.grid {
+.paymentOverviewGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 16px;
 }
 
-.card {
+.paymentOverviewCard {
   --accent: var(--chakra-colors-session-total-accent);
 
   position: relative;
@@ -23,7 +23,7 @@
   box-shadow: var(--chakra-shadows-card);
 }
 
-.card::before {
+.paymentOverviewCard::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
@@ -31,27 +31,27 @@
   background: var(--accent);
 }
 
-.individual {
+.paymentOverviewIndividual {
   --accent: var(--chakra-colors-session-individual-accent);
 }
 
-.shared {
+.paymentOverviewShared {
   --accent: var(--chakra-colors-session-shared-accent);
 }
 
-.skeleton {
+.paymentOverviewSkeleton {
   min-height: 220px;
   opacity: 0.5;
 }
 
-.header {
+.paymentOverviewHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 
-.label {
+.paymentOverviewLabel {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -61,7 +61,7 @@
   color: var(--chakra-colors-fg);
 }
 
-.label::before {
+.paymentOverviewLabel::before {
   content: "";
   width: 8px;
   height: 8px;
@@ -69,7 +69,7 @@
   background: var(--accent);
 }
 
-.pill {
+.paymentOverviewPill {
   padding: 2px 10px;
   border-radius: 999px;
   font-size: 12px;
@@ -77,13 +77,13 @@
   background: color-mix(in srgb, currentcolor 14%, transparent);
 }
 
-.hero {
+.paymentOverviewHero {
   display: flex;
   align-items: center;
   gap: 18px;
 }
 
-.ring {
+.paymentOverviewRing {
   --covered: 0%;
 
   flex: none;
@@ -100,7 +100,7 @@
   );
 }
 
-.ring::before {
+.paymentOverviewRing::before {
   content: "";
   position: absolute;
   inset: 9px;
@@ -108,7 +108,7 @@
   background: var(--chakra-colors-surface-card);
 }
 
-.ringValue {
+.paymentOverviewRingValue {
   position: relative;
   font-size: 20px;
   font-weight: 700;
@@ -116,28 +116,28 @@
   color: var(--chakra-colors-fg);
 }
 
-.covered {
+.paymentOverviewCovered {
   margin: 0;
   font-size: 14px;
   line-height: 1.4;
   color: var(--chakra-colors-fg-subtle);
 }
 
-.covered strong {
+.paymentOverviewCovered strong {
   display: block;
   font-size: 20px;
   letter-spacing: -0.02em;
   color: var(--chakra-colors-fg);
 }
 
-.stats {
+.paymentOverviewStats {
   margin: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 
-.stat {
+.paymentOverviewStat {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -146,56 +146,56 @@
   background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
-.stat dt {
+.paymentOverviewStat dt {
   font-size: 12px;
   color: var(--chakra-colors-fg-subtle);
 }
 
-.stat dd {
+.paymentOverviewStat dd {
   margin: 0;
   font-size: 15px;
   font-weight: 600;
   color: var(--chakra-colors-fg);
 }
 
-.ok {
+.paymentOverviewOk {
   color: var(--chakra-colors-green-700);
 }
 
-.owed {
+.paymentOverviewOwed {
   color: var(--chakra-colors-red-700);
 }
 
-.unknown {
+.paymentOverviewUnknown {
   color: var(--chakra-colors-orange-700);
 }
 
-:global(.dark) .ok {
+:global(.dark) .paymentOverviewOk {
   color: var(--chakra-colors-green-300);
 }
 
-:global(.dark) .owed {
+:global(.dark) .paymentOverviewOwed {
   color: var(--chakra-colors-red-300);
 }
 
-:global(.dark) .unknown {
+:global(.dark) .paymentOverviewUnknown {
   color: var(--chakra-colors-orange-300);
 }
 
-.muted {
+.paymentOverviewMuted {
   margin: 0;
   font-size: 13px;
   color: var(--chakra-colors-fg-subtle);
 }
 
-.error {
+.paymentOverviewError {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
 }
 
-.link {
+.paymentOverviewLink {
   align-self: flex-start;
   border: 0;
   padding: 4px 0;
@@ -207,21 +207,21 @@
   color: var(--chakra-colors-blue-600);
 }
 
-:global(.dark) .link {
+:global(.dark) .paymentOverviewLink {
   color: var(--chakra-colors-blue-300);
 }
 
-.link:focus-visible {
+.paymentOverviewLink:focus-visible {
   outline: 2px solid var(--chakra-colors-blue-500);
   outline-offset: 2px;
 }
 
 @media (max-width: 480px) {
-  .grid {
+  .paymentOverviewGrid {
     grid-template-columns: 1fr;
   }
 
-  .stats {
+  .paymentOverviewStats {
     grid-template-columns: 1fr 1fr;
   }
 }

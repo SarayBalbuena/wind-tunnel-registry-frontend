@@ -72,16 +72,18 @@ export const Purchases = () => {
 
   const renderList = () => {
     if (!purchases && !purchasesError) {
-      return <p className={styles.muted}>Loading purchases…</p>;
+      return <p className={styles.purchasesMuted}>Loading purchases…</p>;
     }
 
     if (purchasesError || !purchases) {
       return (
-        <div className={styles.empty}>
-          <p className={styles.muted}>Purchases are unavailable right now.</p>
+        <div className={styles.purchasesEmpty}>
+          <p className={styles.purchasesMuted}>
+            Purchases are unavailable right now.
+          </p>
           <button
             type="button"
-            className={styles.link}
+            className={styles.purchasesLink}
             onClick={() => refetchPurchases()}
           >
             Try again
@@ -92,7 +94,7 @@ export const Purchases = () => {
 
     if (purchases.length === 0) {
       return (
-        <p className={styles.muted}>
+        <p className={styles.purchasesMuted}>
           No purchases yet. Add a pack or a bundle and your unpaid flights are
           covered automatically.
         </p>
@@ -100,7 +102,7 @@ export const Purchases = () => {
     }
 
     return (
-      <div className={styles.list}>
+      <div className={styles.purchasesList}>
         {purchases.map((purchase) => (
           <PurchaseCard
             key={purchase.id}
@@ -114,14 +116,17 @@ export const Purchases = () => {
   };
 
   return (
-    <section className={styles.section} aria-labelledby="purchases-title">
-      <div className={styles.header}>
-        <h2 id="purchases-title" className={styles.title}>
+    <section
+      className={styles.purchasesSection}
+      aria-labelledby="purchases-title"
+    >
+      <div className={styles.purchasesHeader}>
+        <h2 id="purchases-title" className={styles.purchasesTitle}>
           Purchases
         </h2>
         <button
           type="button"
-          className={styles.primary}
+          className={styles.purchasesPrimary}
           disabled={isPurchasesLoading}
           onClick={() => setEditing(null)}
         >
