@@ -1,5 +1,5 @@
 /* Same card language as PaymentOverview. Shared sessions use the shared (purple) accent. */
-.panel {
+.pendingSessionsPanel {
   --accent: var(--chakra-colors-session-shared-accent);
 
   position: relative;
@@ -18,7 +18,7 @@
   box-shadow: var(--chakra-shadows-card);
 }
 
-.panel::before {
+.pendingSessionsPanel::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
@@ -26,14 +26,14 @@
   background: var(--accent);
 }
 
-.header {
+.pendingSessionsHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 
-.title {
+.pendingSessionsTitle {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -43,7 +43,7 @@
   color: var(--chakra-colors-fg);
 }
 
-.title::before {
+.pendingSessionsTitle::before {
   content: "";
   width: 8px;
   height: 8px;
@@ -51,14 +51,14 @@
   background: var(--accent);
 }
 
-.setup {
+.pendingSessionsSetup {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
 }
 
-.rows {
+.pendingSessionsRows {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -67,7 +67,7 @@
   gap: 8px;
 }
 
-.row {
+.pendingSessionsRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -77,7 +77,7 @@
   background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
-.text {
+.pendingSessionsText {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -85,33 +85,33 @@
   gap: 2px;
 }
 
-.rowTitle {
+.pendingSessionsRowTitle {
   font-size: 15px;
   font-weight: 600;
   color: var(--chakra-colors-fg);
 }
 
-.muted {
+.pendingSessionsMuted {
   margin: 0;
   font-size: 13px;
   color: var(--chakra-colors-fg-subtle);
 }
 
-.errorText {
+.pendingSessionsErrorText {
   margin: 0;
   font-size: 13px;
   font-weight: 600;
   color: var(--chakra-colors-red-700);
 }
 
-.actions {
+.pendingSessionsActions {
   flex: none;
   display: flex;
   align-items: center;
   gap: 14px;
 }
 
-.primary {
+.pendingSessionsPrimary {
   min-height: 36px;
   padding: 0 14px;
   border: 0;
@@ -124,7 +124,7 @@
   background: var(--chakra-colors-blue-600);
 }
 
-.link {
+.pendingSessionsLink {
   border: 0;
   padding: 4px 0;
   background: transparent;
@@ -135,55 +135,55 @@
   color: var(--chakra-colors-blue-600);
 }
 
-.primary:disabled,
-.link:disabled {
+.pendingSessionsPrimary:disabled,
+.pendingSessionsLink:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.primary:focus-visible,
-.link:focus-visible {
+.pendingSessionsPrimary:focus-visible,
+.pendingSessionsLink:focus-visible {
   outline: 2px solid var(--chakra-colors-blue-500);
   outline-offset: 2px;
 }
 
-:global(.dark) .link {
+:global(.dark) .pendingSessionsLink {
   color: var(--chakra-colors-blue-300);
 }
 
-:global(.dark) .errorText {
+:global(.dark) .pendingSessionsErrorText {
   color: var(--chakra-colors-red-300);
 }
 
 @media (max-width: 480px) {
-  .panel {
+  .pendingSessionsPanel {
     padding: 16px 16px 16px 20px;
   }
 
   /* The title gets its own line; the three links sit under it instead of
      squeezing it into a column of single words */
-  .header {
+  .pendingSessionsHeader {
     flex-wrap: wrap;
     row-gap: 2px;
   }
 
-  .title {
+  .pendingSessionsTitle {
     flex: 1 0 100%;
   }
 
-  .header .actions {
+  .pendingSessionsHeader .pendingSessionsActions {
     flex-wrap: wrap;
     gap: 0 18px;
   }
 
   /* Comfortable touch targets for the text links */
-  .link {
+  .pendingSessionsLink {
     display: inline-flex;
     align-items: center;
     min-height: 36px;
   }
 
-  .row {
+  .pendingSessionsRow {
     flex-direction: column;
     align-items: flex-start;
   }

@@ -6,7 +6,7 @@
   flex-wrap: wrap;
 }
 
-.errorBox {
+.reportsErrorBox {
   padding: 16px;
   border: 1px solid var(--chakra-colors-red-200);
   border-radius: 8px;
@@ -14,7 +14,7 @@
   background-color: var(--chakra-colors-red-50);
 }
 
-.errorText {
+.reportsErrorText {
   color: var(--chakra-colors-red-500);
 }
 

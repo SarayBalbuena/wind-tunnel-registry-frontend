@@ -1,6 +1,7 @@
 import React from 'react';
 import { type ReportsCardProps } from '@components/Reports/ReportsCard/ReportsCard.types.ts';
 import { getClassNames } from '@services/utils/getClassNames';
+import { getVariantClass } from '@services/utils/getVariantClass.ts';
 import styles from './ReportsCard.module.css';
 
 export const ReportsCard = ({
@@ -12,7 +13,7 @@ export const ReportsCard = ({
 }: ReportsCardProps) => {
   const containerClasses = getClassNames({
     [styles.reportsCard]: true,
-    [styles[type]]: true,
+    [getVariantClass(styles, 'reportsCard', type)]: true,
   });
 
   return (

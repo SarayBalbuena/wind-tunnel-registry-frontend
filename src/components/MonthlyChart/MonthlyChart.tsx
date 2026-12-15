@@ -13,7 +13,7 @@ export const MonthlyChart = () => {
 
   if (!allEntries) {
     return (
-      <div className={styles.chart} data-testid="monthly-chart-loading">
+      <div className={styles.monthlyChart} data-testid="monthly-chart-loading">
         <Skeleton height="20px" width="160px" />
         <Skeleton height="180px" />
       </div>
@@ -28,39 +28,41 @@ export const MonthlyChart = () => {
 
   return (
     <section
-      className={styles.chart}
+      className={styles.monthlyChart}
       aria-labelledby="monthly-chart-title"
       data-testid="monthly-chart"
     >
-      <div className={styles.header}>
-        <h2 id="monthly-chart-title" className={styles.title}>
+      <div className={styles.monthlyChartHeader}>
+        <h2 id="monthly-chart-title" className={styles.monthlyChartTitle}>
           Hours per month
         </h2>
-        <ul className={styles.legend} aria-label="Legend">
-          <li className={styles.legendIndividual}>1-on-1</li>
-          <li className={styles.legendShared}>Group</li>
+        <ul className={styles.monthlyChartLegend} aria-label="Legend">
+          <li className={styles.monthlyChartLegendIndividual}>1-on-1</li>
+          <li className={styles.monthlyChartLegendShared}>Group</li>
         </ul>
       </div>
 
       {!hasFlights ? (
-        <p className={styles.empty}>No flights in the last 12 months.</p>
+        <p className={styles.monthlyChartEmpty}>
+          No flights in the last 12 months.
+        </p>
       ) : (
-        <div className={styles.plot}>
-          <div className={styles.yAxis} aria-hidden="true">
+        <div className={styles.monthlyChartPlot}>
+          <div className={styles.monthlyChartYAxis} aria-hidden="true">
             {ticks.map((tick) => (
               <span key={tick}>{tick} h</span>
             ))}
           </div>
 
-          <div className={styles.columnsArea}>
-            <div className={styles.grid} aria-hidden="true">
+          <div className={styles.monthlyChartColumnsArea}>
+            <div className={styles.monthlyChartGrid} aria-hidden="true">
               <span />
               <span />
               <span />
             </div>
 
             <ul
-              className={styles.columns}
+              className={styles.monthlyChartColumns}
               aria-label="Hours per month, by month"
             >
               {series.map((point) => {
@@ -70,28 +72,28 @@ export const MonthlyChart = () => {
                   (point.shared / axisMaxMinutes) * BAR_VIEWBOX;
 
                 return (
-                  <li key={point.key} className={styles.column}>
+                  <li key={point.key} className={styles.monthlyChartColumn}>
                     <div
-                      className={styles.barArea}
+                      className={styles.monthlyChartBarArea}
                       role="img"
                       aria-label={`${point.fullLabel}: ${formatMinutes(point.total)} (1-on-1 ${formatMinutes(point.individual)}, group ${formatMinutes(point.shared)})`}
                     >
                       <svg
-                        className={styles.bar}
+                        className={styles.monthlyChartBar}
                         viewBox={`0 0 ${BAR_VIEWBOX} ${BAR_VIEWBOX}`}
                         preserveAspectRatio="none"
                         aria-hidden="true"
                         focusable="false"
                       >
                         <rect
-                          className={styles.shared}
+                          className={styles.monthlyChartShared}
                           x="0"
                           y={BAR_VIEWBOX - individualHeight - sharedHeight}
                           width={BAR_VIEWBOX}
                           height={sharedHeight}
                         />
                         <rect
-                          className={styles.individual}
+                          className={styles.monthlyChartIndividual}
                           x="0"
                           y={BAR_VIEWBOX - individualHeight}
                           width={BAR_VIEWBOX}
@@ -99,7 +101,10 @@ export const MonthlyChart = () => {
                         />
                       </svg>
 
-                      <div className={styles.tooltip} aria-hidden="true">
+                      <div
+                        className={styles.monthlyChartTooltip}
+                        aria-hidden="true"
+                      >
                         <b>{point.fullLabel}</b>
                         <span>Total {formatMinutes(point.total)}</span>
                         <span>1-on-1 {formatMinutes(point.individual)}</span>
@@ -107,10 +112,15 @@ export const MonthlyChart = () => {
                       </div>
                     </div>
 
-                    <span className={styles.label} aria-hidden="true">
+                    <span
+                      className={styles.monthlyChartLabel}
+                      aria-hidden="true"
+                    >
                       {point.label}
                       {point.year && (
-                        <small className={styles.year}>{point.year}</small>
+                        <small className={styles.monthlyChartYear}>
+                          {point.year}
+                        </small>
                       )}
                     </span>
                   </li>

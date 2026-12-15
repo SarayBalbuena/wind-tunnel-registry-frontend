@@ -35,19 +35,19 @@
 }
 
 /* --- Variants: Total --- */
-.total {
+.reportsCardTotal {
   --accent: var(--chakra-colors-session-total-accent);
   --value-color: var(--chakra-colors-session-total-fg);
 }
 
 /* --- Variants: Individual --- */
-.individual {
+.reportsCardIndividual {
   --accent: var(--chakra-colors-session-individual-accent);
   --value-color: var(--chakra-colors-session-individual-fg);
 }
 
 /* --- Variants: Shared --- */
-.shared {
+.reportsCardShared {
   --accent: var(--chakra-colors-session-shared-accent);
   --value-color: var(--chakra-colors-session-shared-fg);
 }
