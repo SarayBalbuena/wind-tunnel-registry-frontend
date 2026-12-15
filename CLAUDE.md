@@ -53,6 +53,7 @@ Deeper docs:
 - **Data**: components never call `fetch`. Flow is `apiFetch` → `*.service.ts` → SWR hook in `hooks/` → (optionally) `DashboardDataContext` → component. SWR keys are exported constants (`ENTRIES_KEY`) and gated on `isAuthenticated`.
 - **Mutations that change entries must also revalidate reports** (`mutateReports()`), as done in `DashboardDataContext`.
 - **Styling**: CSS Modules for layout/visuals, Chakra props for Chakra components. Use `var(--chakra-colors-*)` tokens in CSS; dark mode via `:global(.dark) .cls`. Mobile breakpoint is `max-width: 480px`. Combine classes with `getClassNames`.
+- **i18n**: no hardcoded UI text. Use `t('key')` (`useTranslation`, or `i18n.t` in helpers); add the key to `src/locales/en.json` and run `/i18n-ai:i18n-sync en`. Plurals use `_one`/`_other` keys. See `docs/architecture/i18n.md`.
 - **Context access** always through a hook that throws outside its provider (`useDashboardData`, `useDashboardUI`, `useAuth`).
 - **Tests**: colocated `*.test.tsx`, render via `@tests/testing.tsx` (wraps all providers + MemoryRouter), HTTP mocked by MSW (`src/tests/mocks/handlers.ts`); override per-test with `mockFetchResponse`. `describe('when …')` / `it('should …')`.
 - `src/components/ui/*` are Chakra snippet files — edit sparingly and keep their existing style (forwardRef, `'use client'`).

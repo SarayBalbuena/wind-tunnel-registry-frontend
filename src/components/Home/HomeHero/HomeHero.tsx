@@ -6,11 +6,13 @@ import { useDashboardData } from '@hooks/useDashboard/useDashboard.ts';
 import { useDashboardUI } from '@hooks/useDashboardUI/useDashboardUI.ts';
 import { getClassNames } from '@services/utils/getClassNames.ts';
 import { getVariantClass } from '@services/utils/getVariantClass.ts';
+import { Trans, useTranslation } from 'react-i18next';
 import { LuPlus } from 'react-icons/lu';
 import styles from './HomeHero.module.css';
 import { type HomeHeroProps } from './HomeHero.types.ts';
 
 const Totals = () => {
+  const { t } = useTranslation();
   const { reports } = useDashboardData();
 
   if (!reports?.cards?.length) return null;
@@ -25,7 +27,7 @@ const Totals = () => {
             [getVariantClass(styles, 'homeHero', card.type)]: true,
           })}
         >
-          <small>{card.label}</small>
+          <small>{t(`reports.cards.${card.type}.label`)}</small>
           <b>
             {card.timeParts
               .map((part) => `${part.value} ${part.unit}`)
@@ -38,6 +40,7 @@ const Totals = () => {
 };
 
 export const HomeHero = ({ isAuthenticated, loading }: HomeHeroProps) => {
+  const { t } = useTranslation();
   const { openCreateEntryModal } = useDashboardUI();
 
   return (
@@ -57,15 +60,12 @@ export const HomeHero = ({ isAuthenticated, loading }: HomeHeroProps) => {
       <div className={styles.homeHeroCopy}>
         <span className={styles.homeHeroEyebrow}>
           <i />
-          Built for skydivers
+          {t('home.eyebrow')}
         </span>
         <h1 className={styles.homeHeroHeadline}>
-          Every minute in the tunnel, <em>logged.</em>
+          <Trans i18nKey="home.headline" components={{ em: <em /> }} />
         </h1>
-        <p className={styles.homeHeroLead}>
-          Track your wind tunnel flight time, add individual sessions, shared
-          sessions and stay updated on your progress.
-        </p>
+        <p className={styles.homeHeroLead}>{t('home.lead')}</p>
 
         {loading && <Button loading />}
 
@@ -80,7 +80,7 @@ export const HomeHero = ({ isAuthenticated, loading }: HomeHeroProps) => {
                 rounded="md"
                 onClick={openCreateEntryModal}
               >
-                <LuPlus /> New entry
+                <LuPlus /> {t('layout.newEntry')}
               </Button>
             </div>
           </>
@@ -89,10 +89,7 @@ export const HomeHero = ({ isAuthenticated, loading }: HomeHeroProps) => {
         {!loading && !isAuthenticated && (
           <>
             <LoginOptions />
-            <p className={styles.homeHeroFine}>
-              Free to use. Sign in with Google or an emailed link, no password
-              to remember.
-            </p>
+            <p className={styles.homeHeroFine}>{t('home.fine')}</p>
           </>
         )}
       </div>

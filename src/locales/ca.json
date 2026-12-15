@@ -7,5 +7,479 @@
       "ca": "Català",
       "fr": "Français"
     }
+  },
+  "layout": {
+    "brand": "Wind Tunnel Logbook",
+    "newEntry": "Nova entrada",
+    "createNewEntry": "Crea una nova entrada"
+  },
+  "nav": {
+    "summary": "Resum",
+    "flightLog": "Registre de vols",
+    "statistics": "Estadístiques",
+    "payments": "Pagaments",
+    "sections": "Seccions del tauler"
+  },
+  "userMenu": {
+    "label": "Menú d'usuari",
+    "signedInAs": "Sessió iniciada com a",
+    "importExport": "Importa / exporta",
+    "scheduleSync": "Programa la sincronització",
+    "darkTheme": "Tema fosc",
+    "lightTheme": "Tema clar",
+    "logout": "Tanca la sessió",
+    "toggleColorMode": "Canvia el mode de color"
+  },
+  "auth": {
+    "continueWithGoogle": "Continua amb Google",
+    "or": "o",
+    "invalidLink": "Aquest enllaç d'accés no és vàlid, ha caducat o ja s'ha utilitzat.",
+    "invalidLinkRequestNew": "Aquest enllaç d'accés no és vàlid, ha caducat o ja s'ha utilitzat. Sol·licita'n un de nou a sota.",
+    "requestNewLink": "Sol·licita un enllaç nou",
+    "readyToLogIn": "Llest per entrar?",
+    "confirmLogIn": "Confirma per acabar d'iniciar la sessió a Wind Tunnel Logbook.",
+    "continueToLogIn": "Continua per iniciar la sessió"
+  },
+  "magicLink": {
+    "checkInbox": "Revisa la teva safata d'entrada",
+    "sentTo": "Si {{email}} és vàlid, hem enviat un enllaç d'accés. Caduca als 15 minuts i només funciona una vegada.",
+    "useAnotherEmail": "Utilitza un altre correu",
+    "email": "Correu electrònic",
+    "emailRequired": "El correu electrònic és obligatori",
+    "emailInvalid": "Introdueix un correu electrònic vàlid",
+    "emailMeLink": "Envia'm un enllaç",
+    "sendFailed": "No s'ha pogut enviar l'enllaç. Torna-ho a provar d'aquí a uns minuts."
+  },
+  "home": {
+    "eyebrow": "Fet per a paracaigudistes",
+    "headline": "Cada minut al túnel, <em>registrat.</em>",
+    "lead": "Registra el teu temps de vol al túnel de vent, afegeix sessions individuals i compartides i consulta el teu progrés.",
+    "fine": "Ús gratuït. Inicia la sessió amb Google o amb un enllaç per correu, sense contrasenya que recordar.",
+    "goToDashboard": "Ves al tauler",
+    "features": {
+      "title": "Tot el que necessites per controlar el teu temps",
+      "subtitle": "Afegeix un vol en segons i comprova quant temps portes al túnel.",
+      "log": {
+        "title": "Registra sessions",
+        "description": "Anota vols individuals o en grup amb la data, els minuts volats i una nota opcional."
+      },
+      "totals": {
+        "title": "Consulta els teus totals",
+        "description": "Temps total, individual i en grup, sempre al dia a mesura que afegeixes entrades."
+      },
+      "fix": {
+        "title": "Corregeix errors quan vulguis",
+        "description": "Edita o elimina qualsevol entrada passada i els teus totals s'actualitzen a l'instant."
+      }
+    },
+    "steps": {
+      "title": "Com funciona",
+      "subtitle": "Tres passos i llest.",
+      "signIn": {
+        "title": "Inicia la sessió",
+        "description": "Utilitza el teu compte de Google."
+      },
+      "addFlight": {
+        "title": "Afegeix un vol",
+        "description": "Tria el tipus, la data i els minuts."
+      },
+      "watch": {
+        "title": "Mira com creix",
+        "description": "S'actualitzen els teus totals i el registre de vols."
+      }
+    },
+    "preview": {
+      "dashboard": "Tauler",
+      "total": "Total",
+      "individual": "Individual",
+      "shared": "Grup",
+      "entryIndividual": "Individual · 2 nov.",
+      "entryShared": "Grup · 28 oct."
+    }
+  },
+  "common": {
+    "cancel": "Cancel·la",
+    "tryAgain": "Torna-ho a provar",
+    "edit": "Edita",
+    "delete": "Elimina"
+  },
+  "entries": {
+    "deleted": "Entrada eliminada",
+    "undo": "Desfés",
+    "flightCount_one": "{{count}} vol",
+    "flightCount_other": "{{count}} vols",
+    "sort": {
+      "label": "Ordena les entrades",
+      "newest": "Més recents primer",
+      "oldest": "Més antigues primer",
+      "longest": "Més llargues primer"
+    },
+    "filters": {
+      "byType": "Filtra per tipus",
+      "all": "Tots",
+      "unpaidOnly": "Només sense pagar",
+      "byDate": "Filtra per data",
+      "searchNotes": "Cerca notes",
+      "clear": "Treu els filtres"
+    },
+    "type": {
+      "individual": "Individual",
+      "shared": "Grup",
+      "sharedShort": "grup",
+      "sessionType": "Tipus de sessió: {{type}}"
+    },
+    "payment": {
+      "paid": "Pagat",
+      "bonus": "Sessió gratuïta",
+      "partial": "Pagat en part",
+      "unpaid": "Sense pagar",
+      "uncovered": "{{time}} sense cobrir"
+    },
+    "card": {
+      "edit": "Edita el vol del {{date}}",
+      "delete": "Elimina el vol del {{date}}"
+    },
+    "state": {
+      "empty": {
+        "title": "Encara no hi ha vols registrats.",
+        "text": "Registra la teva primera sessió i els teus totals començaran a omplir-se.",
+        "action": "Registra el teu primer vol"
+      },
+      "noMatch": {
+        "title": "No s'han trobat vols",
+        "text": "Res coincideix amb els filtres actuals.",
+        "action": "Mostra tots els vols"
+      },
+      "error": {
+        "title": "Error en carregar les entrades",
+        "text": "Comprova la connexió i torna-ho a provar.",
+        "action": "Torna-ho a provar"
+      }
+    },
+    "form": {
+      "createTitle": "Crea una entrada",
+      "editTitle": "Edita l'entrada",
+      "create": "Crea",
+      "save": "Desa",
+      "type": "Tipus",
+      "lastUsed": "darrer utilitzat",
+      "date": "Data",
+      "today": "Avui",
+      "yesterday": "Ahir",
+      "minutes": "Minuts",
+      "minutesHint": "tria una durada habitual o escriu la teva",
+      "price": "Preu",
+      "optional": "opcional",
+      "priceHelp": "S'utilitza per calcular el que deus quan un pack no cobreix aquest vol.",
+      "note": "Nota",
+      "errors": {
+        "typeRequired": "El tipus és obligatori",
+        "dateRequired": "La data és obligatòria",
+        "minutesRequired": "Els minuts són obligatoris",
+        "minutesMin": "Els minuts han de ser més grans que 0",
+        "minutesMax": "Els minuts no poden superar {{max}}",
+        "noteMax": "La nota no pot superar els 300 caràcters",
+        "priceNegative": "El preu no pot ser negatiu"
+      }
+    },
+    "import": {
+      "title": "Importa vols",
+      "submit": "Importa",
+      "submitCount_one": "Importa {{count}} vol",
+      "submitCount_other": "Importa {{count}} vols",
+      "defaultTypeLabel": "Les files sense tipus s'importen com a",
+      "defaultType": "Tipus per defecte",
+      "flights_one": "{{count}} vol",
+      "flights_other": "{{count}} vols",
+      "toImport": "per importar",
+      "duplicatesSkipped_one": "{{count}} vol ja és al teu registre i s'omet",
+      "duplicatesSkipped_other": "{{count}} vols ja són al teu registre i s'ometen",
+      "errorRowsSkipped_one": "{{count}} fila amb errors, omesa",
+      "errorRowsSkipped_other": "{{count}} files amb errors, omeses",
+      "errorsLabel": "Files amb errors",
+      "errorLine": "Línia {{line}}: {{message}}",
+      "more": "…i {{count}} més",
+      "nothingNew": "No hi ha res de nou per importar."
+    },
+    "title": "Registre de vols"
+  },
+  "sync": {
+    "flightsAdded_one": "{{count}} vol afegit",
+    "flightsAdded_other": "{{count}} vols afegits",
+    "toConfirm_one": "{{count}} per confirmar",
+    "toConfirm_other": "{{count}} per confirmar",
+    "daysUnread_one": "No s'ha pogut llegir {{count}} dia",
+    "daysUnread_other": "No s'han pogut llegir {{count}} dies",
+    "upToDate": "Tot està al dia",
+    "block": "El túnel no accepta sol·licituds ara mateix. La sincronització està en pausa fins a les {{time}}.",
+    "scanPause": "Els escaneigs necessiten una pausa entre ells. El següent pot començar a les {{time}}.",
+    "dayCount_one": "{{count}} dia",
+    "dayCount_other": "{{count}} dies",
+    "minuteCount_one": "{{count}} minut",
+    "minuteCount_other": "{{count}} minuts",
+    "estimate": "Llegirà {{days}} de l'horari del túnel, del {{from}} al {{to}}, en uns {{minutes}}. Els dies ja llegits abans no es tornen a consultar. Executa-ho de nou per continuar amb el període següent.",
+    "history": {
+      "scanning": "Escanejant l'horari… {{done}} de {{chunks}}",
+      "alreadyLogged_one": "{{count}} ja és al teu registre",
+      "alreadyLogged_other": "{{count}} ja són al teu registre",
+      "daysUnreadRetry_one": "No s'ha pogut llegir {{count}} dia, torna a escanejar per reintentar-ho",
+      "daysUnreadRetry_other": "No s'han pogut llegir {{count}} dies, torna a escanejar per reintentar-ho",
+      "nothingNew": "no s'ha trobat res de nou",
+      "stopped": "Escaneig aturat a {{done}} de {{chunks}}: {{summary}}",
+      "unreachable": "El túnel ha deixat de respondre, escaneig en pausa a {{done}} de {{chunks}}: {{summary}}",
+      "limit": "Escaneig en pausa a {{done}} de {{chunks}} perquè s'ha assolit el límit horari de sol·licituds al túnel. Torna-ho a executar més tard: {{summary}}",
+      "finished": "Escaneig acabat: {{summary}}"
+    },
+    "weekdays": {
+      "0": "Diumenge",
+      "1": "Dilluns",
+      "2": "Dimarts",
+      "3": "Dimecres",
+      "4": "Dijous",
+      "5": "Divendres",
+      "6": "Dissabte"
+    },
+    "weekdaysPlural": {
+      "0": "els diumenges",
+      "1": "els dilluns",
+      "2": "els dimarts",
+      "3": "els dimecres",
+      "4": "els dijous",
+      "5": "els divendres",
+      "6": "els dissabtes"
+    },
+    "schedule": {
+      "everyDay": "Es llegeix cada dia.",
+      "only": "Només es llegeixen {{days}}.",
+      "and": "i",
+      "auto": "{{days}} També se sincronitza sol cada matí.",
+      "manual": "{{days}} Res se sincronitza sol: prem Sincronitza ara després de volar."
+    },
+    "reasons": {
+      "UNVERIFIED": "Trobat amb un cognom o àlies que has afegit",
+      "OTHER_USER": "Un altre compte té el mateix nom",
+      "DUPLICATE_NAME": "El teu nom apareix dues vegades en aquest torn",
+      "FIRST_NAME": "Trobat només amb el teu nom",
+      "SHARED": "Sessió compartida"
+    },
+    "startFailed": "No s'ha pogut iniciar l'escaneig. Torna-ho a provar d'aquí a un moment.",
+    "stopFailed": "No s'ha pogut aturar l'escaneig. Torna-ho a provar d'aquí a un moment."
+  },
+  "pending": {
+    "title": "Vols per confirmar",
+    "myName": "El meu nom",
+    "stopScan": "Atura l'escaneig",
+    "scanHistory": "Escaneja l'historial",
+    "syncing": "Sincronitzant…",
+    "syncNow": "Sincronitza ara",
+    "chooseNameHint": "Tria el nom amb què apareixes a l'horari del túnel per començar a importar els teus vols.",
+    "chooseMyName": "Tria el meu nom",
+    "none": "No tens cap vol pendent.",
+    "iFlewLabel": "Vaig volar {{label}}",
+    "iFlewIt": "Vaig volar",
+    "dismissLabel": "Descarta {{label}}",
+    "dismiss": "Descarta",
+    "historyComplete": "L'historial del teu horari està escanejat del tot.",
+    "error": "Alguna cosa ha anat malament. Torna-ho a provar d'aquí a un moment.",
+    "scanTitle": "Vols escanejar l'historial de l'horari?",
+    "startScan": "Inicia l'escaneig"
+  },
+  "syncSettings": {
+    "saved": "Desat",
+    "savedHint": "S'utilitzarà la propera vegada que se sincronitzi l'horari.",
+    "saveFailed": "No s'ha pogut desar",
+    "lockedHint": "Ve del teu compte",
+    "intro": "Els teus vols es troben pel teu nom a l'horari del túnel. El teu nom ve del teu compte, així que només pots trobar els teus propis vols.",
+    "firstName": "Nom",
+    "lastName": "Cognom(s)",
+    "lastNamePlaceholder": "Com a l'horari",
+    "lettersOnly": "Utilitza només lletres",
+    "noSurname": "El teu compte no té cognom. Els vols trobats amb ell sempre et pregunten abans.",
+    "aliases": "Àlies",
+    "removeAlias": "Treu l'àlies {{alias}}",
+    "aliasPlaceholder": "Un sobrenom a l'horari",
+    "add": "Afegeix",
+    "aliasHint": "Per si el túnel t'escriu amb un sobrenom. Els vols trobats amb ell sempre et pregunten abans.",
+    "days": "Dies que vols",
+    "pickDay": "Tria almenys un dia",
+    "daysHint": "Només es llegeixen del túnel aquests dies. Cada dia extra suposa més sol·licituds al sistema del centre.",
+    "lookFor": "Cerca",
+    "nothingToLookFor": "El nom del teu compte no té lletres utilitzables, així que no hi ha res a cercar.",
+    "untick": "Desmarca-ho tot per pausar la sincronització.",
+    "trustFirstName": "Importa els vols que només mostren el meu nom",
+    "trustHint": "Desactivat per defecte: altres persones poden compartir el teu nom, així que aquests vols et pregunten abans.",
+    "alias": {
+      "length": "Utilitza entre 2 i 40 caràcters",
+      "characters": "Utilitza lletres, números, espais, punts o guions",
+      "duplicate": "Ja afegit"
+    },
+    "name": {
+      "alias": "Àlies · sempre pregunta abans",
+      "profile": "Del cognom que has afegit · sempre pregunta abans",
+      "full": "Nom complet",
+      "first": "Només el nom"
+    }
+  },
+  "purchases": {
+    "title": "Compres",
+    "new": "Nova compra",
+    "loading": "Carregant compres…",
+    "unavailable": "Les compres no estan disponibles ara mateix.",
+    "empty": "Encara no hi ha compres. Afegeix un pack o un bo i els teus vols sense pagar es cobriran automàticament.",
+    "saved": "Compra desada",
+    "savedHint": "Els vols que no estaven pagats tornen a quedar coberts.",
+    "saveFailed": "No s'ha pogut desar la compra",
+    "deleteFailed": "No s'ha pogut eliminar la compra",
+    "deleteTitle": "Vols eliminar la compra?",
+    "deleteDescription": "Els vols que cobria tornen a quedar sense pagar, tret que una altra compra els cobreixi.",
+    "hoursInPack": "Hores del pack",
+    "sessionsInBundle": "Sessions del bo",
+    "perHour": "{{price}} per hora",
+    "perSession": "{{price}} per sessió",
+    "priceUnknown": "Preu desconegut",
+    "card": {
+      "pack": "Pack individual",
+      "bundle": "Bo de grup",
+      "pay": ", pagues {{count}}",
+      "used": "Utilitzat",
+      "usage": "{{used}} de {{total}} utilitzats"
+    },
+    "form": {
+      "editTitle": "Edita la compra",
+      "required": "Aquest camp és obligatori",
+      "positive": "Ha de ser més gran que 0",
+      "sessionsYouPay": "Sessions que pagues",
+      "allOfThem": "Totes",
+      "paidRange": "Entre 1 i les sessions del bo",
+      "totalPrice": "Preu total",
+      "priceEach": "Preu per unitat",
+      "noPrice": "Sense preu encara",
+      "pricePerHour": "Preu per hora",
+      "pricePerSession": "Preu per sessió",
+      "previewTotal": "Total {{total}}.",
+      "autoCover": "En desar, els vols que encara no estaven pagats es cobreixen automàticament, començant pels més antics."
+    }
+  },
+  "payments": {
+    "title": "Pagaments",
+    "sessions_one": "{{count}} sessió",
+    "sessions_other": "{{count}} sessions",
+    "allPaid": "Tot pagat",
+    "unpaidUnknown": "{{units}} sense pagar · preu desconegut",
+    "owe": "Deus {{amount}}",
+    "nothing": "Res",
+    "pending": "Pendent",
+    "type": {
+      "INDIVIDUAL": "Individual",
+      "SHARED": "Grup"
+    },
+    "unavailable": "L'estat dels pagaments no està disponible ara mateix. Els teus vols no es veuen afectats.",
+    "coveredAria": "{{percent}}% dels vols {{type}} coberts",
+    "coveredOf": "{{covered}} de {{flown}} coberts",
+    "coveredOfFlown": "coberts de {{flown}} volats",
+    "showUnpaid": "Mostra els sense pagar",
+    "showUnpaidFlights": "Mostra els vols sense pagar",
+    "stats": {
+      "paid": "Pagat",
+      "leftInPacks": "Restant en packs",
+      "stillToPay": "Pendent de pagament"
+    }
+  },
+  "reports": {
+    "cards": {
+      "total": {
+        "label": "Total",
+        "description": "Temps total acumulat al túnel de vent."
+      },
+      "individual": {
+        "label": "Individual",
+        "description": "Vols fets amb un instructor."
+      },
+      "shared": {
+        "label": "Grup",
+        "description": "Vols fets amb altres paracaigudistes."
+      }
+    },
+    "error": "Error en carregar els informes. Torna-ho a provar més tard.",
+    "trend": "+{{duration}} aquest mes",
+    "noFlightsThisMonth": "Cap vol aquest mes"
+  },
+  "chart": {
+    "title": "Hores per mes",
+    "legend": "Llegenda",
+    "empty": "Cap vol en els darrers 12 mesos.",
+    "columns": "Hores per mes, per mes",
+    "pointAria": "{{month}}: {{total}} (individual {{individual}}, grup {{shared}})",
+    "total": "Total {{time}}",
+    "individual": "Individual {{time}}",
+    "shared": "Grup {{time}}"
+  },
+  "heatmap": {
+    "weekdays": {
+      "mon": "Dl",
+      "wed": "Dc",
+      "fri": "Dv"
+    },
+    "summary_one": "{{count}} vol en l'últim any",
+    "summary_other": "{{count}} vols en l'últim any",
+    "viewLog": "Veure el registre complet",
+    "activity": "Activitat: {{summary}}",
+    "onDay": "{{time}} el {{date}}",
+    "openInLog": "{{time}} el {{date}}, obre al registre de vols",
+    "noFlightsOn": "Cap vol el {{date}}",
+    "less": "Menys",
+    "more": "Més"
+  },
+  "csv": {
+    "empty": "El fitxer és buit.",
+    "noHeader": "No s'ha trobat la fila de capçalera. El fitxer necessita una fila amb almenys una columna de data i una de minuts (date, minutes, type, note).",
+    "tooManyRows": "El fitxer té més de {{max}} files. Divideix-lo i importa'l per parts.",
+    "table": " (taula {{n}})",
+    "missingDate": "falta la data",
+    "noYear": "la data \"{{value}}\" no té any",
+    "invalidDate": "data no vàlida \"{{value}}\"",
+    "missingMinutes": "falten els minuts",
+    "minutesRange": "els minuts \"{{value}}\" han de ser un nombre enter d'1 a {{max}}",
+    "unknownType": "tipus desconegut \"{{value}}\"",
+    "noteLong": "la nota supera els {{max}} caràcters",
+    "readFailed": "No s'ha pogut llegir el fitxer",
+    "importDone": "Importació completada",
+    "importDoneCount_one": "S'ha afegit {{count}} vol al teu registre.",
+    "importDoneCount_other": "S'han afegit {{count}} vols al teu registre.",
+    "importFailed": "Error en importar",
+    "importFailedHint": "{{reason}}Pot ser que s'hagin desat alguns vols. Torna a importar el fitxer: els vols que ja són al teu registre s'ometen.",
+    "fileLabel": "Fitxer CSV per importar"
+  },
+  "data": {
+    "title": "Importa i exporta",
+    "lead": "Porta els teus vols des d'un full de càlcul, o endu-te'ls a un.",
+    "step1": {
+      "title": "Descarrega la plantilla",
+      "text": "Un CSV amb la fila de capçalera i dos vols d'exemple. Obre'l a Excel, Numbers o Google Sheets.",
+      "button": "Descarrega la plantilla"
+    },
+    "step2": {
+      "title": "Omple els teus vols",
+      "text": "Una fila per vol. Deixa la primera fila tal com és i esborra els dos exemples.",
+      "caption": "Columnes de la plantilla amb un exemple"
+    },
+    "required": "Obligatori",
+    "optional": "Opcional",
+    "exampleNote": "Primera sessió",
+    "rules": {
+      "date": "<strong>date</strong>: <code>2026-03-09</code>, o amb el dia primer com <code>09/03/26</code>. Una data sense any s'omet.",
+      "type": "<strong>type</strong>: <code>INDIVIDUAL</code> (individual) o <code>SHARED</code> (grup). Si és buit, en tries un per a aquestes files.",
+      "minutes": "<strong>minutes</strong>: temps de vol en minuts, fins a 1440."
+    },
+    "step3": {
+      "title": "Puja'l i revisa la vista prèvia",
+      "text": "Abans de desar res veus quants vols s'afegiran i quines files s'ometen. Els vols que ja són al teu registre s'ometen, així que pujar el mateix fitxer dues vegades és segur.",
+      "button": "Tria un fitxer CSV"
+    },
+    "export": {
+      "title": "Exporta",
+      "text": "Tot el teu registre en un CSV, amb el mateix format que la plantilla.",
+      "button": "Exporta CSV"
+    }
   }
 }

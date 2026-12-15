@@ -7,5 +7,479 @@
       "ca": "Català",
       "fr": "Français"
     }
+  },
+  "layout": {
+    "brand": "Wind Tunnel Logbook",
+    "newEntry": "Nueva entrada",
+    "createNewEntry": "Crear nueva entrada"
+  },
+  "nav": {
+    "summary": "Resumen",
+    "flightLog": "Registro de vuelos",
+    "statistics": "Estadísticas",
+    "payments": "Pagos",
+    "sections": "Secciones del panel"
+  },
+  "userMenu": {
+    "label": "Menú de usuario",
+    "signedInAs": "Sesión iniciada como",
+    "importExport": "Importar / exportar",
+    "scheduleSync": "Programar sincronización",
+    "darkTheme": "Tema oscuro",
+    "lightTheme": "Tema claro",
+    "logout": "Cerrar sesión",
+    "toggleColorMode": "Cambiar el modo de color"
+  },
+  "auth": {
+    "continueWithGoogle": "Continuar con Google",
+    "or": "o",
+    "invalidLink": "Ese enlace de acceso no es válido, ha caducado o ya se ha usado.",
+    "invalidLinkRequestNew": "Ese enlace de acceso no es válido, ha caducado o ya se ha usado. Solicita uno nuevo abajo.",
+    "requestNewLink": "Solicitar un enlace nuevo",
+    "readyToLogIn": "¿Listo para entrar?",
+    "confirmLogIn": "Confirma para terminar de iniciar sesión en Wind Tunnel Logbook.",
+    "continueToLogIn": "Continuar para iniciar sesión"
+  },
+  "magicLink": {
+    "checkInbox": "Revisa tu bandeja de entrada",
+    "sentTo": "Si {{email}} es válido, hemos enviado un enlace de acceso. Caduca en 15 minutos y solo funciona una vez.",
+    "useAnotherEmail": "Usar otro correo",
+    "email": "Correo electrónico",
+    "emailRequired": "El correo electrónico es obligatorio",
+    "emailInvalid": "Introduce un correo electrónico válido",
+    "emailMeLink": "Envíame un enlace",
+    "sendFailed": "No se pudo enviar el enlace. Inténtalo de nuevo en unos minutos."
+  },
+  "home": {
+    "eyebrow": "Hecho para paracaidistas",
+    "headline": "Cada minuto en el túnel, <em>registrado.</em>",
+    "lead": "Registra tu tiempo de vuelo en el túnel de viento, añade sesiones individuales y compartidas y consulta tu progreso.",
+    "fine": "Uso gratuito. Inicia sesión con Google o con un enlace por correo, sin contraseña que recordar.",
+    "goToDashboard": "Ir al panel",
+    "features": {
+      "title": "Todo lo que necesitas para controlar tu tiempo",
+      "subtitle": "Añade un vuelo en segundos y comprueba cuánto tiempo llevas en el túnel.",
+      "log": {
+        "title": "Registra sesiones",
+        "description": "Anota vuelos individuales o en grupo con la fecha, los minutos volados y una nota opcional."
+      },
+      "totals": {
+        "title": "Consulta tus totales",
+        "description": "Tiempo total, individual y en grupo, siempre al día a medida que añades entradas."
+      },
+      "fix": {
+        "title": "Corrige errores cuando quieras",
+        "description": "Edita o elimina cualquier entrada pasada y tus totales se actualizan al instante."
+      }
+    },
+    "steps": {
+      "title": "Cómo funciona",
+      "subtitle": "Tres pasos y listo.",
+      "signIn": {
+        "title": "Inicia sesión",
+        "description": "Usa tu cuenta de Google."
+      },
+      "addFlight": {
+        "title": "Añade un vuelo",
+        "description": "Elige el tipo, la fecha y los minutos."
+      },
+      "watch": {
+        "title": "Míralo crecer",
+        "description": "Se actualizan tus totales y tu registro de vuelos."
+      }
+    },
+    "preview": {
+      "dashboard": "Panel",
+      "total": "Total",
+      "individual": "Individual",
+      "shared": "Grupo",
+      "entryIndividual": "Individual · 2 nov",
+      "entryShared": "Grupo · 28 oct"
+    }
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "tryAgain": "Reintentar",
+    "edit": "Editar",
+    "delete": "Eliminar"
+  },
+  "entries": {
+    "deleted": "Entrada eliminada",
+    "undo": "Deshacer",
+    "flightCount_one": "{{count}} vuelo",
+    "flightCount_other": "{{count}} vuelos",
+    "sort": {
+      "label": "Ordenar entradas",
+      "newest": "Más recientes primero",
+      "oldest": "Más antiguas primero",
+      "longest": "Más largas primero"
+    },
+    "filters": {
+      "byType": "Filtrar por tipo",
+      "all": "Todos",
+      "unpaidOnly": "Solo sin pagar",
+      "byDate": "Filtrar por fecha",
+      "searchNotes": "Buscar notas",
+      "clear": "Quitar filtros"
+    },
+    "type": {
+      "individual": "Individual",
+      "shared": "Grupo",
+      "sharedShort": "grupo",
+      "sessionType": "Tipo de sesión: {{type}}"
+    },
+    "payment": {
+      "paid": "Pagado",
+      "bonus": "Sesión gratuita",
+      "partial": "Pagado en parte",
+      "unpaid": "Sin pagar",
+      "uncovered": "{{time}} sin cubrir"
+    },
+    "card": {
+      "edit": "Editar el vuelo del {{date}}",
+      "delete": "Eliminar el vuelo del {{date}}"
+    },
+    "state": {
+      "empty": {
+        "title": "Aún no hay vuelos registrados.",
+        "text": "Registra tu primera sesión y tus totales empezarán a rellenarse.",
+        "action": "Registra tu primer vuelo"
+      },
+      "noMatch": {
+        "title": "No se encontraron vuelos",
+        "text": "Nada coincide con los filtros actuales.",
+        "action": "Mostrar todos los vuelos"
+      },
+      "error": {
+        "title": "Error al cargar las entradas",
+        "text": "Comprueba tu conexión e inténtalo de nuevo.",
+        "action": "Reintentar"
+      }
+    },
+    "form": {
+      "createTitle": "Crear entrada",
+      "editTitle": "Editar entrada",
+      "create": "Crear",
+      "save": "Guardar",
+      "type": "Tipo",
+      "lastUsed": "último usado",
+      "date": "Fecha",
+      "today": "Hoy",
+      "yesterday": "Ayer",
+      "minutes": "Minutos",
+      "minutesHint": "elige una duración habitual o escribe la tuya",
+      "price": "Precio",
+      "optional": "opcional",
+      "priceHelp": "Se usa para calcular lo que debes cuando un pack no cubre este vuelo.",
+      "note": "Nota",
+      "errors": {
+        "typeRequired": "El tipo es obligatorio",
+        "dateRequired": "La fecha es obligatoria",
+        "minutesRequired": "Los minutos son obligatorios",
+        "minutesMin": "Los minutos deben ser mayores que 0",
+        "minutesMax": "Los minutos no pueden superar {{max}}",
+        "noteMax": "La nota no puede superar los 300 caracteres",
+        "priceNegative": "El precio no puede ser negativo"
+      }
+    },
+    "import": {
+      "title": "Importar vuelos",
+      "submit": "Importar",
+      "submitCount_one": "Importar {{count}} vuelo",
+      "submitCount_other": "Importar {{count}} vuelos",
+      "defaultTypeLabel": "Las filas sin tipo se importan como",
+      "defaultType": "Tipo por defecto",
+      "flights_one": "{{count}} vuelo",
+      "flights_other": "{{count}} vuelos",
+      "toImport": "para importar",
+      "duplicatesSkipped_one": "{{count}} vuelo ya está en tu registro y se omite",
+      "duplicatesSkipped_other": "{{count}} vuelos ya están en tu registro y se omiten",
+      "errorRowsSkipped_one": "{{count}} fila con errores, omitida",
+      "errorRowsSkipped_other": "{{count}} filas con errores, omitidas",
+      "errorsLabel": "Filas con errores",
+      "errorLine": "Línea {{line}}: {{message}}",
+      "more": "…y {{count}} más",
+      "nothingNew": "No hay nada nuevo que importar."
+    },
+    "title": "Registro de vuelos"
+  },
+  "sync": {
+    "flightsAdded_one": "{{count}} vuelo añadido",
+    "flightsAdded_other": "{{count}} vuelos añadidos",
+    "toConfirm_one": "{{count}} por confirmar",
+    "toConfirm_other": "{{count}} por confirmar",
+    "daysUnread_one": "No se pudo leer {{count}} día",
+    "daysUnread_other": "No se pudieron leer {{count}} días",
+    "upToDate": "Todo está al día",
+    "block": "El túnel no acepta solicitudes ahora mismo. La sincronización está en pausa hasta las {{time}}.",
+    "scanPause": "Los escaneos necesitan una pausa entre ellos. El siguiente puede empezar a las {{time}}.",
+    "dayCount_one": "{{count}} día",
+    "dayCount_other": "{{count}} días",
+    "minuteCount_one": "{{count}} minuto",
+    "minuteCount_other": "{{count}} minutos",
+    "estimate": "Leerá {{days}} del horario del túnel, del {{from}} al {{to}}, en unos {{minutes}}. Los días ya leídos antes no se vuelven a consultar. Ejecútalo de nuevo para continuar con el siguiente periodo.",
+    "history": {
+      "scanning": "Escaneando el horario… {{done}} de {{chunks}}",
+      "alreadyLogged_one": "{{count}} ya está en tu registro",
+      "alreadyLogged_other": "{{count}} ya están en tu registro",
+      "daysUnreadRetry_one": "No se pudo leer {{count}} día, vuelve a escanear para reintentarlo",
+      "daysUnreadRetry_other": "No se pudieron leer {{count}} días, vuelve a escanear para reintentarlo",
+      "nothingNew": "no se encontró nada nuevo",
+      "stopped": "Escaneo detenido en {{done}} de {{chunks}}: {{summary}}",
+      "unreachable": "El túnel dejó de responder, escaneo en pausa en {{done}} de {{chunks}}: {{summary}}",
+      "limit": "Escaneo en pausa en {{done}} de {{chunks}} porque se alcanzó el límite horario de solicitudes al túnel. Vuelve a ejecutarlo más tarde: {{summary}}",
+      "finished": "Escaneo terminado: {{summary}}"
+    },
+    "weekdays": {
+      "0": "Domingo",
+      "1": "Lunes",
+      "2": "Martes",
+      "3": "Miércoles",
+      "4": "Jueves",
+      "5": "Viernes",
+      "6": "Sábado"
+    },
+    "weekdaysPlural": {
+      "0": "los domingos",
+      "1": "los lunes",
+      "2": "los martes",
+      "3": "los miércoles",
+      "4": "los jueves",
+      "5": "los viernes",
+      "6": "los sábados"
+    },
+    "schedule": {
+      "everyDay": "Se lee todos los días.",
+      "only": "Solo se leen {{days}}.",
+      "and": "y",
+      "auto": "{{days}} También se sincroniza solo cada mañana.",
+      "manual": "{{days}} Nada se sincroniza solo: pulsa Sincronizar ahora después de volar."
+    },
+    "reasons": {
+      "UNVERIFIED": "Encontrado con un apellido o alias que añadiste",
+      "OTHER_USER": "Otra cuenta tiene el mismo nombre",
+      "DUPLICATE_NAME": "Tu nombre aparece dos veces en este turno",
+      "FIRST_NAME": "Encontrado solo con tu nombre de pila",
+      "SHARED": "Sesión compartida"
+    },
+    "startFailed": "No se pudo iniciar el escaneo. Inténtalo de nuevo en un momento.",
+    "stopFailed": "No se pudo detener el escaneo. Inténtalo de nuevo en un momento."
+  },
+  "pending": {
+    "title": "Vuelos por confirmar",
+    "myName": "Mi nombre",
+    "stopScan": "Detener escaneo",
+    "scanHistory": "Escanear historial",
+    "syncing": "Sincronizando…",
+    "syncNow": "Sincronizar ahora",
+    "chooseNameHint": "Elige el nombre con el que apareces en el horario del túnel para empezar a importar tus vuelos.",
+    "chooseMyName": "Elegir mi nombre",
+    "none": "No tienes vuelos pendientes.",
+    "iFlewLabel": "Volé {{label}}",
+    "iFlewIt": "Lo volé",
+    "dismissLabel": "Descartar {{label}}",
+    "dismiss": "Descartar",
+    "historyComplete": "El historial de tu horario está escaneado por completo.",
+    "error": "Algo salió mal. Inténtalo de nuevo en un momento.",
+    "scanTitle": "¿Escanear el historial del horario?",
+    "startScan": "Iniciar escaneo"
+  },
+  "syncSettings": {
+    "saved": "Guardado",
+    "savedHint": "Se usará la próxima vez que se sincronice el horario.",
+    "saveFailed": "No se pudo guardar",
+    "lockedHint": "Viene de tu cuenta",
+    "intro": "Tus vuelos se encuentran por tu nombre en el horario del túnel. Tu nombre viene de tu cuenta, así que solo puedes encontrar tus propios vuelos.",
+    "firstName": "Nombre",
+    "lastName": "Apellido(s)",
+    "lastNamePlaceholder": "Como en el horario",
+    "lettersOnly": "Usa solo letras",
+    "noSurname": "Tu cuenta no tiene apellido. Los vuelos encontrados con él siempre te preguntan antes.",
+    "aliases": "Alias",
+    "removeAlias": "Quitar el alias {{alias}}",
+    "aliasPlaceholder": "Un apodo en el horario",
+    "add": "Añadir",
+    "aliasHint": "Por si el túnel te escribe con un apodo. Los vuelos encontrados con él siempre te preguntan antes.",
+    "days": "Días que vuelas",
+    "pickDay": "Elige al menos un día",
+    "daysHint": "Solo se leen del túnel estos días. Cada día extra supone más solicitudes al sistema del centro.",
+    "lookFor": "Buscar",
+    "nothingToLookFor": "El nombre de tu cuenta no tiene letras utilizables, así que no hay nada que buscar.",
+    "untick": "Desmarca todo para pausar la sincronización.",
+    "trustFirstName": "Importar vuelos que solo muestran mi nombre de pila",
+    "trustHint": "Desactivado por defecto: otras personas pueden compartir tu nombre de pila, así que esos vuelos te preguntan antes.",
+    "alias": {
+      "length": "Usa de 2 a 40 caracteres",
+      "characters": "Usa letras, números, espacios, puntos o guiones",
+      "duplicate": "Ya añadido"
+    },
+    "name": {
+      "alias": "Alias · siempre pregunta antes",
+      "profile": "Del apellido que añadiste · siempre pregunta antes",
+      "full": "Nombre completo",
+      "first": "Solo el nombre de pila"
+    }
+  },
+  "purchases": {
+    "title": "Compras",
+    "new": "Nueva compra",
+    "loading": "Cargando compras…",
+    "unavailable": "Las compras no están disponibles ahora mismo.",
+    "empty": "Aún no hay compras. Añade un pack o un bono y tus vuelos sin pagar se cubrirán automáticamente.",
+    "saved": "Compra guardada",
+    "savedHint": "Los vuelos que no estaban pagados vuelven a quedar cubiertos.",
+    "saveFailed": "No se pudo guardar la compra",
+    "deleteFailed": "No se pudo eliminar la compra",
+    "deleteTitle": "¿Eliminar la compra?",
+    "deleteDescription": "Los vuelos que cubría vuelven a quedar sin pagar, salvo que otra compra los cubra.",
+    "hoursInPack": "Horas del pack",
+    "sessionsInBundle": "Sesiones del bono",
+    "perHour": "{{price}} por hora",
+    "perSession": "{{price}} por sesión",
+    "priceUnknown": "Precio desconocido",
+    "card": {
+      "pack": "Pack individual",
+      "bundle": "Bono de grupo",
+      "pay": ", pagas {{count}}",
+      "used": "Usado",
+      "usage": "{{used}} de {{total}} usados"
+    },
+    "form": {
+      "editTitle": "Editar compra",
+      "required": "Este campo es obligatorio",
+      "positive": "Debe ser mayor que 0",
+      "sessionsYouPay": "Sesiones que pagas",
+      "allOfThem": "Todas",
+      "paidRange": "Entre 1 y las sesiones del bono",
+      "totalPrice": "Precio total",
+      "priceEach": "Precio por unidad",
+      "noPrice": "Sin precio aún",
+      "pricePerHour": "Precio por hora",
+      "pricePerSession": "Precio por sesión",
+      "previewTotal": "Total {{total}}.",
+      "autoCover": "Al guardar, los vuelos que aún no estaban pagados se cubren automáticamente, empezando por los más antiguos."
+    }
+  },
+  "payments": {
+    "title": "Pagos",
+    "sessions_one": "{{count}} sesión",
+    "sessions_other": "{{count}} sesiones",
+    "allPaid": "Todo pagado",
+    "unpaidUnknown": "{{units}} sin pagar · precio desconocido",
+    "owe": "Debes {{amount}}",
+    "nothing": "Nada",
+    "pending": "Pendiente",
+    "type": {
+      "INDIVIDUAL": "Individual",
+      "SHARED": "Grupo"
+    },
+    "unavailable": "El estado de los pagos no está disponible ahora mismo. Tus vuelos no se ven afectados.",
+    "coveredAria": "{{percent}}% de los vuelos {{type}} cubiertos",
+    "coveredOf": "{{covered}} de {{flown}} cubiertos",
+    "coveredOfFlown": "cubiertos de {{flown}} volados",
+    "showUnpaid": "Ver sin pagar",
+    "showUnpaidFlights": "Ver vuelos sin pagar",
+    "stats": {
+      "paid": "Pagado",
+      "leftInPacks": "Restante en packs",
+      "stillToPay": "Pendiente de pago"
+    }
+  },
+  "reports": {
+    "cards": {
+      "total": {
+        "label": "Total",
+        "description": "Tiempo total acumulado en el túnel de viento."
+      },
+      "individual": {
+        "label": "Individual",
+        "description": "Vuelos realizados con un instructor."
+      },
+      "shared": {
+        "label": "Grupo",
+        "description": "Vuelos realizados con otros paracaidistas."
+      }
+    },
+    "error": "Error al cargar los reportes. Inténtalo de nuevo más tarde.",
+    "trend": "+{{duration}} este mes",
+    "noFlightsThisMonth": "Sin vuelos este mes"
+  },
+  "chart": {
+    "title": "Horas por mes",
+    "legend": "Leyenda",
+    "empty": "Sin vuelos en los últimos 12 meses.",
+    "columns": "Horas por mes, por mes",
+    "pointAria": "{{month}}: {{total}} (individual {{individual}}, grupo {{shared}})",
+    "total": "Total {{time}}",
+    "individual": "Individual {{time}}",
+    "shared": "Grupo {{time}}"
+  },
+  "heatmap": {
+    "weekdays": {
+      "mon": "Lun",
+      "wed": "Mié",
+      "fri": "Vie"
+    },
+    "summary_one": "{{count}} vuelo en el último año",
+    "summary_other": "{{count}} vuelos en el último año",
+    "viewLog": "Ver registro completo",
+    "activity": "Actividad: {{summary}}",
+    "onDay": "{{time}} el {{date}}",
+    "openInLog": "{{time}} el {{date}}, abrir en el registro de vuelos",
+    "noFlightsOn": "Sin vuelos el {{date}}",
+    "less": "Menos",
+    "more": "Más"
+  },
+  "csv": {
+    "empty": "El archivo está vacío.",
+    "noHeader": "No se encontró la fila de encabezado. El archivo necesita una fila con al menos una columna de fecha y otra de minutos (date, minutes, type, note).",
+    "tooManyRows": "El archivo tiene más de {{max}} filas. Divídelo e impórtalo por partes.",
+    "table": " (tabla {{n}})",
+    "missingDate": "falta la fecha",
+    "noYear": "la fecha \"{{value}}\" no tiene año",
+    "invalidDate": "fecha no válida \"{{value}}\"",
+    "missingMinutes": "faltan los minutos",
+    "minutesRange": "los minutos \"{{value}}\" deben ser un número entero de 1 a {{max}}",
+    "unknownType": "tipo desconocido \"{{value}}\"",
+    "noteLong": "la nota supera los {{max}} caracteres",
+    "readFailed": "No se pudo leer el archivo",
+    "importDone": "Importación completada",
+    "importDoneCount_one": "Se añadió {{count}} vuelo a tu registro.",
+    "importDoneCount_other": "Se añadieron {{count}} vuelos a tu registro.",
+    "importFailed": "Error al importar",
+    "importFailedHint": "{{reason}}Puede que se hayan guardado algunos vuelos. Vuelve a importar el archivo: los vuelos que ya están en tu registro se omiten.",
+    "fileLabel": "Archivo CSV para importar"
+  },
+  "data": {
+    "title": "Importar y exportar",
+    "lead": "Trae tus vuelos desde una hoja de cálculo, o llévalos a una.",
+    "step1": {
+      "title": "Descarga la plantilla",
+      "text": "Un CSV con la fila de encabezado y dos vuelos de ejemplo. Ábrelo en Excel, Numbers o Google Sheets.",
+      "button": "Descargar plantilla"
+    },
+    "step2": {
+      "title": "Rellena tus vuelos",
+      "text": "Una fila por vuelo. Deja la primera fila tal cual y borra los dos ejemplos.",
+      "caption": "Columnas de la plantilla con un ejemplo"
+    },
+    "required": "Obligatorio",
+    "optional": "Opcional",
+    "exampleNote": "Primera sesión",
+    "rules": {
+      "date": "<strong>date</strong>: <code>2026-03-09</code>, o con el día primero como <code>09/03/26</code>. Una fecha sin año se omite.",
+      "type": "<strong>type</strong>: <code>INDIVIDUAL</code> (individual) o <code>SHARED</code> (grupo). Si está vacío, eliges uno para esas filas.",
+      "minutes": "<strong>minutes</strong>: tiempo de vuelo en minutos, hasta 1440."
+    },
+    "step3": {
+      "title": "Súbelo y revisa la vista previa",
+      "text": "Antes de guardar nada ves cuántos vuelos se añadirán y qué filas se omiten. Los vuelos que ya están en tu registro se omiten, así que subir el mismo archivo dos veces es seguro.",
+      "button": "Elegir archivo CSV"
+    },
+    "export": {
+      "title": "Exportar",
+      "text": "Todo tu registro en un CSV, con el mismo formato que la plantilla.",
+      "button": "Exportar CSV"
+    }
   }
 }

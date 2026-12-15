@@ -7,5 +7,479 @@
       "ca": "Català",
       "fr": "Français"
     }
+  },
+  "layout": {
+    "brand": "Wind Tunnel Logbook",
+    "newEntry": "New entry",
+    "createNewEntry": "Create new entry"
+  },
+  "nav": {
+    "summary": "Summary",
+    "flightLog": "Flight log",
+    "statistics": "Statistics",
+    "payments": "Payments",
+    "sections": "Dashboard sections"
+  },
+  "userMenu": {
+    "label": "User menu",
+    "signedInAs": "Signed in as",
+    "importExport": "Import / export",
+    "scheduleSync": "Schedule sync",
+    "darkTheme": "Dark Theme",
+    "lightTheme": "Light Theme",
+    "logout": "Logout",
+    "toggleColorMode": "Toggle color mode"
+  },
+  "auth": {
+    "continueWithGoogle": "Continue with Google",
+    "or": "or",
+    "invalidLink": "That login link is invalid, expired or already used.",
+    "invalidLinkRequestNew": "That login link is invalid, expired or already used. Request a new one below.",
+    "requestNewLink": "Request a new link",
+    "readyToLogIn": "Ready to log in?",
+    "confirmLogIn": "Confirm to finish logging in to Wind Tunnel Logbook.",
+    "continueToLogIn": "Continue to log in"
+  },
+  "magicLink": {
+    "checkInbox": "Check your inbox",
+    "sentTo": "If {{email}} is valid, we sent a login link. It expires in 15 minutes and works once.",
+    "useAnotherEmail": "Use another email",
+    "email": "Email",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Enter a valid email",
+    "emailMeLink": "Email me a link",
+    "sendFailed": "Couldn't send the link. Please try again in a few minutes."
+  },
+  "home": {
+    "eyebrow": "Built for skydivers",
+    "headline": "Every minute in the tunnel, <em>logged.</em>",
+    "lead": "Track your wind tunnel flight time, add individual sessions, shared sessions and stay updated on your progress.",
+    "fine": "Free to use. Sign in with Google or an emailed link, no password to remember.",
+    "goToDashboard": "Go to dashboard",
+    "features": {
+      "title": "Everything you need to track your time",
+      "subtitle": "Add a flight in seconds and see exactly how much time you have in the tunnel.",
+      "log": {
+        "title": "Log sessions",
+        "description": "Record 1-on-1 or group flights with a date, the minutes flown and an optional note."
+      },
+      "totals": {
+        "title": "See your totals",
+        "description": "Total, 1-on-1 and group time, always up to date as you add entries."
+      },
+      "fix": {
+        "title": "Fix mistakes anytime",
+        "description": "Edit or delete any past entry, and your totals update right away."
+      }
+    },
+    "steps": {
+      "title": "How it works",
+      "subtitle": "Three steps, and you are set.",
+      "signIn": {
+        "title": "Sign in",
+        "description": "Use your Google account."
+      },
+      "addFlight": {
+        "title": "Add a flight",
+        "description": "Pick the type, date and minutes."
+      },
+      "watch": {
+        "title": "Watch it grow",
+        "description": "Your totals and flight log update."
+      }
+    },
+    "preview": {
+      "dashboard": "Dashboard",
+      "total": "Total",
+      "individual": "1-on-1",
+      "shared": "Group",
+      "entryIndividual": "1-on-1 · Nov 2",
+      "entryShared": "Group · Oct 28"
+    }
+  },
+  "common": {
+    "cancel": "Cancel",
+    "tryAgain": "Try again",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "entries": {
+    "deleted": "Entry deleted",
+    "undo": "Undo",
+    "flightCount_one": "{{count}} flight",
+    "flightCount_other": "{{count}} flights",
+    "sort": {
+      "label": "Sort entries",
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "longest": "Longest first"
+    },
+    "filters": {
+      "byType": "Filter by type",
+      "all": "All",
+      "unpaidOnly": "Unpaid only",
+      "byDate": "Filter by date",
+      "searchNotes": "Search notes",
+      "clear": "Clear filters"
+    },
+    "type": {
+      "individual": "1-on-1",
+      "shared": "Group",
+      "sharedShort": "group",
+      "sessionType": "Session type: {{type}}"
+    },
+    "payment": {
+      "paid": "Paid",
+      "bonus": "Free session",
+      "partial": "Partly paid",
+      "unpaid": "Unpaid",
+      "uncovered": "{{time}} uncovered"
+    },
+    "card": {
+      "edit": "Edit flight from {{date}}",
+      "delete": "Delete flight from {{date}}"
+    },
+    "state": {
+      "empty": {
+        "title": "No flights registered yet.",
+        "text": "Log your first session and your totals will start to fill in.",
+        "action": "Log your first flight"
+      },
+      "noMatch": {
+        "title": "No flights found",
+        "text": "Nothing matches the current filters.",
+        "action": "Show all flights"
+      },
+      "error": {
+        "title": "Error loading entries",
+        "text": "Check your connection and try again.",
+        "action": "Try again"
+      }
+    },
+    "form": {
+      "createTitle": "Create entry",
+      "editTitle": "Edit entry",
+      "create": "Create",
+      "save": "Save",
+      "type": "Type",
+      "lastUsed": "last used",
+      "date": "Date",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "minutes": "Minutes",
+      "minutesHint": "pick a common length or type your own",
+      "price": "Price",
+      "optional": "optional",
+      "priceHelp": "Used for what you owe when a pack does not cover this flight.",
+      "note": "Note",
+      "errors": {
+        "typeRequired": "Type is required",
+        "dateRequired": "Date is required",
+        "minutesRequired": "Minutes is required",
+        "minutesMin": "Minutes must be greater than 0",
+        "minutesMax": "Minutes cannot exceed {{max}}",
+        "noteMax": "Note cannot exceed 300 characters",
+        "priceNegative": "Price cannot be negative"
+      }
+    },
+    "import": {
+      "title": "Import flights",
+      "submit": "Import",
+      "submitCount_one": "Import {{count}} flight",
+      "submitCount_other": "Import {{count}} flights",
+      "defaultTypeLabel": "Rows without a type are imported as",
+      "defaultType": "Default type",
+      "flights_one": "{{count}} flight",
+      "flights_other": "{{count}} flights",
+      "toImport": "to import",
+      "duplicatesSkipped_one": "{{count}} flight already in your log, skipped",
+      "duplicatesSkipped_other": "{{count}} flights already in your log, skipped",
+      "errorRowsSkipped_one": "{{count}} row with errors, skipped",
+      "errorRowsSkipped_other": "{{count}} rows with errors, skipped",
+      "errorsLabel": "Rows with errors",
+      "errorLine": "Line {{line}}: {{message}}",
+      "more": "…and {{count}} more",
+      "nothingNew": "There is nothing new to import."
+    },
+    "title": "Flight Log"
+  },
+  "sync": {
+    "flightsAdded_one": "{{count}} flight added",
+    "flightsAdded_other": "{{count}} flights added",
+    "toConfirm_one": "{{count}} to confirm",
+    "toConfirm_other": "{{count}} to confirm",
+    "daysUnread_one": "{{count}} day could not be read",
+    "daysUnread_other": "{{count}} days could not be read",
+    "upToDate": "Everything is up to date",
+    "block": "The tunnel is not accepting requests right now. Syncing is paused until {{time}}.",
+    "scanPause": "Scans need a pause between them. The next one can start at {{time}}.",
+    "dayCount_one": "{{count}} day",
+    "dayCount_other": "{{count}} days",
+    "minuteCount_one": "{{count}} minute",
+    "minuteCount_other": "{{count}} minutes",
+    "estimate": "It will read {{days}} of the tunnel schedule, from {{from}} to {{to}}, in about {{minutes}}. Days already read before are not asked again. Run it again to continue with the next period.",
+    "history": {
+      "scanning": "Scanning the schedule… {{done}} of {{chunks}}",
+      "alreadyLogged_one": "{{count}} already in your logbook",
+      "alreadyLogged_other": "{{count}} already in your logbook",
+      "daysUnreadRetry_one": "{{count}} day could not be read, scan again to retry",
+      "daysUnreadRetry_other": "{{count}} days could not be read, scan again to retry",
+      "nothingNew": "nothing new found",
+      "stopped": "Scan stopped at {{done}} of {{chunks}}: {{summary}}",
+      "unreachable": "The tunnel stopped answering, scan paused at {{done}} of {{chunks}}: {{summary}}",
+      "limit": "Scan paused at {{done}} of {{chunks}} because the hourly limit of requests to the tunnel was reached. Run it again later: {{summary}}",
+      "finished": "Scan finished: {{summary}}"
+    },
+    "weekdays": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+    },
+    "weekdaysPlural": {
+      "0": "Sundays",
+      "1": "Mondays",
+      "2": "Tuesdays",
+      "3": "Wednesdays",
+      "4": "Thursdays",
+      "5": "Fridays",
+      "6": "Saturdays"
+    },
+    "schedule": {
+      "everyDay": "Every day is read.",
+      "only": "Only {{days}} are read.",
+      "and": "and",
+      "auto": "{{days}} It also syncs by itself every morning.",
+      "manual": "{{days}} Nothing syncs by itself: press Sync now after you fly."
+    },
+    "reasons": {
+      "UNVERIFIED": "Found with a surname or alias you added",
+      "OTHER_USER": "Another account has the same name",
+      "DUPLICATE_NAME": "Your name appears twice in this slot",
+      "FIRST_NAME": "Found with your first name only",
+      "SHARED": "Shared session"
+    },
+    "startFailed": "Could not start the scan. Try again in a moment.",
+    "stopFailed": "Could not stop the scan. Try again in a moment."
+  },
+  "pending": {
+    "title": "Flights to confirm",
+    "myName": "My name",
+    "stopScan": "Stop scan",
+    "scanHistory": "Scan history",
+    "syncing": "Syncing…",
+    "syncNow": "Sync now",
+    "chooseNameHint": "Choose the name you appear under on the tunnel schedule to start importing your flights.",
+    "chooseMyName": "Choose my name",
+    "none": "No flights waiting for you.",
+    "iFlewLabel": "I flew {{label}}",
+    "iFlewIt": "I flew it",
+    "dismissLabel": "Dismiss {{label}}",
+    "dismiss": "Dismiss",
+    "historyComplete": "Your schedule history is fully scanned.",
+    "error": "Something went wrong. Try again in a moment.",
+    "scanTitle": "Scan the schedule history?",
+    "startScan": "Start scan"
+  },
+  "syncSettings": {
+    "saved": "Saved",
+    "savedHint": "Used the next time the schedule syncs.",
+    "saveFailed": "Could not save",
+    "lockedHint": "From your account",
+    "intro": "Your flights are found by your name on the tunnel schedule. Your name comes from your account, so you can only find your own flights.",
+    "firstName": "First name",
+    "lastName": "Surname(s)",
+    "lastNamePlaceholder": "As on the schedule",
+    "lettersOnly": "Use letters only",
+    "noSurname": "Your account has no surname. Flights found with it always ask you first.",
+    "aliases": "Aliases",
+    "removeAlias": "Remove alias {{alias}}",
+    "aliasPlaceholder": "A nickname on the schedule",
+    "add": "Add",
+    "aliasHint": "If the tunnel writes you under a nickname. Flights found with it always ask you first.",
+    "days": "Days you fly",
+    "pickDay": "Pick at least one day",
+    "daysHint": "Only these days are read from the tunnel for you. Each extra day means more requests to the centre's system.",
+    "lookFor": "Look for",
+    "nothingToLookFor": "Your account name has no usable letters, so there is nothing to look for.",
+    "untick": "Untick all to pause the sync.",
+    "trustFirstName": "Import flights that only show my first name",
+    "trustHint": "Off by default: other people may share your first name, so those flights ask you first.",
+    "alias": {
+      "length": "Use 2 to 40 characters",
+      "characters": "Use letters, numbers, spaces, dots or hyphens",
+      "duplicate": "Already added"
+    },
+    "name": {
+      "alias": "Alias · always asks first",
+      "profile": "From the surname you added · always asks first",
+      "full": "Full name",
+      "first": "First name only"
+    }
+  },
+  "purchases": {
+    "title": "Purchases",
+    "new": "New purchase",
+    "loading": "Loading purchases…",
+    "unavailable": "Purchases are unavailable right now.",
+    "empty": "No purchases yet. Add a pack or a bundle and your unpaid flights are covered automatically.",
+    "saved": "Purchase saved",
+    "savedHint": "Flights that were not paid are covered again.",
+    "saveFailed": "Could not save the purchase",
+    "deleteFailed": "Could not delete the purchase",
+    "deleteTitle": "Delete purchase?",
+    "deleteDescription": "Flights it covered become unpaid again unless another purchase covers them.",
+    "hoursInPack": "Hours in the pack",
+    "sessionsInBundle": "Sessions in the bundle",
+    "perHour": "{{price}} per hour",
+    "perSession": "{{price}} per session",
+    "priceUnknown": "Price unknown",
+    "card": {
+      "pack": "1-on-1 pack",
+      "bundle": "Group bundle",
+      "pay": ", pay {{count}}",
+      "used": "Used",
+      "usage": "{{used}} of {{total}} used"
+    },
+    "form": {
+      "editTitle": "Edit purchase",
+      "required": "This is required",
+      "positive": "Must be greater than 0",
+      "sessionsYouPay": "Sessions you pay",
+      "allOfThem": "All of them",
+      "paidRange": "Between 1 and the sessions in the bundle",
+      "totalPrice": "Total price",
+      "priceEach": "Price each",
+      "noPrice": "No price yet",
+      "pricePerHour": "Price per hour",
+      "pricePerSession": "Price per session",
+      "previewTotal": "Total {{total}}.",
+      "autoCover": "When you save, flights that were not paid yet are covered automatically, oldest first."
+    }
+  },
+  "payments": {
+    "title": "Payments",
+    "sessions_one": "{{count}} session",
+    "sessions_other": "{{count}} sessions",
+    "allPaid": "All paid",
+    "unpaidUnknown": "{{units}} unpaid · price unknown",
+    "owe": "You owe {{amount}}",
+    "nothing": "Nothing",
+    "pending": "Pending",
+    "type": {
+      "INDIVIDUAL": "Individual",
+      "SHARED": "Group"
+    },
+    "unavailable": "Payment status is unavailable right now. Your flights are not affected.",
+    "coveredAria": "{{percent}}% of {{type}} flights covered",
+    "coveredOf": "{{covered}} of {{flown}} covered",
+    "coveredOfFlown": "covered of {{flown}} flown",
+    "showUnpaid": "Show unpaid",
+    "showUnpaidFlights": "Show unpaid flights",
+    "stats": {
+      "paid": "Paid",
+      "leftInPacks": "Left in packs",
+      "stillToPay": "Still to pay"
+    }
+  },
+  "reports": {
+    "cards": {
+      "total": {
+        "label": "Total",
+        "description": "Total time accumulated in the wind tunnel."
+      },
+      "individual": {
+        "label": "1-on-1",
+        "description": "Flights performed with an instructor."
+      },
+      "shared": {
+        "label": "Group",
+        "description": "Flights performed with other skydivers."
+      }
+    },
+    "error": "Error loading reports. Please try again later.",
+    "trend": "+{{duration}} this month",
+    "noFlightsThisMonth": "No flights this month"
+  },
+  "chart": {
+    "title": "Hours per month",
+    "legend": "Legend",
+    "empty": "No flights in the last 12 months.",
+    "columns": "Hours per month, by month",
+    "pointAria": "{{month}}: {{total}} (1-on-1 {{individual}}, group {{shared}})",
+    "total": "Total {{time}}",
+    "individual": "1-on-1 {{time}}",
+    "shared": "Group {{time}}"
+  },
+  "heatmap": {
+    "weekdays": {
+      "mon": "Mon",
+      "wed": "Wed",
+      "fri": "Fri"
+    },
+    "summary_one": "{{count}} flight in the last year",
+    "summary_other": "{{count}} flights in the last year",
+    "viewLog": "View full log",
+    "activity": "Activity: {{summary}}",
+    "onDay": "{{time}} on {{date}}",
+    "openInLog": "{{time}} on {{date}}, open in the flight log",
+    "noFlightsOn": "No flights on {{date}}",
+    "less": "Less",
+    "more": "More"
+  },
+  "csv": {
+    "empty": "The file is empty.",
+    "noHeader": "No header row found. The file needs a row with at least a date and a minutes column (date, minutes, type, note).",
+    "tooManyRows": "The file has more than {{max}} rows. Split it and import it in parts.",
+    "table": " (table {{n}})",
+    "missingDate": "missing date",
+    "noYear": "date \"{{value}}\" has no year",
+    "invalidDate": "invalid date \"{{value}}\"",
+    "missingMinutes": "missing minutes",
+    "minutesRange": "minutes \"{{value}}\" must be a whole number from 1 to {{max}}",
+    "unknownType": "unknown type \"{{value}}\"",
+    "noteLong": "note is longer than {{max}} characters",
+    "readFailed": "Could not read the file",
+    "importDone": "Import complete",
+    "importDoneCount_one": "{{count}} flight added to your log.",
+    "importDoneCount_other": "{{count}} flights added to your log.",
+    "importFailed": "Import failed",
+    "importFailedHint": "{{reason}}Some flights may have been saved. Import the file again: flights already in your log are skipped.",
+    "fileLabel": "CSV file to import"
+  },
+  "data": {
+    "title": "Import and export",
+    "lead": "Bring your flights in from a spreadsheet, or take them out to one.",
+    "step1": {
+      "title": "Download the template",
+      "text": "A CSV with the header row and two example flights. Open it in Excel, Numbers or Google Sheets.",
+      "button": "Download template"
+    },
+    "step2": {
+      "title": "Fill in your flights",
+      "text": "One row per flight. Keep the first row as it is and delete the two examples.",
+      "caption": "Template columns with an example"
+    },
+    "required": "Required",
+    "optional": "Optional",
+    "exampleNote": "First session",
+    "rules": {
+      "date": "<strong>date</strong>: <code>2026-03-09</code>, or day first as <code>09/03/26</code>. A date without a year is skipped.",
+      "type": "<strong>type</strong>: <code>INDIVIDUAL</code> (1-on-1) or <code>SHARED</code> (group). If it is empty you choose one for those rows.",
+      "minutes": "<strong>minutes</strong>: flight time in minutes, up to 1440."
+    },
+    "step3": {
+      "title": "Upload it and check the preview",
+      "text": "Before anything is saved you see how many flights will be added and which rows are skipped. Flights already in your log are skipped, so uploading the same file twice is safe.",
+      "button": "Choose CSV file"
+    },
+    "export": {
+      "title": "Export",
+      "text": "Your whole log as a CSV, in the same format as the template.",
+      "button": "Export CSV"
+    }
   }
 }

@@ -1,4 +1,5 @@
 import { type ScheduleName } from '@services/syncService/sync.service.types.ts';
+import { i18n } from '@/i18n/i18n.ts';
 
 export const SYNC_SETTINGS_FORM_ID = 'sync-settings-form';
 
@@ -14,12 +15,13 @@ const ALIAS_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N} .'’-]*$/u;
 /** Why an alias cannot be added, or null when it can. */
 export const aliasError = (alias: string, aliases: string[]) => {
   const tidy = alias.replace(/\s+/g, ' ').trim();
-  if (tidy.length < 2 || tidy.length > 40) return 'Use 2 to 40 characters';
+  if (tidy.length < 2 || tidy.length > 40)
+    return i18n.t('syncSettings.alias.length');
   if (!ALIAS_PATTERN.test(tidy)) {
-    return 'Use letters, numbers, spaces, dots or hyphens';
+    return i18n.t('syncSettings.alias.characters');
   }
   if (aliases.some((saved) => normalizeName(saved) === normalizeName(tidy))) {
-    return 'Already added';
+    return i18n.t('syncSettings.alias.duplicate');
   }
   return null;
 };
@@ -104,21 +106,22 @@ export const toggleName = (
   );
 
 export const describeName = ({ kind, origin }: ScheduleName) => {
-  if (origin === 'ALIAS') return 'Alias · always asks first';
-  if (origin === 'PROFILE')
-    return 'From the surname you added · always asks first';
-  return kind === 'FULL' ? 'Full name' : 'First name only';
+  if (origin === 'ALIAS') return i18n.t('syncSettings.name.alias');
+  if (origin === 'PROFILE') return i18n.t('syncSettings.name.profile');
+  return kind === 'FULL'
+    ? i18n.t('syncSettings.name.full')
+    : i18n.t('syncSettings.name.first');
 };
 
 /** Monday first, as the week reads; the value is the weekday number the server uses. */
 export const WEEKDAY_OPTIONS = [
-  { value: 1, label: 'Monday' },
-  { value: 2, label: 'Tuesday' },
-  { value: 3, label: 'Wednesday' },
-  { value: 4, label: 'Thursday' },
-  { value: 5, label: 'Friday' },
-  { value: 6, label: 'Saturday' },
-  { value: 0, label: 'Sunday' },
+  { value: 1, labelKey: 'sync.weekdays.1' },
+  { value: 2, labelKey: 'sync.weekdays.2' },
+  { value: 3, labelKey: 'sync.weekdays.3' },
+  { value: 4, labelKey: 'sync.weekdays.4' },
+  { value: 5, labelKey: 'sync.weekdays.5' },
+  { value: 6, labelKey: 'sync.weekdays.6' },
+  { value: 0, labelKey: 'sync.weekdays.0' },
 ] as const;
 
 /** Adds or removes a weekday, keeping the list sorted like the server stores it. */

@@ -7,29 +7,32 @@ import { getLocalDateISO } from '@components/Entries/EntryFormDialog/EntryFormDi
 import { useDashboardData } from '@hooks/useDashboard/useDashboard.ts';
 import { getClassNames } from '@services/utils/getClassNames.ts';
 import { getVariantClass } from '@services/utils/getVariantClass.ts';
+import { useTranslation } from 'react-i18next';
 import { buildHeatmap, type HeatmapLevel } from './ActivityHeatmap.helpers.ts';
 import styles from './ActivityHeatmap.module.css';
 
 const LEVELS: HeatmapLevel[] = [0, 1, 2, 3, 4];
 // Rows run Sunday to Saturday; only some days get a label, like GitHub
 const WEEKDAY_LABELS = [
-  { day: 'sun', label: '' },
-  { day: 'mon', label: 'Mon' },
-  { day: 'tue', label: '' },
-  { day: 'wed', label: 'Wed' },
-  { day: 'thu', label: '' },
-  { day: 'fri', label: 'Fri' },
-  { day: 'sat', label: '' },
+  { day: 'sun', labelKey: '' },
+  { day: 'mon', labelKey: 'heatmap.weekdays.mon' },
+  { day: 'tue', labelKey: '' },
+  { day: 'wed', labelKey: 'heatmap.weekdays.wed' },
+  { day: 'thu', labelKey: '' },
+  { day: 'fri', labelKey: 'heatmap.weekdays.fri' },
+  { day: 'sat', labelKey: '' },
 ];
 
 /** GitHub-style year of flying: one square per day, darker the more minutes. */
 export const ActivityHeatmap = () => {
+  const { t } = useTranslation();
+
   const { allEntries, allEntriesError } = useDashboardData();
 
   if (allEntriesError || !allEntries) return null;
 
   const heatmap = buildHeatmap(allEntries, getLocalDateISO());
-  const summary = `${heatmap.flights} ${heatmap.flights === 1 ? 'flight' : 'flights'} in the last year`;
+  const summary = t('heatmap.summary', { count: heatmap.flights });
 
   return (
     <section
@@ -48,7 +51,7 @@ export const ActivityHeatmap = () => {
             </span>
           )}
           <Link to="/log" className={styles.activityHeatmapLink}>
-            View full log
+            {t('heatmap.viewLog')}
           </Link>
         </span>
       </div>
@@ -74,15 +77,15 @@ export const ActivityHeatmap = () => {
           </div>
 
           <div className={styles.activityHeatmapWeekdays} aria-hidden="true">
-            {WEEKDAY_LABELS.map(({ day, label }) => (
-              <span key={day}>{label}</span>
+            {WEEKDAY_LABELS.map(({ day, labelKey }) => (
+              <span key={day}>{labelKey && t(labelKey)}</span>
             ))}
           </div>
 
           <div
             className={styles.activityHeatmapGrid}
             role="img"
-            aria-label={`Activity: ${summary}`}
+            aria-label={t('heatmap.activity', { summary })}
           >
             {heatmap.weeks.map((week) =>
               week.map((day, index) => {
@@ -111,14 +114,22 @@ export const ActivityHeatmap = () => {
                     key={day.date}
                     to={`/log?date=${day.date}`}
                     className={`${className} ${styles.activityHeatmapCellLink}`}
-                    title={`${formatMinutes(day.minutes)} on ${formatEntryDate(day.date)}`}
-                    aria-label={`${formatMinutes(day.minutes)} on ${formatEntryDate(day.date)}, open in the flight log`}
+                    title={t('heatmap.onDay', {
+                      time: formatMinutes(day.minutes),
+                      date: formatEntryDate(day.date),
+                    })}
+                    aria-label={t('heatmap.openInLog', {
+                      time: formatMinutes(day.minutes),
+                      date: formatEntryDate(day.date),
+                    })}
                   />
                 ) : (
                   <span
                     key={day.date}
                     className={className}
-                    title={`No flights on ${formatEntryDate(day.date)}`}
+                    title={t('heatmap.noFlightsOn', {
+                      date: formatEntryDate(day.date),
+                    })}
                   />
                 );
               }),
@@ -128,7 +139,7 @@ export const ActivityHeatmap = () => {
       </div>
 
       <div className={styles.activityHeatmapLegend} aria-hidden="true">
-        <span>Less</span>
+        <span>{t('heatmap.less')}</span>
         {LEVELS.map((level) => (
           <span
             key={level}
@@ -139,7 +150,7 @@ export const ActivityHeatmap = () => {
             })}
           />
         ))}
-        <span>More</span>
+        <span>{t('heatmap.more')}</span>
       </div>
     </section>
   );

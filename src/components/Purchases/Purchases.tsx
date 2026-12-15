@@ -7,12 +7,15 @@ import {
   type Purchase,
   type UpdatePurchasePayload,
 } from '@services/purchasesService/purchases.service.types.ts';
+import { useTranslation } from 'react-i18next';
 import { PurchaseCard } from './PurchaseCard/PurchaseCard.tsx';
 import { PurchaseFormDialog } from './PurchaseFormDialog/PurchaseFormDialog.tsx';
 import styles from './Purchases.module.css';
 
 /** Packs and bundles bought, and how much of each flights have used. */
 export const Purchases = () => {
+  const { t } = useTranslation();
+
   const {
     purchases,
     isPurchasesLoading,
@@ -43,14 +46,14 @@ export const Purchases = () => {
       setEditing(undefined);
       toaster.create({
         type: 'success',
-        title: 'Purchase saved',
-        description: 'Flights that were not paid are covered again.',
+        title: t('purchases.saved'),
+        description: t('purchases.savedHint'),
         closable: true,
       });
     } catch {
       toaster.create({
         type: 'error',
-        title: 'Could not save the purchase',
+        title: t('purchases.saveFailed'),
         closable: true,
       });
     }
@@ -64,7 +67,7 @@ export const Purchases = () => {
     } catch {
       toaster.create({
         type: 'error',
-        title: 'Could not delete the purchase',
+        title: t('purchases.deleteFailed'),
         closable: true,
       });
     }
@@ -72,33 +75,26 @@ export const Purchases = () => {
 
   const renderList = () => {
     if (!purchases && !purchasesError) {
-      return <p className={styles.purchasesMuted}>Loading purchases…</p>;
+      return <p className={styles.purchasesMuted}>{t('purchases.loading')}</p>;
     }
 
     if (purchasesError || !purchases) {
       return (
         <div className={styles.purchasesEmpty}>
-          <p className={styles.purchasesMuted}>
-            Purchases are unavailable right now.
-          </p>
+          <p className={styles.purchasesMuted}>{t('purchases.unavailable')}</p>
           <button
             type="button"
             className={styles.purchasesLink}
             onClick={() => refetchPurchases()}
           >
-            Try again
+            {t('common.tryAgain')}
           </button>
         </div>
       );
     }
 
     if (purchases.length === 0) {
-      return (
-        <p className={styles.purchasesMuted}>
-          No purchases yet. Add a pack or a bundle and your unpaid flights are
-          covered automatically.
-        </p>
-      );
+      return <p className={styles.purchasesMuted}>{t('purchases.empty')}</p>;
     }
 
     return (
@@ -122,7 +118,7 @@ export const Purchases = () => {
     >
       <div className={styles.purchasesHeader}>
         <h2 id="purchases-title" className={styles.purchasesTitle}>
-          Purchases
+          {t('purchases.title')}
         </h2>
         <button
           type="button"
@@ -130,7 +126,7 @@ export const Purchases = () => {
           disabled={isPurchasesLoading}
           onClick={() => setEditing(null)}
         >
-          New purchase
+          {t('purchases.new')}
         </button>
       </div>
 
@@ -148,9 +144,9 @@ export const Purchases = () => {
 
       <ConfirmDialog
         open={deleting !== null}
-        title="Delete purchase?"
-        description="Flights it covered become unpaid again unless another purchase covers them."
-        confirmText="Delete"
+        title={t('purchases.deleteTitle')}
+        description={t('purchases.deleteDescription')}
+        confirmText={t('common.delete')}
         isLoading={isDeletingPurchase}
         onConfirm={handleDelete}
         onCancel={() => setDeleting(null)}

@@ -19,6 +19,7 @@ import {
 import { FormDialog } from '@components/ui/form-dialog.tsx';
 import { usePurchaseForm } from '@hooks/usePurchaseForm/usePurchaseForm.ts';
 import { Controller } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import {
   getAmountLabel,
   getPricePreview,
@@ -30,14 +31,18 @@ import {
 } from './PurchaseFormDialog.types.ts';
 
 const TYPE_OPTIONS = [
-  { value: 'INDIVIDUAL', label: '1-on-1', colorPalette: 'blue' },
-  { value: 'SHARED', label: 'Group', colorPalette: 'purple' },
+  {
+    value: 'INDIVIDUAL',
+    labelKey: 'entries.type.individual',
+    colorPalette: 'blue',
+  },
+  { value: 'SHARED', labelKey: 'entries.type.shared', colorPalette: 'purple' },
 ] as const;
 
-const PRICE_MODES: { value: PriceMode; label: string }[] = [
-  { value: 'TOTAL', label: 'Total price' },
-  { value: 'UNIT', label: 'Price each' },
-  { value: 'NONE', label: 'No price yet' },
+const PRICE_MODES: { value: PriceMode; labelKey: string }[] = [
+  { value: 'TOTAL', labelKey: 'purchases.form.totalPrice' },
+  { value: 'UNIT', labelKey: 'purchases.form.priceEach' },
+  { value: 'NONE', labelKey: 'purchases.form.noPrice' },
 ];
 
 export const PurchaseFormDialog = ({
@@ -47,6 +52,7 @@ export const PurchaseFormDialog = ({
   onSubmit,
   onOpenChange,
 }: PurchaseFormDialogProps) => {
+  const { t } = useTranslation();
   const {
     control,
     register,
@@ -65,9 +71,9 @@ export const PurchaseFormDialog = ({
       open={open}
       onOpenChange={onOpenChange}
       onCancel={() => onOpenChange({ open: false })}
-      title={purchase ? 'Edit purchase' : 'New purchase'}
-      submitText={purchase ? 'Save' : 'Create'}
-      cancelText="Cancel"
+      title={purchase ? t('purchases.form.editTitle') : t('purchases.new')}
+      submitText={purchase ? t('entries.form.save') : t('entries.form.create')}
+      cancelText={t('common.cancel')}
       isLoading={isLoading}
       isSubmitDisabled={false}
       submitFormId={PURCHASE_FORM_ID}
@@ -81,12 +87,17 @@ export const PurchaseFormDialog = ({
       <form id={PURCHASE_FORM_ID} onSubmit={submitForm}>
         <VStack gap="4" align="stretch">
           <Field.Root>
-            <Field.Label>Type</Field.Label>
+            <Field.Label>{t('entries.form.type')}</Field.Label>
             <Controller
               name="type"
               control={control}
               render={({ field }) => (
-                <Flex gap="2" w="full" role="group" aria-label="Type">
+                <Flex
+                  gap="2"
+                  w="full"
+                  role="group"
+                  aria-label={t('entries.form.type')}
+                >
                   {TYPE_OPTIONS.map((option) => (
                     <Button
                       key={option.value}
@@ -103,7 +114,7 @@ export const PurchaseFormDialog = ({
                       disabled={!!purchase && field.value !== option.value}
                       onClick={() => field.onChange(option.value)}
                     >
-                      {option.label}
+                      {t(option.labelKey)}
                     </Button>
                   ))}
                 </Flex>
@@ -112,12 +123,14 @@ export const PurchaseFormDialog = ({
           </Field.Root>
 
           <Field.Root invalid={!!errors.date}>
-            <Field.Label>Date</Field.Label>
+            <Field.Label>{t('entries.form.date')}</Field.Label>
             <Input
               type="date"
               w="auto"
               {...entryFieldStyles}
-              {...register('date', { required: 'Date is required' })}
+              {...register('date', {
+                required: t('entries.form.errors.dateRequired'),
+              })}
             />
             {errors.date && (
               <Field.ErrorText>{errors.date.message}</Field.ErrorText>
@@ -134,9 +147,9 @@ export const PurchaseFormDialog = ({
                 inputMode="decimal"
                 {...entryFieldStyles}
                 {...register('amount', {
-                  required: 'This is required',
+                  required: t('purchases.form.required'),
                   validate: (value) =>
-                    Number(value) > 0 || 'Must be greater than 0',
+                    Number(value) > 0 || t('purchases.form.positive'),
                 })}
                 onFocus={(event) => event.currentTarget.select()}
               />
@@ -147,20 +160,20 @@ export const PurchaseFormDialog = ({
 
             {isGroup && (
               <Field.Root invalid={!!errors.paidSessions} flex="1" minW="40">
-                <Field.Label>Sessions you pay</Field.Label>
+                <Field.Label>{t('purchases.form.sessionsYouPay')}</Field.Label>
                 <Input
                   type="number"
                   min={1}
                   step={1}
                   inputMode="numeric"
-                  placeholder="All of them"
+                  placeholder={t('purchases.form.allOfThem')}
                   {...entryFieldStyles}
                   {...register('paidSessions', {
                     validate: (value) =>
                       value === '' ||
                       (Number(value) >= 1 &&
                         Number(value) <= Number(values.amount)) ||
-                      'Between 1 and the sessions in the bundle',
+                      t('purchases.form.paidRange'),
                   })}
                 />
                 {errors.paidSessions && (
@@ -173,12 +186,17 @@ export const PurchaseFormDialog = ({
           </Flex>
 
           <Field.Root invalid={!!errors.price}>
-            <Field.Label>Price</Field.Label>
+            <Field.Label>{t('entries.form.price')}</Field.Label>
             <Controller
               name="priceMode"
               control={control}
               render={({ field }) => (
-                <Flex gap="2" wrap="wrap" role="group" aria-label="Price">
+                <Flex
+                  gap="2"
+                  wrap="wrap"
+                  role="group"
+                  aria-label={t('entries.form.price')}
+                >
                   {PRICE_MODES.map((mode) => (
                     <Button
                       key={mode.value}
@@ -192,7 +210,7 @@ export const PurchaseFormDialog = ({
                       aria-pressed={field.value === mode.value}
                       onClick={() => field.onChange(mode.value)}
                     >
-                      {mode.label}
+                      {t(mode.labelKey)}
                     </Button>
                   ))}
                 </Flex>
@@ -206,8 +224,12 @@ export const PurchaseFormDialog = ({
               disabled={priceDisabled}
               aria-label={
                 values.priceMode === 'UNIT'
-                  ? `Price per ${values.type === 'INDIVIDUAL' ? 'hour' : 'session'}`
-                  : 'Total price'
+                  ? t(
+                      values.type === 'INDIVIDUAL'
+                        ? 'purchases.form.pricePerHour'
+                        : 'purchases.form.pricePerSession',
+                    )
+                  : t('purchases.form.totalPrice')
               }
               {...entryFieldStyles}
               {...register('price', {
@@ -215,7 +237,7 @@ export const PurchaseFormDialog = ({
                   priceDisabled ||
                   value === '' ||
                   Number(value) >= 0 ||
-                  'Price cannot be negative',
+                  t('entries.form.errors.priceNegative'),
               })}
             />
             {errors.price && (
@@ -224,13 +246,14 @@ export const PurchaseFormDialog = ({
             {(preview.unitLabel || preview.total !== null) && (
               <Text fontSize="sm" color="fg.muted" data-testid="price-preview">
                 {preview.unitLabel && `${preview.unitLabel}. `}
-                {preview.total !== null && `Total ${preview.total}.`}
+                {preview.total !== null &&
+                  t('purchases.form.previewTotal', { total: preview.total })}
               </Text>
             )}
           </Field.Root>
 
           <Field.Root invalid={!!errors.note}>
-            <Field.Label>Note</Field.Label>
+            <Field.Label>{t('entries.form.note')}</Field.Label>
             <Textarea
               minH="80px"
               resize="vertical"
@@ -238,7 +261,7 @@ export const PurchaseFormDialog = ({
               {...register('note', {
                 maxLength: {
                   value: 300,
-                  message: 'Note cannot exceed 300 characters',
+                  message: t('entries.form.errors.noteMax'),
                 },
               })}
             />
@@ -248,8 +271,7 @@ export const PurchaseFormDialog = ({
           </Field.Root>
 
           <Text fontSize="sm" color="fg.muted">
-            When you save, flights that were not paid yet are covered
-            automatically, oldest first.
+            {t('purchases.form.autoCover')}
           </Text>
         </VStack>
       </form>

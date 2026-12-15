@@ -5,6 +5,7 @@ import {
 } from 'react-router-dom';
 import { Button, Text } from '@chakra-ui/react';
 import { useVerifyMagicLink } from '@hooks/useVerifyMagicLink/useVerifyMagicLink';
+import { useTranslation } from 'react-i18next';
 import styles from './MagicLinkConfirm.module.css';
 
 /**
@@ -15,6 +16,7 @@ export const MagicLinkConfirm = () => {
   const [searchParams] = useSearchParams();
   const token = searchParams.get('token');
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { verify, loading, error } = useVerifyMagicLink();
 
   const handleContinue = async () => {
@@ -26,10 +28,10 @@ export const MagicLinkConfirm = () => {
     return (
       <div className={styles.magicLinkConfirmCard}>
         <Text role="alert" color="fg.error">
-          That login link is invalid, expired or already used.
+          {t('auth.invalidLink')}
         </Text>
         <Button asChild variant="outline">
-          <RouterLink to="/">Request a new link</RouterLink>
+          <RouterLink to="/">{t('auth.requestNewLink')}</RouterLink>
         </Button>
       </div>
     );
@@ -37,12 +39,12 @@ export const MagicLinkConfirm = () => {
 
   return (
     <div className={styles.magicLinkConfirmCard}>
-      <Text fontWeight="medium">Ready to log in?</Text>
+      <Text fontWeight="medium">{t('auth.readyToLogIn')}</Text>
       <Text fontSize="sm" color="fg.muted">
-        Confirm to finish logging in to Wind Tunnel Logbook.
+        {t('auth.confirmLogIn')}
       </Text>
       <Button onClick={handleContinue} loading={loading}>
-        Continue to log in
+        {t('auth.continueToLogIn')}
       </Button>
     </div>
   );

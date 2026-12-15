@@ -1,14 +1,23 @@
 import {
-  type ConfirmReason,
   type PendingSlot,
   type SyncHistoryEstimate,
   type SyncHistoryStatus,
   type SyncResult,
 } from '@services/syncService/sync.service.types.ts';
+import { i18n } from '@/i18n/i18n.ts';
+
+/** en-GB keeps the 24-hour clock and day-first dates English always had. */
+const getLocale = () => (i18n.language === 'en' ? 'en-GB' : i18n.language);
+
+const formatTime = (date: Date) =>
+  new Intl.DateTimeFormat(getLocale(), {
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(date);
 
 /** "Thu 29 Oct 2026" from a YYYY-MM-DD date, independent of the time zone. */
 export const formatSlotDate = (date: string) =>
-  new Intl.DateTimeFormat('en-GB', {
+  new Intl.DateTimeFormat(getLocale(), {
     weekday: 'short',
     day: 'numeric',
     month: 'short',
@@ -24,32 +33,24 @@ export const activeBlock = (blockedUntil?: string, now = Date.now()) => {
 
 /** "The tunnel is not answering requests right now. Syncing resumes after 18:30." */
 export const describeBlock = (until: Date) =>
-  `The tunnel is not accepting requests right now. Syncing is paused until ${new Intl.DateTimeFormat(
-    'en-GB',
-    { hour: '2-digit', minute: '2-digit' },
-  ).format(until)}.`;
+  i18n.t('sync.block', { time: formatTime(until) });
 
 /** One line on what a sync did, e.g. "2 flights added · 1 to confirm". */
 export const describeSync = ({ imported, pending, failedDays }: SyncResult) => {
   const parts = [
-    imported
-      ? `${imported} ${imported === 1 ? 'flight' : 'flights'} added`
-      : '',
-    pending ? `${pending} to confirm` : '',
+    imported ? i18n.t('sync.flightsAdded', { count: imported }) : '',
+    pending ? i18n.t('sync.toConfirm', { count: pending }) : '',
     failedDays.length
-      ? `${failedDays.length} ${failedDays.length === 1 ? 'day' : 'days'} could not be read`
+      ? i18n.t('sync.daysUnread', { count: failedDays.length })
       : '',
   ].filter(Boolean);
 
-  return parts.length ? parts.join(' · ') : 'Everything is up to date';
+  return parts.length ? parts.join(' · ') : i18n.t('sync.upToDate');
 };
 
 /** "Scans need a pause between them. The next one can start at 18:30." */
 export const describeScanPause = (until: Date) =>
-  `Scans need a pause between them. The next one can start at ${new Intl.DateTimeFormat(
-    'en-GB',
-    { hour: '2-digit', minute: '2-digit' },
-  ).format(until)}.`;
+  i18n.t('sync.scanPause', { time: formatTime(until) });
 
 /** What a scan is about to do, for the confirmation: days, dates and time. */
 export const describeEstimate = ({
@@ -58,7 +59,12 @@ export const describeEstimate = ({
   days,
   estimatedMinutes,
 }: SyncHistoryEstimate) =>
-  `It will read ${days} ${days === 1 ? 'day' : 'days'} of the tunnel schedule, from ${formatSlotDate(from)} to ${formatSlotDate(to)}, in about ${estimatedMinutes} ${estimatedMinutes === 1 ? 'minute' : 'minutes'}. Days already read before are not asked again. Run it again to continue with the next period.`;
+  i18n.t('sync.estimate', {
+    days: i18n.t('sync.dayCount', { count: days }),
+    from: formatSlotDate(from),
+    to: formatSlotDate(to),
+    minutes: i18n.t('sync.minuteCount', { count: estimatedMinutes }),
+  });
 
 /** "Scanning the schedule… 12 of 38" while running; the totals once done. */
 export const describeHistory = ({
@@ -71,41 +77,30 @@ export const describeHistory = ({
   failedDays,
   stopped,
 }: SyncHistoryStatus) => {
-  if (running) return `Scanning the schedule… ${done} of ${chunks}`;
+  if (running) return i18n.t('sync.history.scanning', { done, chunks });
 
   const parts = [
-    imported
-      ? `${imported} ${imported === 1 ? 'flight' : 'flights'} added`
+    imported ? i18n.t('sync.flightsAdded', { count: imported }) : '',
+    pending ? i18n.t('sync.toConfirm', { count: pending }) : '',
+    alreadyLogged
+      ? i18n.t('sync.history.alreadyLogged', { count: alreadyLogged })
       : '',
-    pending ? `${pending} to confirm` : '',
-    alreadyLogged ? `${alreadyLogged} already in your logbook` : '',
     failedDays
-      ? `${failedDays} ${failedDays === 1 ? 'day' : 'days'} could not be read, scan again to retry`
+      ? i18n.t('sync.history.daysUnreadRetry', { count: failedDays })
       : '',
   ].filter(Boolean);
 
-  const summary = parts.length ? parts.join(' · ') : 'nothing new found';
-  if (stopped === 'CANCELLED') {
-    return `Scan stopped at ${done} of ${chunks}: ${summary}`;
-  }
+  const summary = parts.length
+    ? parts.join(' · ')
+    : i18n.t('sync.history.nothingNew');
+  const values = { done, chunks, summary };
+  if (stopped === 'CANCELLED') return i18n.t('sync.history.stopped', values);
   if (stopped === 'UNREACHABLE') {
-    return `The tunnel stopped answering, scan paused at ${done} of ${chunks}: ${summary}`;
+    return i18n.t('sync.history.unreachable', values);
   }
-  if (stopped === 'LIMIT') {
-    return `Scan paused at ${done} of ${chunks} because the hourly limit of requests to the tunnel was reached. Run it again later: ${summary}`;
-  }
-  return `Scan finished: ${summary}`;
+  if (stopped === 'LIMIT') return i18n.t('sync.history.limit', values);
+  return i18n.t('sync.history.finished', { summary });
 };
-
-const WEEKDAYS = [
-  'Sundays',
-  'Mondays',
-  'Tuesdays',
-  'Wednesdays',
-  'Thursdays',
-  'Fridays',
-  'Saturdays',
-];
 
 /**
  * What the sync does and does not do, in one sentence per fact:
@@ -114,33 +109,28 @@ const WEEKDAYS = [
 export const describeSchedule = (weekdays: number[], autoSync: boolean) => {
   const names = [...new Set(weekdays)]
     .sort((a, b) => a - b)
-    .map((day) => WEEKDAYS[day])
-    .filter(Boolean);
+    .filter((day) => day >= 0 && day <= 6)
+    .map((day) => i18n.t(`sync.weekdaysPlural.${day}`));
   const days =
     names.length === 0 || names.length === 7
-      ? 'Every day is read.'
-      : `Only ${names.join(' and ')} are read.`;
+      ? i18n.t('sync.schedule.everyDay')
+      : i18n.t('sync.schedule.only', {
+          days: names.join(` ${i18n.t('sync.schedule.and')} `),
+        });
 
   return autoSync
-    ? `${days} It also syncs by itself every morning.`
-    : `${days} Nothing syncs by itself: press Sync now after you fly.`;
-};
-
-const REASON_LABELS: Record<ConfirmReason, string> = {
-  UNVERIFIED: 'Found with a surname or alias you added',
-  OTHER_USER: 'Another account has the same name',
-  DUPLICATE_NAME: 'Your name appears twice in this slot',
-  FIRST_NAME: 'Found with your first name only',
-  SHARED: 'Shared session',
-};
-
-const TYPE_LABELS: Record<PendingSlot['type'], string> = {
-  INDIVIDUAL: '1-on-1',
-  SHARED: 'Group',
+    ? i18n.t('sync.schedule.auto', { days })
+    : i18n.t('sync.schedule.manual', { days });
 };
 
 /** "Group · 5 min · Shared session" */
 export const describeSlot = ({ type, minutes, reason }: PendingSlot) =>
-  [TYPE_LABELS[type], `${minutes} min`, reason ? REASON_LABELS[reason] : '']
+  [
+    i18n.t(
+      type === 'INDIVIDUAL' ? 'entries.type.individual' : 'entries.type.shared',
+    ),
+    `${minutes} min`,
+    reason ? i18n.t(`sync.reasons.${reason}`) : '',
+  ]
     .filter(Boolean)
     .join(' · ');

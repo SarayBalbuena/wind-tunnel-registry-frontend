@@ -7,5 +7,479 @@
       "ca": "Català",
       "fr": "Français"
     }
+  },
+  "layout": {
+    "brand": "Wind Tunnel Logbook",
+    "newEntry": "Nouvelle entrée",
+    "createNewEntry": "Créer une nouvelle entrée"
+  },
+  "nav": {
+    "summary": "Résumé",
+    "flightLog": "Carnet de vols",
+    "statistics": "Statistiques",
+    "payments": "Paiements",
+    "sections": "Sections du tableau de bord"
+  },
+  "userMenu": {
+    "label": "Menu utilisateur",
+    "signedInAs": "Connecté en tant que",
+    "importExport": "Importer / exporter",
+    "scheduleSync": "Planifier la synchronisation",
+    "darkTheme": "Thème sombre",
+    "lightTheme": "Thème clair",
+    "logout": "Se déconnecter",
+    "toggleColorMode": "Changer le mode de couleur"
+  },
+  "auth": {
+    "continueWithGoogle": "Continuer avec Google",
+    "or": "ou",
+    "invalidLink": "Ce lien de connexion est invalide, expiré ou déjà utilisé.",
+    "invalidLinkRequestNew": "Ce lien de connexion est invalide, expiré ou déjà utilisé. Demandez-en un nouveau ci-dessous.",
+    "requestNewLink": "Demander un nouveau lien",
+    "readyToLogIn": "Prêt à vous connecter ?",
+    "confirmLogIn": "Confirmez pour terminer la connexion à Wind Tunnel Logbook.",
+    "continueToLogIn": "Continuer pour se connecter"
+  },
+  "magicLink": {
+    "checkInbox": "Vérifiez votre boîte de réception",
+    "sentTo": "Si {{email}} est valide, nous avons envoyé un lien de connexion. Il expire dans 15 minutes et ne fonctionne qu'une fois.",
+    "useAnotherEmail": "Utiliser une autre adresse e-mail",
+    "email": "E-mail",
+    "emailRequired": "L'adresse e-mail est obligatoire",
+    "emailInvalid": "Saisissez une adresse e-mail valide",
+    "emailMeLink": "Envoyez-moi un lien",
+    "sendFailed": "Impossible d'envoyer le lien. Veuillez réessayer dans quelques minutes."
+  },
+  "home": {
+    "eyebrow": "Conçu pour les parachutistes",
+    "headline": "Chaque minute en soufflerie, <em>enregistrée.</em>",
+    "lead": "Suivez votre temps de vol en soufflerie, ajoutez des sessions individuelles et partagées et gardez un œil sur votre progression.",
+    "fine": "Gratuit. Connectez-vous avec Google ou un lien envoyé par e-mail, sans mot de passe à retenir.",
+    "goToDashboard": "Aller au tableau de bord",
+    "features": {
+      "title": "Tout ce qu'il faut pour suivre votre temps",
+      "subtitle": "Ajoutez un vol en quelques secondes et voyez exactement combien de temps vous avez passé en soufflerie.",
+      "log": {
+        "title": "Enregistrez vos sessions",
+        "description": "Notez vos vols individuels ou en groupe avec la date, les minutes volées et une note facultative."
+      },
+      "totals": {
+        "title": "Consultez vos totaux",
+        "description": "Temps total, individuel et en groupe, toujours à jour au fil de vos entrées."
+      },
+      "fix": {
+        "title": "Corrigez vos erreurs à tout moment",
+        "description": "Modifiez ou supprimez n'importe quelle entrée passée, et vos totaux se mettent à jour aussitôt."
+      }
+    },
+    "steps": {
+      "title": "Comment ça marche",
+      "subtitle": "Trois étapes, et c'est prêt.",
+      "signIn": {
+        "title": "Connectez-vous",
+        "description": "Utilisez votre compte Google."
+      },
+      "addFlight": {
+        "title": "Ajoutez un vol",
+        "description": "Choisissez le type, la date et les minutes."
+      },
+      "watch": {
+        "title": "Regardez-le grandir",
+        "description": "Vos totaux et votre carnet de vols se mettent à jour."
+      }
+    },
+    "preview": {
+      "dashboard": "Tableau de bord",
+      "total": "Total",
+      "individual": "Individuel",
+      "shared": "Groupe",
+      "entryIndividual": "Individuel · 2 nov.",
+      "entryShared": "Groupe · 28 oct."
+    }
+  },
+  "common": {
+    "cancel": "Annuler",
+    "tryAgain": "Réessayer",
+    "edit": "Modifier",
+    "delete": "Supprimer"
+  },
+  "entries": {
+    "deleted": "Entrée supprimée",
+    "undo": "Annuler",
+    "flightCount_one": "{{count}} vol",
+    "flightCount_other": "{{count}} vols",
+    "sort": {
+      "label": "Trier les entrées",
+      "newest": "Plus récentes d'abord",
+      "oldest": "Plus anciennes d'abord",
+      "longest": "Plus longues d'abord"
+    },
+    "filters": {
+      "byType": "Filtrer par type",
+      "all": "Tous",
+      "unpaidOnly": "Impayés uniquement",
+      "byDate": "Filtrer par date",
+      "searchNotes": "Chercher notes",
+      "clear": "Effacer les filtres"
+    },
+    "type": {
+      "individual": "Individuel",
+      "shared": "Groupe",
+      "sharedShort": "groupe",
+      "sessionType": "Type de session : {{type}}"
+    },
+    "payment": {
+      "paid": "Payé",
+      "bonus": "Session offerte",
+      "partial": "Partiellement payé",
+      "unpaid": "Impayé",
+      "uncovered": "{{time}} non couvertes"
+    },
+    "card": {
+      "edit": "Modifier le vol du {{date}}",
+      "delete": "Supprimer le vol du {{date}}"
+    },
+    "state": {
+      "empty": {
+        "title": "Aucun vol enregistré pour l'instant.",
+        "text": "Enregistrez votre première session et vos totaux commenceront à se remplir.",
+        "action": "Enregistrer votre premier vol"
+      },
+      "noMatch": {
+        "title": "Aucun vol trouvé",
+        "text": "Rien ne correspond aux filtres actuels.",
+        "action": "Afficher tous les vols"
+      },
+      "error": {
+        "title": "Erreur de chargement des entrées",
+        "text": "Vérifiez votre connexion et réessayez.",
+        "action": "Réessayer"
+      }
+    },
+    "form": {
+      "createTitle": "Créer une entrée",
+      "editTitle": "Modifier l'entrée",
+      "create": "Créer",
+      "save": "Enregistrer",
+      "type": "Type",
+      "lastUsed": "dernier utilisé",
+      "date": "Date",
+      "today": "Aujourd'hui",
+      "yesterday": "Hier",
+      "minutes": "Minutes",
+      "minutesHint": "choisissez une durée courante ou saisissez la vôtre",
+      "price": "Prix",
+      "optional": "facultatif",
+      "priceHelp": "Sert à calculer ce que vous devez quand un forfait ne couvre pas ce vol.",
+      "note": "Note",
+      "errors": {
+        "typeRequired": "Le type est obligatoire",
+        "dateRequired": "La date est obligatoire",
+        "minutesRequired": "Les minutes sont obligatoires",
+        "minutesMin": "Les minutes doivent être supérieures à 0",
+        "minutesMax": "Les minutes ne peuvent pas dépasser {{max}}",
+        "noteMax": "La note ne peut pas dépasser 300 caractères",
+        "priceNegative": "Le prix ne peut pas être négatif"
+      }
+    },
+    "import": {
+      "title": "Importer des vols",
+      "submit": "Importer",
+      "submitCount_one": "Importer {{count}} vol",
+      "submitCount_other": "Importer {{count}} vols",
+      "defaultTypeLabel": "Les lignes sans type sont importées comme",
+      "defaultType": "Type par défaut",
+      "flights_one": "{{count}} vol",
+      "flights_other": "{{count}} vols",
+      "toImport": "à importer",
+      "duplicatesSkipped_one": "{{count}} vol déjà dans votre carnet, ignoré",
+      "duplicatesSkipped_other": "{{count}} vols déjà dans votre carnet, ignorés",
+      "errorRowsSkipped_one": "{{count}} ligne avec des erreurs, ignorée",
+      "errorRowsSkipped_other": "{{count}} lignes avec des erreurs, ignorées",
+      "errorsLabel": "Lignes avec des erreurs",
+      "errorLine": "Ligne {{line}} : {{message}}",
+      "more": "…et {{count}} de plus",
+      "nothingNew": "Il n'y a rien de nouveau à importer."
+    },
+    "title": "Carnet de vols"
+  },
+  "sync": {
+    "flightsAdded_one": "{{count}} vol ajouté",
+    "flightsAdded_other": "{{count}} vols ajoutés",
+    "toConfirm_one": "{{count}} à confirmer",
+    "toConfirm_other": "{{count}} à confirmer",
+    "daysUnread_one": "{{count}} jour n'a pas pu être lu",
+    "daysUnread_other": "{{count}} jours n'ont pas pu être lus",
+    "upToDate": "Tout est à jour",
+    "block": "La soufflerie n'accepte pas de requêtes pour le moment. La synchronisation est suspendue jusqu'à {{time}}.",
+    "scanPause": "Les analyses doivent être espacées. La prochaine peut commencer à {{time}}.",
+    "dayCount_one": "{{count}} jour",
+    "dayCount_other": "{{count}} jours",
+    "minuteCount_one": "{{count}} minute",
+    "minuteCount_other": "{{count}} minutes",
+    "estimate": "Elle lira {{days}} du planning de la soufflerie, du {{from}} au {{to}}, en environ {{minutes}}. Les jours déjà lus ne sont pas redemandés. Relancez-la pour continuer avec la période suivante.",
+    "history": {
+      "scanning": "Analyse du planning… {{done}} sur {{chunks}}",
+      "alreadyLogged_one": "{{count}} déjà dans votre carnet",
+      "alreadyLogged_other": "{{count}} déjà dans votre carnet",
+      "daysUnreadRetry_one": "{{count}} jour n'a pas pu être lu, relancez l'analyse pour réessayer",
+      "daysUnreadRetry_other": "{{count}} jours n'ont pas pu être lus, relancez l'analyse pour réessayer",
+      "nothingNew": "rien de nouveau trouvé",
+      "stopped": "Analyse arrêtée à {{done}} sur {{chunks}} : {{summary}}",
+      "unreachable": "La soufflerie ne répond plus, analyse suspendue à {{done}} sur {{chunks}} : {{summary}}",
+      "limit": "Analyse suspendue à {{done}} sur {{chunks}} car la limite horaire de requêtes vers la soufflerie a été atteinte. Relancez-la plus tard : {{summary}}",
+      "finished": "Analyse terminée : {{summary}}"
+    },
+    "weekdays": {
+      "0": "Dimanche",
+      "1": "Lundi",
+      "2": "Mardi",
+      "3": "Mercredi",
+      "4": "Jeudi",
+      "5": "Vendredi",
+      "6": "Samedi"
+    },
+    "weekdaysPlural": {
+      "0": "les dimanches",
+      "1": "les lundis",
+      "2": "les mardis",
+      "3": "les mercredis",
+      "4": "les jeudis",
+      "5": "les vendredis",
+      "6": "les samedis"
+    },
+    "schedule": {
+      "everyDay": "Tous les jours sont lus.",
+      "only": "Seuls {{days}} sont lus.",
+      "and": "et",
+      "auto": "{{days}} Elle se synchronise aussi toute seule chaque matin.",
+      "manual": "{{days}} Rien ne se synchronise tout seul : appuyez sur Synchroniser maintenant après votre vol."
+    },
+    "reasons": {
+      "UNVERIFIED": "Trouvé avec un nom de famille ou un alias que vous avez ajouté",
+      "OTHER_USER": "Un autre compte porte le même nom",
+      "DUPLICATE_NAME": "Votre nom apparaît deux fois dans ce créneau",
+      "FIRST_NAME": "Trouvé avec votre seul prénom",
+      "SHARED": "Session partagée"
+    },
+    "startFailed": "Impossible de lancer l'analyse. Réessayez dans un instant.",
+    "stopFailed": "Impossible d'arrêter l'analyse. Réessayez dans un instant."
+  },
+  "pending": {
+    "title": "Vols à confirmer",
+    "myName": "Mon nom",
+    "stopScan": "Arrêter l'analyse",
+    "scanHistory": "Analyser l'historique",
+    "syncing": "Synchronisation…",
+    "syncNow": "Synchroniser maintenant",
+    "chooseNameHint": "Choisissez le nom sous lequel vous apparaissez dans le planning de la soufflerie pour commencer à importer vos vols.",
+    "chooseMyName": "Choisir mon nom",
+    "none": "Aucun vol en attente.",
+    "iFlewLabel": "J'ai volé {{label}}",
+    "iFlewIt": "J'ai volé",
+    "dismissLabel": "Ignorer {{label}}",
+    "dismiss": "Ignorer",
+    "historyComplete": "L'historique de votre planning est entièrement analysé.",
+    "error": "Une erreur s'est produite. Réessayez dans un instant.",
+    "scanTitle": "Analyser l'historique du planning ?",
+    "startScan": "Lancer l'analyse"
+  },
+  "syncSettings": {
+    "saved": "Enregistré",
+    "savedHint": "Utilisé à la prochaine synchronisation du planning.",
+    "saveFailed": "Échec de l'enregistrement",
+    "lockedHint": "Provient de votre compte",
+    "intro": "Vos vols sont retrouvés grâce à votre nom dans le planning de la soufflerie. Votre nom provient de votre compte : vous ne pouvez donc retrouver que vos propres vols.",
+    "firstName": "Prénom",
+    "lastName": "Nom(s) de famille",
+    "lastNamePlaceholder": "Comme sur le planning",
+    "lettersOnly": "Utilisez uniquement des lettres",
+    "noSurname": "Votre compte n'a pas de nom de famille. Les vols trouvés avec celui-ci vous demandent toujours confirmation.",
+    "aliases": "Alias",
+    "removeAlias": "Supprimer l'alias {{alias}}",
+    "aliasPlaceholder": "Un surnom sur le planning",
+    "add": "Ajouter",
+    "aliasHint": "Si la soufflerie vous inscrit sous un surnom. Les vols trouvés avec celui-ci vous demandent toujours confirmation.",
+    "days": "Jours où vous volez",
+    "pickDay": "Choisissez au moins un jour",
+    "daysHint": "Seuls ces jours sont lus pour vous dans la soufflerie. Chaque jour supplémentaire ajoute des requêtes au système du centre.",
+    "lookFor": "Rechercher",
+    "nothingToLookFor": "Le nom de votre compte ne contient aucune lettre exploitable : il n'y a donc rien à rechercher.",
+    "untick": "Décochez tout pour mettre la synchronisation en pause.",
+    "trustFirstName": "Importer les vols qui n'affichent que mon prénom",
+    "trustHint": "Désactivé par défaut : d'autres personnes peuvent avoir le même prénom, ces vols vous demandent donc confirmation.",
+    "alias": {
+      "length": "Utilisez de 2 à 40 caractères",
+      "characters": "Utilisez des lettres, des chiffres, des espaces, des points ou des tirets",
+      "duplicate": "Déjà ajouté"
+    },
+    "name": {
+      "alias": "Alias · demande toujours confirmation",
+      "profile": "Du nom de famille ajouté · demande toujours confirmation",
+      "full": "Nom complet",
+      "first": "Prénom seulement"
+    }
+  },
+  "purchases": {
+    "title": "Achats",
+    "new": "Nouvel achat",
+    "loading": "Chargement des achats…",
+    "unavailable": "Les achats sont indisponibles pour le moment.",
+    "empty": "Aucun achat pour l'instant. Ajoutez un forfait ou un carnet et vos vols impayés seront couverts automatiquement.",
+    "saved": "Achat enregistré",
+    "savedHint": "Les vols qui n'étaient pas payés sont de nouveau couverts.",
+    "saveFailed": "Impossible d'enregistrer l'achat",
+    "deleteFailed": "Impossible de supprimer l'achat",
+    "deleteTitle": "Supprimer l'achat ?",
+    "deleteDescription": "Les vols qu'il couvrait redeviennent impayés, sauf si un autre achat les couvre.",
+    "hoursInPack": "Heures du forfait",
+    "sessionsInBundle": "Sessions du carnet",
+    "perHour": "{{price}} par heure",
+    "perSession": "{{price}} par session",
+    "priceUnknown": "Prix inconnu",
+    "card": {
+      "pack": "Forfait individuel",
+      "bundle": "Carnet de groupe",
+      "pay": ", vous en payez {{count}}",
+      "used": "Utilisé",
+      "usage": "{{used}} utilisés sur {{total}}"
+    },
+    "form": {
+      "editTitle": "Modifier l'achat",
+      "required": "Ce champ est obligatoire",
+      "positive": "Doit être supérieur à 0",
+      "sessionsYouPay": "Sessions que vous payez",
+      "allOfThem": "Toutes",
+      "paidRange": "Entre 1 et le nombre de sessions du carnet",
+      "totalPrice": "Prix total",
+      "priceEach": "Prix unitaire",
+      "noPrice": "Pas encore de prix",
+      "pricePerHour": "Prix par heure",
+      "pricePerSession": "Prix par session",
+      "previewTotal": "Total {{total}}.",
+      "autoCover": "À l'enregistrement, les vols pas encore payés sont couverts automatiquement, en commençant par les plus anciens."
+    }
+  },
+  "payments": {
+    "title": "Paiements",
+    "sessions_one": "{{count}} session",
+    "sessions_other": "{{count}} sessions",
+    "allPaid": "Tout est payé",
+    "unpaidUnknown": "{{units}} impayées · prix inconnu",
+    "owe": "Vous devez {{amount}}",
+    "nothing": "Rien",
+    "pending": "En attente",
+    "type": {
+      "INDIVIDUAL": "Individuel",
+      "SHARED": "Groupe"
+    },
+    "unavailable": "L'état des paiements est indisponible pour le moment. Vos vols ne sont pas affectés.",
+    "coveredAria": "{{percent}} % des vols {{type}} couverts",
+    "coveredOf": "{{covered}} couvertes sur {{flown}}",
+    "coveredOfFlown": "couvertes sur {{flown}} volées",
+    "showUnpaid": "Voir les impayés",
+    "showUnpaidFlights": "Voir les vols impayés",
+    "stats": {
+      "paid": "Payé",
+      "leftInPacks": "Restant dans les forfaits",
+      "stillToPay": "Reste à payer"
+    }
+  },
+  "reports": {
+    "cards": {
+      "total": {
+        "label": "Total",
+        "description": "Temps total cumulé en soufflerie."
+      },
+      "individual": {
+        "label": "Individuel",
+        "description": "Vols effectués avec un instructeur."
+      },
+      "shared": {
+        "label": "Groupe",
+        "description": "Vols effectués avec d'autres parachutistes."
+      }
+    },
+    "error": "Erreur de chargement des rapports. Veuillez réessayer plus tard.",
+    "trend": "+{{duration}} ce mois-ci",
+    "noFlightsThisMonth": "Aucun vol ce mois-ci"
+  },
+  "chart": {
+    "title": "Heures par mois",
+    "legend": "Légende",
+    "empty": "Aucun vol au cours des 12 derniers mois.",
+    "columns": "Heures par mois, mois par mois",
+    "pointAria": "{{month}} : {{total}} (individuel {{individual}}, groupe {{shared}})",
+    "total": "Total {{time}}",
+    "individual": "Individuel {{time}}",
+    "shared": "Groupe {{time}}"
+  },
+  "heatmap": {
+    "weekdays": {
+      "mon": "Lun",
+      "wed": "Mer",
+      "fri": "Ven"
+    },
+    "summary_one": "{{count}} vol au cours de la dernière année",
+    "summary_other": "{{count}} vols au cours de la dernière année",
+    "viewLog": "Voir le carnet complet",
+    "activity": "Activité : {{summary}}",
+    "onDay": "{{time}} le {{date}}",
+    "openInLog": "{{time}} le {{date}}, ouvrir dans le carnet de vols",
+    "noFlightsOn": "Aucun vol le {{date}}",
+    "less": "Moins",
+    "more": "Plus"
+  },
+  "csv": {
+    "empty": "Le fichier est vide.",
+    "noHeader": "Aucune ligne d'en-tête trouvée. Le fichier doit contenir une ligne avec au moins une colonne de date et une colonne de minutes (date, minutes, type, note).",
+    "tooManyRows": "Le fichier contient plus de {{max}} lignes. Découpez-le et importez-le en plusieurs fois.",
+    "table": " (tableau {{n}})",
+    "missingDate": "date manquante",
+    "noYear": "la date « {{value}} » n'a pas d'année",
+    "invalidDate": "date invalide « {{value}} »",
+    "missingMinutes": "minutes manquantes",
+    "minutesRange": "les minutes « {{value}} » doivent être un nombre entier de 1 à {{max}}",
+    "unknownType": "type inconnu « {{value}} »",
+    "noteLong": "la note dépasse {{max}} caractères",
+    "readFailed": "Impossible de lire le fichier",
+    "importDone": "Import terminé",
+    "importDoneCount_one": "{{count}} vol ajouté à votre carnet.",
+    "importDoneCount_other": "{{count}} vols ajoutés à votre carnet.",
+    "importFailed": "Échec de l'import",
+    "importFailedHint": "{{reason}}Certains vols ont peut-être été enregistrés. Importez à nouveau le fichier : les vols déjà dans votre carnet sont ignorés.",
+    "fileLabel": "Fichier CSV à importer"
+  },
+  "data": {
+    "title": "Importer et exporter",
+    "lead": "Importez vos vols depuis un tableur, ou exportez-les vers un tableur.",
+    "step1": {
+      "title": "Téléchargez le modèle",
+      "text": "Un CSV avec la ligne d'en-tête et deux vols d'exemple. Ouvrez-le dans Excel, Numbers ou Google Sheets.",
+      "button": "Télécharger le modèle"
+    },
+    "step2": {
+      "title": "Remplissez vos vols",
+      "text": "Une ligne par vol. Gardez la première ligne telle quelle et supprimez les deux exemples.",
+      "caption": "Colonnes du modèle avec un exemple"
+    },
+    "required": "Obligatoire",
+    "optional": "Facultatif",
+    "exampleNote": "Première session",
+    "rules": {
+      "date": "<strong>date</strong> : <code>2026-03-09</code>, ou jour en premier comme <code>09/03/26</code>. Une date sans année est ignorée.",
+      "type": "<strong>type</strong> : <code>INDIVIDUAL</code> (individuel) ou <code>SHARED</code> (groupe). S'il est vide, vous en choisissez un pour ces lignes.",
+      "minutes": "<strong>minutes</strong> : temps de vol en minutes, jusqu'à 1440."
+    },
+    "step3": {
+      "title": "Importez-le et vérifiez l'aperçu",
+      "text": "Avant tout enregistrement, vous voyez combien de vols seront ajoutés et quelles lignes sont ignorées. Les vols déjà dans votre carnet sont ignorés : importer deux fois le même fichier ne pose donc aucun problème.",
+      "button": "Choisir un fichier CSV"
+    },
+    "export": {
+      "title": "Exporter",
+      "text": "Tout votre carnet en CSV, au même format que le modèle.",
+      "button": "Exporter en CSV"
+    }
   }
 }

@@ -12,18 +12,16 @@ import {
 import { FormDialog } from '@components/ui/form-dialog.tsx';
 import { splitNewEntries } from '@services/entriesService/entries.csv.ts';
 import { type EntryType } from '@services/entriesService/entries.service.types.ts';
+import { useTranslation } from 'react-i18next';
 import styles from './ImportEntriesDialog.module.css';
 import { type ImportEntriesDialogProps } from './ImportEntriesDialog.types.ts';
 
 const MAX_LISTED_ERRORS = 50;
 
-const TYPE_OPTIONS: { value: EntryType; label: string }[] = [
-  { value: 'INDIVIDUAL', label: '1-on-1' },
-  { value: 'SHARED', label: 'Group' },
+const TYPE_OPTIONS: { value: EntryType; labelKey: string }[] = [
+  { value: 'INDIVIDUAL', labelKey: 'entries.type.individual' },
+  { value: 'SHARED', labelKey: 'entries.type.shared' },
 ];
-
-const plural = (count: number, one: string, many: string) =>
-  `${count} ${count === 1 ? one : many}`;
 
 export const ImportEntriesDialog = ({
   open,
@@ -34,6 +32,7 @@ export const ImportEntriesDialog = ({
   onConfirm,
   onClose,
 }: ImportEntriesDialogProps) => {
+  const { t } = useTranslation();
   const [defaultType, setDefaultType] = useState<EntryType>('INDIVIDUAL');
 
   const needsDefaultType = parsed.entries.some((entry) => !entry.type);
@@ -57,13 +56,13 @@ export const ImportEntriesDialog = ({
         if (!details.open && !isLoading) onClose();
       }}
       onCancel={onClose}
-      title="Import flights"
+      title={t('entries.import.title')}
       submitText={
         fresh.length > 0
-          ? `Import ${plural(fresh.length, 'flight', 'flights')}`
-          : 'Import'
+          ? t('entries.import.submitCount', { count: fresh.length })
+          : t('entries.import.submit')
       }
-      cancelText="Cancel"
+      cancelText={t('common.cancel')}
       isLoading={isLoading}
       isSubmitDisabled={fresh.length === 0 || !!parsed.fatalError}
       backdropProps={entryDialogBackdropStyles}
@@ -86,8 +85,12 @@ export const ImportEntriesDialog = ({
         <>
           {needsDefaultType && (
             <div className={styles.importEntriesDialogTypeRow}>
-              <span>Rows without a type are imported as</span>
-              <Flex gap="2" role="group" aria-label="Default type">
+              <span>{t('entries.import.defaultTypeLabel')}</span>
+              <Flex
+                gap="2"
+                role="group"
+                aria-label={t('entries.import.defaultType')}
+              >
                 {TYPE_OPTIONS.map((option) => (
                   <Button
                     key={option.value}
@@ -101,7 +104,7 @@ export const ImportEntriesDialog = ({
                     aria-pressed={defaultType === option.value}
                     onClick={() => setDefaultType(option.value)}
                   >
-                    {option.label}
+                    {t(option.labelKey)}
                   </Button>
                 ))}
               </Flex>
@@ -110,8 +113,10 @@ export const ImportEntriesDialog = ({
 
           <ul className={styles.importEntriesDialogSummary}>
             <li>
-              <strong>{plural(fresh.length, 'flight', 'flights')}</strong> to
-              import
+              <strong>
+                {t('entries.import.flights', { count: fresh.length })}
+              </strong>{' '}
+              {t('entries.import.toImport')}
               {fresh.length > 0 && (
                 <span className={styles.importEntriesDialogMuted}>
                   {' '}
@@ -121,14 +126,16 @@ export const ImportEntriesDialog = ({
             </li>
             {duplicates.length > 0 && (
               <li className={styles.importEntriesDialogMuted}>
-                {plural(duplicates.length, 'flight', 'flights')} already in your
-                log, skipped
+                {t('entries.import.duplicatesSkipped', {
+                  count: duplicates.length,
+                })}
               </li>
             )}
             {parsed.errors.length > 0 && (
               <li>
-                {plural(parsed.errors.length, 'row', 'rows')} with errors,
-                skipped
+                {t('entries.import.errorRowsSkipped', {
+                  count: parsed.errors.length,
+                })}
               </li>
             )}
           </ul>
@@ -136,20 +143,25 @@ export const ImportEntriesDialog = ({
           {listedErrors.length > 0 && (
             <ul
               className={styles.importEntriesDialogErrors}
-              aria-label="Rows with errors"
+              aria-label={t('entries.import.errorsLabel')}
             >
               {listedErrors.map((error) => (
                 <li key={error.line}>
-                  Line {error.line}: {error.message}
+                  {t('entries.import.errorLine', {
+                    line: error.line,
+                    message: error.message,
+                  })}
                 </li>
               ))}
-              {hiddenErrors > 0 && <li>…and {hiddenErrors} more</li>}
+              {hiddenErrors > 0 && (
+                <li>{t('entries.import.more', { count: hiddenErrors })}</li>
+              )}
             </ul>
           )}
 
           {fresh.length === 0 && parsed.errors.length === 0 && (
             <p className={styles.importEntriesDialogHint}>
-              There is nothing new to import.
+              {t('entries.import.nothingNew')}
             </p>
           )}
         </>

@@ -17,8 +17,10 @@ import { useDashboardData } from '@hooks/useDashboard/useDashboard.ts';
 import { useDashboardUI } from '@hooks/useDashboardUI/useDashboardUI.ts';
 import { useEntriesFilters } from '@hooks/useEntriesFilters/useEntriesFilters.ts';
 import { type Entry } from '@services/entriesService/entries.service.types.ts';
+import { useTranslation } from 'react-i18next';
 
 export const Entries = () => {
+  const { t } = useTranslation();
   const { entries, entriesError, refetchEntries, deleteEntry, createEntry } =
     useDashboardData();
 
@@ -44,12 +46,12 @@ export const Entries = () => {
     await deleteEntry(entry.id);
 
     toaster.create({
-      title: 'Entry deleted',
+      title: t('entries.deleted'),
       description: `${formatMinutes(entry.minutes)} · ${formatEntryDate(entry.date)}`,
       duration: UNDO_DURATION_MS,
       closable: true,
       action: {
-        label: 'Undo',
+        label: t('entries.undo'),
         onClick: () => {
           void createEntry({
             type: entry.type,
@@ -115,7 +117,7 @@ export const Entries = () => {
         <EntriesMonth
           key={group.key}
           label={group.label}
-          summary={`${formatMinutes(group.totalMinutes)} · ${group.entries.length} ${group.entries.length === 1 ? 'flight' : 'flights'}`}
+          summary={`${formatMinutes(group.totalMinutes)} · ${t('entries.flightCount', { count: group.entries.length })}`}
         >
           {group.entries.map((entry) => (
             <EntriesCard key={entry.id}>

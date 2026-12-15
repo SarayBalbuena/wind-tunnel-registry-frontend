@@ -2,11 +2,12 @@ import { type CSSProperties } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDashboardData } from '@hooks/useDashboard/useDashboard';
 import { getVariantClass } from '@services/utils/getVariantClass.ts';
+import { useTranslation } from 'react-i18next';
 import {
   formatUnits,
   getCoveredPercent,
   getPaymentSummary,
-  PAYMENT_TYPE_LABELS,
+  PAYMENT_TYPE_LABEL_KEYS,
 } from './PaymentStatus.helpers.ts';
 import styles from './PaymentStatus.module.css';
 
@@ -18,6 +19,8 @@ interface PaymentStatusProps {
 export const PaymentStatus = ({
   hideWhenUnavailable = false,
 }: PaymentStatusProps) => {
+  const { t } = useTranslation();
+
   const {
     paymentStatus,
     isPaymentStatusLoading,
@@ -34,7 +37,7 @@ export const PaymentStatus = ({
         aria-busy="true"
         data-testid="payment-status-loading"
       >
-        <h2 className={styles.paymentStatusTitle}>Payments</h2>
+        <h2 className={styles.paymentStatusTitle}>{t('payments.title')}</h2>
       </section>
     );
   }
@@ -47,17 +50,14 @@ export const PaymentStatus = ({
         className={`${styles.paymentStatusPanel} ${styles.paymentStatusUnavailable}`}
         data-testid="payment-status-error"
       >
-        <h2 className={styles.paymentStatusTitle}>Payments</h2>
-        <p className={styles.paymentStatusMuted}>
-          Payment status is unavailable right now. Your flights are not
-          affected.
-        </p>
+        <h2 className={styles.paymentStatusTitle}>{t('payments.title')}</h2>
+        <p className={styles.paymentStatusMuted}>{t('payments.unavailable')}</p>
         <button
           type="button"
           className={styles.paymentStatusLink}
           onClick={() => refetchPaymentStatus()}
         >
-          Try again
+          {t('common.tryAgain')}
         </button>
       </section>
     );
@@ -65,13 +65,13 @@ export const PaymentStatus = ({
 
   return (
     <section className={styles.paymentStatusPanel} data-testid="payment-status">
-      <h2 className={styles.paymentStatusTitle}>Payments</h2>
+      <h2 className={styles.paymentStatusTitle}>{t('payments.title')}</h2>
 
       <ul className={styles.paymentStatusRows}>
         {paymentStatus.byType.map((status) => {
           const summary = getPaymentSummary(status);
           const percent = getCoveredPercent(status);
-          const label = PAYMENT_TYPE_LABELS[status.type];
+          const label = t(PAYMENT_TYPE_LABEL_KEYS[status.type]);
 
           return (
             <li
@@ -83,7 +83,7 @@ export const PaymentStatus = ({
                 className={styles.paymentStatusRing}
                 style={{ '--covered': `${percent}%` } as CSSProperties}
                 role="img"
-                aria-label={`${percent}% of ${label} flights covered`}
+                aria-label={t('payments.coveredAria', { percent, type: label })}
               >
                 <span className={styles.paymentStatusRingValue}>
                   {percent}%
@@ -98,8 +98,10 @@ export const PaymentStatus = ({
                   {summary.text}
                 </span>
                 <span className={styles.paymentStatusMuted}>
-                  {formatUnits(status.covered, status.unit)} of{' '}
-                  {formatUnits(status.flown, status.unit)} covered
+                  {t('payments.coveredOf', {
+                    covered: formatUnits(status.covered, status.unit),
+                    flown: formatUnits(status.flown, status.unit),
+                  })}
                 </span>
               </div>
 
@@ -109,7 +111,7 @@ export const PaymentStatus = ({
                   className={styles.paymentStatusLink}
                   onClick={() => navigate(`/log?type=${status.type}&unpaid=1`)}
                 >
-                  Show unpaid
+                  {t('payments.showUnpaid')}
                 </button>
               )}
             </li>

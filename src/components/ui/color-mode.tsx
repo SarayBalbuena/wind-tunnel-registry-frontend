@@ -1,4 +1,6 @@
-'use client';
+import { useTranslation } from 'react-i18next';
+
+('use client');
 
 import * as React from 'react';
 import {
@@ -66,12 +68,13 @@ export const ColorModeButton = React.forwardRef<
   ColorModeButtonProps
 >(function ColorModeButton(props, ref) {
   const { toggleColorMode } = useColorMode();
+  const { t } = useTranslation();
   return (
     <ClientOnly fallback={<Skeleton boxSize="9" />}>
       <IconButton
         onClick={toggleColorMode}
         variant="ghost"
-        aria-label="Toggle color mode"
+        aria-label={t('userMenu.toggleColorMode')}
         size="sm"
         ref={ref}
         {...props}

@@ -171,7 +171,11 @@
     flex: 1 0 100%;
   }
 
+  /* `flex: none` on the base rule would size the row to its content and push
+     long labels (e.g. French "Synchroniser maintenant") past the card edge;
+     let it shrink to the card so flex-wrap can wrap the links */
   .pendingSessionsHeader .pendingSessionsActions {
+    flex: 1 1 100%;
     flex-wrap: wrap;
     gap: 0 18px;
   }
