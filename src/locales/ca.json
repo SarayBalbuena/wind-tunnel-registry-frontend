@@ -198,5 +198,120 @@
       "nothingNew": "No hi ha res de nou per importar."
     },
     "title": "Registre de vols"
+  },
+  "sync": {
+    "flightsAdded_one": "{{count}} vol afegit",
+    "flightsAdded_other": "{{count}} vols afegits",
+    "toConfirm_one": "{{count}} per confirmar",
+    "toConfirm_other": "{{count}} per confirmar",
+    "daysUnread_one": "No s'ha pogut llegir {{count}} dia",
+    "daysUnread_other": "No s'han pogut llegir {{count}} dies",
+    "upToDate": "Tot està al dia",
+    "block": "El túnel no accepta sol·licituds ara mateix. La sincronització està en pausa fins a les {{time}}.",
+    "scanPause": "Els escaneigs necessiten una pausa entre ells. El següent pot començar a les {{time}}.",
+    "dayCount_one": "{{count}} dia",
+    "dayCount_other": "{{count}} dies",
+    "minuteCount_one": "{{count}} minut",
+    "minuteCount_other": "{{count}} minuts",
+    "estimate": "Llegirà {{days}} de l'horari del túnel, del {{from}} al {{to}}, en uns {{minutes}}. Els dies ja llegits abans no es tornen a consultar. Executa-ho de nou per continuar amb el període següent.",
+    "history": {
+      "scanning": "Escanejant l'horari… {{done}} de {{chunks}}",
+      "alreadyLogged_one": "{{count}} ja és al teu registre",
+      "alreadyLogged_other": "{{count}} ja són al teu registre",
+      "daysUnreadRetry_one": "No s'ha pogut llegir {{count}} dia, torna a escanejar per reintentar-ho",
+      "daysUnreadRetry_other": "No s'han pogut llegir {{count}} dies, torna a escanejar per reintentar-ho",
+      "nothingNew": "no s'ha trobat res de nou",
+      "stopped": "Escaneig aturat a {{done}} de {{chunks}}: {{summary}}",
+      "unreachable": "El túnel ha deixat de respondre, escaneig en pausa a {{done}} de {{chunks}}: {{summary}}",
+      "limit": "Escaneig en pausa a {{done}} de {{chunks}} perquè s'ha assolit el límit horari de sol·licituds al túnel. Torna-ho a executar més tard: {{summary}}",
+      "finished": "Escaneig acabat: {{summary}}"
+    },
+    "weekdays": {
+      "0": "Diumenge",
+      "1": "Dilluns",
+      "2": "Dimarts",
+      "3": "Dimecres",
+      "4": "Dijous",
+      "5": "Divendres",
+      "6": "Dissabte"
+    },
+    "weekdaysPlural": {
+      "0": "els diumenges",
+      "1": "els dilluns",
+      "2": "els dimarts",
+      "3": "els dimecres",
+      "4": "els dijous",
+      "5": "els divendres",
+      "6": "els dissabtes"
+    },
+    "schedule": {
+      "everyDay": "Es llegeix cada dia.",
+      "only": "Només es llegeixen {{days}}.",
+      "and": "i",
+      "auto": "{{days}} També se sincronitza sol cada matí.",
+      "manual": "{{days}} Res se sincronitza sol: prem Sincronitza ara després de volar."
+    },
+    "reasons": {
+      "UNVERIFIED": "Trobat amb un cognom o àlies que has afegit",
+      "OTHER_USER": "Un altre compte té el mateix nom",
+      "DUPLICATE_NAME": "El teu nom apareix dues vegades en aquest torn",
+      "FIRST_NAME": "Trobat només amb el teu nom",
+      "SHARED": "Sessió compartida"
+    }
+  },
+  "pending": {
+    "title": "Vols per confirmar",
+    "myName": "El meu nom",
+    "stopScan": "Atura l'escaneig",
+    "scanHistory": "Escaneja l'historial",
+    "syncing": "Sincronitzant…",
+    "syncNow": "Sincronitza ara",
+    "chooseNameHint": "Tria el nom amb què apareixes a l'horari del túnel per començar a importar els teus vols.",
+    "chooseMyName": "Tria el meu nom",
+    "none": "No tens cap vol pendent.",
+    "iFlewLabel": "Vaig volar {{label}}",
+    "iFlewIt": "Vaig volar",
+    "dismissLabel": "Descarta {{label}}",
+    "dismiss": "Descarta",
+    "historyComplete": "L'historial del teu horari està escanejat del tot.",
+    "error": "Alguna cosa ha anat malament. Torna-ho a provar d'aquí a un moment.",
+    "scanTitle": "Vols escanejar l'historial de l'horari?",
+    "startScan": "Inicia l'escaneig"
+  },
+  "syncSettings": {
+    "saved": "Desat",
+    "savedHint": "S'utilitzarà la propera vegada que se sincronitzi l'horari.",
+    "saveFailed": "No s'ha pogut desar",
+    "lockedHint": "Ve del teu compte",
+    "intro": "Els teus vols es troben pel teu nom a l'horari del túnel. El teu nom ve del teu compte, així que només pots trobar els teus propis vols.",
+    "firstName": "Nom",
+    "lastName": "Cognom(s)",
+    "lastNamePlaceholder": "Com a l'horari",
+    "lettersOnly": "Utilitza només lletres",
+    "noSurname": "El teu compte no té cognom. Els vols trobats amb ell sempre et pregunten abans.",
+    "aliases": "Àlies",
+    "removeAlias": "Treu l'àlies {{alias}}",
+    "aliasPlaceholder": "Un sobrenom a l'horari",
+    "add": "Afegeix",
+    "aliasHint": "Per si el túnel t'escriu amb un sobrenom. Els vols trobats amb ell sempre et pregunten abans.",
+    "days": "Dies que vols",
+    "pickDay": "Tria almenys un dia",
+    "daysHint": "Només es llegeixen del túnel aquests dies. Cada dia extra suposa més sol·licituds al sistema del centre.",
+    "lookFor": "Cerca",
+    "nothingToLookFor": "El nom del teu compte no té lletres utilitzables, així que no hi ha res a cercar.",
+    "untick": "Desmarca-ho tot per pausar la sincronització.",
+    "trustFirstName": "Importa els vols que només mostren el meu nom",
+    "trustHint": "Desactivat per defecte: altres persones poden compartir el teu nom, així que aquests vols et pregunten abans.",
+    "alias": {
+      "length": "Utilitza entre 2 i 40 caràcters",
+      "characters": "Utilitza lletres, números, espais, punts o guions",
+      "duplicate": "Ja afegit"
+    },
+    "name": {
+      "alias": "Àlies · sempre pregunta abans",
+      "profile": "Del cognom que has afegit · sempre pregunta abans",
+      "full": "Nom complet",
+      "first": "Només el nom"
+    }
   }
 }

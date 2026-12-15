@@ -198,5 +198,120 @@
       "nothingNew": "There is nothing new to import."
     },
     "title": "Flight Log"
+  },
+  "sync": {
+    "flightsAdded_one": "{{count}} flight added",
+    "flightsAdded_other": "{{count}} flights added",
+    "toConfirm_one": "{{count}} to confirm",
+    "toConfirm_other": "{{count}} to confirm",
+    "daysUnread_one": "{{count}} day could not be read",
+    "daysUnread_other": "{{count}} days could not be read",
+    "upToDate": "Everything is up to date",
+    "block": "The tunnel is not accepting requests right now. Syncing is paused until {{time}}.",
+    "scanPause": "Scans need a pause between them. The next one can start at {{time}}.",
+    "dayCount_one": "{{count}} day",
+    "dayCount_other": "{{count}} days",
+    "minuteCount_one": "{{count}} minute",
+    "minuteCount_other": "{{count}} minutes",
+    "estimate": "It will read {{days}} of the tunnel schedule, from {{from}} to {{to}}, in about {{minutes}}. Days already read before are not asked again. Run it again to continue with the next period.",
+    "history": {
+      "scanning": "Scanning the schedule… {{done}} of {{chunks}}",
+      "alreadyLogged_one": "{{count}} already in your logbook",
+      "alreadyLogged_other": "{{count}} already in your logbook",
+      "daysUnreadRetry_one": "{{count}} day could not be read, scan again to retry",
+      "daysUnreadRetry_other": "{{count}} days could not be read, scan again to retry",
+      "nothingNew": "nothing new found",
+      "stopped": "Scan stopped at {{done}} of {{chunks}}: {{summary}}",
+      "unreachable": "The tunnel stopped answering, scan paused at {{done}} of {{chunks}}: {{summary}}",
+      "limit": "Scan paused at {{done}} of {{chunks}} because the hourly limit of requests to the tunnel was reached. Run it again later: {{summary}}",
+      "finished": "Scan finished: {{summary}}"
+    },
+    "weekdays": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+    },
+    "weekdaysPlural": {
+      "0": "Sundays",
+      "1": "Mondays",
+      "2": "Tuesdays",
+      "3": "Wednesdays",
+      "4": "Thursdays",
+      "5": "Fridays",
+      "6": "Saturdays"
+    },
+    "schedule": {
+      "everyDay": "Every day is read.",
+      "only": "Only {{days}} are read.",
+      "and": "and",
+      "auto": "{{days}} It also syncs by itself every morning.",
+      "manual": "{{days}} Nothing syncs by itself: press Sync now after you fly."
+    },
+    "reasons": {
+      "UNVERIFIED": "Found with a surname or alias you added",
+      "OTHER_USER": "Another account has the same name",
+      "DUPLICATE_NAME": "Your name appears twice in this slot",
+      "FIRST_NAME": "Found with your first name only",
+      "SHARED": "Shared session"
+    }
+  },
+  "pending": {
+    "title": "Flights to confirm",
+    "myName": "My name",
+    "stopScan": "Stop scan",
+    "scanHistory": "Scan history",
+    "syncing": "Syncing…",
+    "syncNow": "Sync now",
+    "chooseNameHint": "Choose the name you appear under on the tunnel schedule to start importing your flights.",
+    "chooseMyName": "Choose my name",
+    "none": "No flights waiting for you.",
+    "iFlewLabel": "I flew {{label}}",
+    "iFlewIt": "I flew it",
+    "dismissLabel": "Dismiss {{label}}",
+    "dismiss": "Dismiss",
+    "historyComplete": "Your schedule history is fully scanned.",
+    "error": "Something went wrong. Try again in a moment.",
+    "scanTitle": "Scan the schedule history?",
+    "startScan": "Start scan"
+  },
+  "syncSettings": {
+    "saved": "Saved",
+    "savedHint": "Used the next time the schedule syncs.",
+    "saveFailed": "Could not save",
+    "lockedHint": "From your account",
+    "intro": "Your flights are found by your name on the tunnel schedule. Your name comes from your account, so you can only find your own flights.",
+    "firstName": "First name",
+    "lastName": "Surname(s)",
+    "lastNamePlaceholder": "As on the schedule",
+    "lettersOnly": "Use letters only",
+    "noSurname": "Your account has no surname. Flights found with it always ask you first.",
+    "aliases": "Aliases",
+    "removeAlias": "Remove alias {{alias}}",
+    "aliasPlaceholder": "A nickname on the schedule",
+    "add": "Add",
+    "aliasHint": "If the tunnel writes you under a nickname. Flights found with it always ask you first.",
+    "days": "Days you fly",
+    "pickDay": "Pick at least one day",
+    "daysHint": "Only these days are read from the tunnel for you. Each extra day means more requests to the centre's system.",
+    "lookFor": "Look for",
+    "nothingToLookFor": "Your account name has no usable letters, so there is nothing to look for.",
+    "untick": "Untick all to pause the sync.",
+    "trustFirstName": "Import flights that only show my first name",
+    "trustHint": "Off by default: other people may share your first name, so those flights ask you first.",
+    "alias": {
+      "length": "Use 2 to 40 characters",
+      "characters": "Use letters, numbers, spaces, dots or hyphens",
+      "duplicate": "Already added"
+    },
+    "name": {
+      "alias": "Alias · always asks first",
+      "profile": "From the surname you added · always asks first",
+      "full": "Full name",
+      "first": "First name only"
+    }
   }
 }

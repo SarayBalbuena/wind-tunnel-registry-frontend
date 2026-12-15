@@ -5,6 +5,7 @@ import { usePendingSlots } from '@hooks/usePendingSlots/usePendingSlots';
 import { useSyncActions } from '@hooks/useSyncActions/useSyncActions';
 import { useSyncHistory } from '@hooks/useSyncHistory/useSyncHistory';
 import { useSyncSettings } from '@hooks/useSyncSettings/useSyncSettings';
+import { useTranslation } from 'react-i18next';
 import {
   activeBlock,
   describeBlock,
@@ -25,6 +26,7 @@ import styles from './PendingSessions.module.css';
  * available, so the summary never shows a broken or useless card.
  */
 export const PendingSessions = () => {
+  const { t } = useTranslation();
   const {
     settings,
     isLoading: isSettingsLoading,
@@ -67,7 +69,7 @@ export const PendingSessions = () => {
       data-testid="pending-sessions"
     >
       <header className={styles.pendingSessionsHeader}>
-        <h2 className={styles.pendingSessionsTitle}>Flights to confirm</h2>
+        <h2 className={styles.pendingSessionsTitle}>{t('pending.title')}</h2>
         <div className={styles.pendingSessionsActions}>
           {hasNames && (
             <button
@@ -75,7 +77,7 @@ export const PendingSessions = () => {
               className={styles.pendingSessionsLink}
               onClick={() => setIsSettingsOpen(true)}
             >
-              My name
+              {t('pending.myName')}
             </button>
           )}
           {hasNames && (isRunning || !isHistoryComplete) && (
@@ -92,7 +94,7 @@ export const PendingSessions = () => {
               }
               disabled={!isRunning && (Boolean(block) || Boolean(scanPause))}
             >
-              {isRunning ? 'Stop scan' : 'Scan history'}
+              {isRunning ? t('pending.stopScan') : t('pending.scanHistory')}
             </button>
           )}
           <button
@@ -101,7 +103,7 @@ export const PendingSessions = () => {
             onClick={syncNow}
             disabled={isSyncing || !hasNames || Boolean(block)}
           >
-            {isSyncing ? 'Syncing…' : 'Sync now'}
+            {isSyncing ? t('pending.syncing') : t('pending.syncNow')}
           </button>
         </div>
       </header>
@@ -123,21 +125,18 @@ export const PendingSessions = () => {
       {!hasNames ? (
         <div className={styles.pendingSessionsSetup}>
           <p className={styles.pendingSessionsMuted}>
-            Choose the name you appear under on the tunnel schedule to start
-            importing your flights.
+            {t('pending.chooseNameHint')}
           </p>
           <button
             type="button"
             className={styles.pendingSessionsPrimary}
             onClick={() => setIsSettingsOpen(true)}
           >
-            Choose my name
+            {t('pending.chooseMyName')}
           </button>
         </div>
       ) : pendingSlots.length === 0 ? (
-        <p className={styles.pendingSessionsMuted}>
-          No flights waiting for you.
-        </p>
+        <p className={styles.pendingSessionsMuted}>{t('pending.none')}</p>
       ) : (
         <ul className={styles.pendingSessionsRows}>
           {pendingSlots.map((slot) => {
@@ -160,18 +159,18 @@ export const PendingSessions = () => {
                     className={styles.pendingSessionsPrimary}
                     onClick={() => confirm(slot.id)}
                     disabled={busy}
-                    aria-label={`I flew ${label}`}
+                    aria-label={t('pending.iFlewLabel', { label })}
                   >
-                    I flew it
+                    {t('pending.iFlewIt')}
                   </button>
                   <button
                     type="button"
                     className={styles.pendingSessionsLink}
                     onClick={() => dismiss(slot.id)}
                     disabled={busy}
-                    aria-label={`Dismiss ${label}`}
+                    aria-label={t('pending.dismissLabel', { label })}
                   >
-                    Dismiss
+                    {t('pending.dismiss')}
                   </button>
                 </div>
               </li>
@@ -194,7 +193,7 @@ export const PendingSessions = () => {
           className={styles.pendingSessionsMuted}
           data-testid="history-complete"
         >
-          Your schedule history is fully scanned.
+          {t('pending.historyComplete')}
         </p>
       )}
       {history && history.chunks > 0 && (
@@ -213,7 +212,7 @@ export const PendingSessions = () => {
       )}
       {actionError && (
         <p className={styles.pendingSessionsErrorText} role="alert">
-          Something went wrong. Try again in a moment.
+          {t('pending.error')}
         </p>
       )}
       {lastResult && !actionError && (
@@ -224,9 +223,9 @@ export const PendingSessions = () => {
       {estimate && (
         <ConfirmDialog
           open={isScanDialogOpen}
-          title="Scan the schedule history?"
+          title={t('pending.scanTitle')}
           description={describeEstimate(estimate)}
-          confirmText="Start scan"
+          confirmText={t('pending.startScan')}
           colorPalette="blue"
           onConfirm={async () => {
             setIsScanDialogOpen(false);
