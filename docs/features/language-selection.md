@@ -95,6 +95,12 @@
   - **When** the user logs in from another browser or device
   - **Then** it is still undefined whether they should get their language back. Pending: profile endpoint in the backend (`TODO(backend)` in `src/i18n/i18n.helpers.ts`).
 
+- [ ] **AC-15: Long French texts do not overflow the card on mobile** `layer: ac`
+  - **Given** the active language is `fr`, the screen width is 390 px and "Vols à confirmer" is shown
+  - **When** the action row "Mon nom", "Analyser l'historique" and "Synchroniser maintenant" is viewed
+  - **Then** the right edge of "Synchroniser maintenant" stays within the 390 px (before it ended at x=420; in `en` it ends at x=271) and the row wraps without cutting any text. `derived`: found on the preview while checking AC-11 at 390 px
+  - **And** at 320 px, in "Paiements", the title "Individuel" fits on one line (height 21 px, not 42 px) and "Voir les impayés" goes below the text, not beside it (before it left the text column 63 px wide; in `en` it was 85 px). `derived`: found on the preview while checking AC-11 at 320 px
+
 ## Manual checks
 - [ ] The user menu with the language group is not cut off and does not overflow at 320 px, 768 px and 1440 px, in light and dark themes.
 - [ ] The `ca` and `fr` translations sound natural to a native speaker.

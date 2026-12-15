@@ -137,3 +137,19 @@
 .paymentStatusUnavailable {
   align-items: flex-start;
 }
+
+@media (max-width: 480px) {
+  /* The "show unpaid" link goes under the text instead of squeezing it:
+     at 320 px the French label ("Voir les impayés", 103 px) left the text
+     column 63 px wide and split "Individuel" mid-word. */
+  .paymentStatusRow {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .paymentStatusLink {
+    flex: 1 0 100%;
+    padding-left: 66px; /* ring 52px + row gap 14px, so it lines up with the text */
+    text-align: left;
+  }
+}
