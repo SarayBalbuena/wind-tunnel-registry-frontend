@@ -111,3 +111,7 @@ The app is a static Vite build hosted on Vercel. `vercel.json` proxies `/api/*` 
 - Run `pnpm lint`, `pnpm build` and `pnpm test -- --run` before opening a PR. CI runs the same checks.
 - Use Conventional Commits for commit messages, for example `feat(entries): ...`.
 - Follow the [styleguide](docs/styleguide/README.md).
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
