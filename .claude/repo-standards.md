@@ -23,6 +23,10 @@ pnpm test -- --run   # one run, never watch mode
 
 - Invoke the `verify-code` skill first (Biome, import rules, build, tests). It is mandatory before every commit and PR; the commands above are what it runs.
 
+## Review before the PR
+
+- Before opening a PR, review the change with the `code-reviewer` agent or `/code-review`, guided by `REVIEW.md`. Fix what it finds in the same branch, then open the PR. Say in the PR body that the review ran and what it found.
+
 ## Commit scopes
 
 `entries`, `reports`, `auth`, `layout`, `user-menu`, `ui`, `sync`, `tests`, `deps`, `ci`, `otel`, `claude`.
