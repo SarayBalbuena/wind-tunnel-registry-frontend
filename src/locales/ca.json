@@ -309,7 +309,7 @@
     "trustFirstName": "Importa els vols que només mostren el meu nom",
     "trustHint": "Desactivat per defecte: altres persones poden compartir el teu nom, així que aquests vols et pregunten abans.",
     "ownOtherAccounts": "Els meus altres comptes amb aquest nom també són meus",
-    "ownOtherAccountsHint": "Desactivat per defecte: si un altre compte té el teu nom, els vols et pregunten abans. Activa-ho si són els teus comptes i vols que s'importin sense preguntar.",
+    "ownOtherAccountsHint": "Desactivat per defecte. Activa-ho si els altres comptes amb el teu nom són teus: els vols que mostren el teu nom i cognom s'importen sense preguntar. Si només apareix el teu nom, continua preguntant, perquè pot ser una altra persona.",
     "alias": {
       "length": "Utilitza entre 2 i 40 caràcters",
       "characters": "Utilitza lletres, números, espais, punts o guions",

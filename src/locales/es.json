@@ -309,7 +309,7 @@
     "trustFirstName": "Importar vuelos que solo muestran mi nombre de pila",
     "trustHint": "Desactivado por defecto: otras personas pueden compartir tu nombre de pila, así que esos vuelos te preguntan antes.",
     "ownOtherAccounts": "Mis otras cuentas con este nombre también son mías",
-    "ownOtherAccountsHint": "Desactivado por defecto: si otra cuenta tiene tu mismo nombre, los vuelos te preguntan antes. Actívalo si son tus cuentas y quieres que se importen sin preguntar.",
+    "ownOtherAccountsHint": "Desactivado por defecto. Actívalo si las otras cuentas con tu nombre son tuyas: los vuelos que muestran tu nombre y apellido se importan sin preguntar. Si solo aparece tu nombre de pila, sigue preguntando, porque puede ser otra persona.",
     "alias": {
       "length": "Usa de 2 a 40 caracteres",
       "characters": "Usa letras, números, espacios, puntos o guiones",
