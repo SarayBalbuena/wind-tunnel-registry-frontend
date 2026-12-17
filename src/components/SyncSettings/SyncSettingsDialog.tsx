@@ -1,4 +1,4 @@
-import { type FormEvent, useEffect, useState } from 'react';
+import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
 import {
   Button,
   Checkbox,
@@ -42,6 +42,8 @@ import styles from './SyncSettingsDialog.module.css';
 interface SyncSettingsDialogProps {
   open: boolean;
   onOpenChange: (details: { open: boolean }) => void;
+  /** Extra section under the form (the history scans on the dashboard). */
+  historySlot?: ReactNode;
 }
 
 /**
@@ -52,6 +54,7 @@ interface SyncSettingsDialogProps {
 export const SyncSettingsDialog = ({
   open,
   onOpenChange,
+  historySlot,
 }: SyncSettingsDialogProps) => {
   const { t } = useTranslation();
   const { settings, saveSettings } = useSyncSettings();
@@ -404,6 +407,7 @@ export const SyncSettingsDialog = ({
           </Checkbox.Root>
         </VStack>
       </form>
+      {historySlot}
     </FormDialog>
   );
 };

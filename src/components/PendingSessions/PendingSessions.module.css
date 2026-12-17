@@ -168,6 +168,22 @@
   color: var(--chakra-colors-blue-600);
 }
 
+.pendingSessionsScanStatus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+
+.pendingSessionsLink:hover:not(:disabled) {
+  text-decoration: underline;
+  color: var(--chakra-colors-blue-700);
+}
+
+.pendingSessionsPrimary:hover:not(:disabled) {
+  background: var(--chakra-colors-blue-700);
+}
+
 .pendingSessionsPrimary:disabled,
 .pendingSessionsLink:disabled {
   opacity: 0.5;
@@ -184,6 +200,14 @@
   color: var(--chakra-colors-blue-300);
 }
 
+:global(.dark) .pendingSessionsLink:hover:not(:disabled) {
+  color: var(--chakra-colors-blue-200);
+}
+
+:global(.dark) .pendingSessionsPrimary:hover:not(:disabled) {
+  background: var(--chakra-colors-blue-500);
+}
+
 :global(.dark) .pendingSessionsErrorText {
   color: var(--chakra-colors-red-300);
 }
@@ -193,7 +217,7 @@
     padding: 16px 16px 16px 20px;
   }
 
-  /* The title gets its own line; the three links sit under it instead of
+  /* The title gets its own line; the links sit under it instead of
      squeezing it into a column of single words */
   .pendingSessionsHeader {
     flex-wrap: wrap;

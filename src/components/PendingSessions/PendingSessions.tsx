@@ -11,13 +11,13 @@ import {
   describeBlock,
   describeEstimate,
   describeHistory,
-  describeScanPause,
   describeSchedule,
   describeSlot,
   describeSync,
   formatSlotDate,
 } from './PendingSessions.helpers.ts';
 import styles from './PendingSessions.module.css';
+import { PendingSessionsHistory } from './PendingSessionsHistory.tsx';
 import { ScanRangeDialog } from './ScanRangeDialog.tsx';
 
 /**
@@ -80,33 +80,6 @@ export const PendingSessions = () => {
               onClick={() => setIsSettingsOpen(true)}
             >
               {t('pending.myName')}
-            </button>
-          )}
-          {hasNames && (isRunning || !isHistoryComplete) && (
-            <button
-              type="button"
-              className={styles.pendingSessionsLink}
-              onClick={
-                isRunning
-                  ? stop
-                  : // With the estimate the user confirms what it will read first
-                    estimate
-                    ? () => setIsScanDialogOpen(true)
-                    : () => start()
-              }
-              disabled={!isRunning && (Boolean(block) || Boolean(scanPause))}
-            >
-              {isRunning ? t('pending.stopScan') : t('pending.scanHistory')}
-            </button>
-          )}
-          {hasNames && !isRunning && (
-            <button
-              type="button"
-              className={styles.pendingSessionsLink}
-              onClick={() => setIsRangeDialogOpen(true)}
-              disabled={Boolean(block) || Boolean(scanPause)}
-            >
-              {t('pending.range.open')}
             </button>
           )}
           <button
@@ -191,33 +164,21 @@ export const PendingSessions = () => {
         </ul>
       )}
 
-      {scanPause && !isRunning && !isHistoryComplete && (
-        <p
-          className={styles.pendingSessionsMuted}
-          role="status"
-          data-testid="scan-pause"
-        >
-          {describeScanPause(scanPause)}
-        </p>
+      {isRunning && (
+        <div className={styles.pendingSessionsScanStatus} role="status">
+          <span className={styles.pendingSessionsMuted}>
+            {history ? describeHistory(history) : t('pending.scanning')}
+          </span>
+          <button
+            type="button"
+            className={styles.pendingSessionsLink}
+            onClick={stop}
+          >
+            {t('pending.stopScan')}
+          </button>
+        </div>
       )}
-      {isHistoryComplete && !isRunning && (
-        <p
-          className={styles.pendingSessionsMuted}
-          data-testid="history-complete"
-        >
-          {t('pending.historyComplete')}
-        </p>
-      )}
-      {history && history.chunks > 0 && (
-        <p
-          className={styles.pendingSessionsMuted}
-          role="status"
-          aria-live="polite"
-        >
-          {describeHistory(history)}
-        </p>
-      )}
-      {startError && (
+      {!isSettingsOpen && startError && (
         <p className={styles.pendingSessionsErrorText} role="alert">
           {startError}
         </p>
@@ -255,6 +216,23 @@ export const PendingSessions = () => {
       <SyncSettingsDialog
         open={isSettingsOpen}
         onOpenChange={({ open }) => setIsSettingsOpen(open)}
+        historySlot={
+          <PendingSessionsHistory
+            history={history}
+            estimateText={estimate && describeEstimate(estimate)}
+            isRunning={isRunning}
+            isHistoryComplete={isHistoryComplete}
+            scanPause={scanPause}
+            isBlocked={Boolean(block)}
+            startError={startError}
+            onScanHistory={
+              // With the estimate the user confirms what it will read first
+              estimate ? () => setIsScanDialogOpen(true) : () => start()
+            }
+            onScanRange={() => setIsRangeDialogOpen(true)}
+            onStop={stop}
+          />
+        }
       />
     </section>
   );
