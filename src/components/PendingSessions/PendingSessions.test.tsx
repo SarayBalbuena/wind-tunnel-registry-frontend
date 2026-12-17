@@ -23,6 +23,12 @@ import {
 } from './PendingSessions.helpers.ts';
 import { PendingSessions } from './PendingSessions.tsx';
 
+/** The history scans live in the "My name" dialog. */
+const openSettings = async () => {
+  fireEvent.click(await screen.findByRole('button', { name: 'My name' }));
+  await screen.findByTestId('sync-history');
+};
+
 const useSettings = (over: Partial<typeof SYNC_SETTINGS_MOCK>) =>
   server.use(
     http.get(`${API_URL}/sync/settings`, () =>
@@ -78,6 +84,7 @@ describe('PendingSessions', () => {
         /Syncing is paused until \d{2}:\d{2}\./,
       );
       expect(screen.getByRole('button', { name: 'Sync now' })).toBeDisabled();
+      await openSettings();
       expect(
         screen.getByRole('button', { name: 'Scan history' }),
       ).toBeDisabled();
@@ -215,6 +222,7 @@ describe('PendingSessions', () => {
         }),
       );
       render(<PendingSessions />);
+      await openSettings();
 
       fireEvent.click(
         await screen.findByRole('button', { name: 'Scan history' }),
@@ -223,12 +231,15 @@ describe('PendingSessions', () => {
         await screen.findByRole('button', { name: 'Start scan' }),
       );
 
+      // The dialog is open, so the progress shows there and not in the panel
       expect(
         await screen.findByText('Scanning the schedule… 1 of 38'),
       ).toBeInTheDocument();
       expect(started).toBe(1);
       expect(polls).toBeGreaterThan(0);
-      expect(screen.getByRole('button', { name: 'Stop scan' })).toBeEnabled();
+      expect(
+        screen.getAllByRole('button', { name: 'Stop scan' })[0],
+      ).toBeEnabled();
     });
 
     it('should stop a running scan', async () => {
@@ -255,6 +266,7 @@ describe('PendingSessions', () => {
       render(<PendingSessions />);
 
       fireEvent.click(await screen.findByRole('button', { name: 'Stop scan' }));
+      await openSettings();
 
       expect(
         await screen.findByText('Scan stopped at 4 of 38: nothing new found'),
@@ -284,6 +296,71 @@ describe('PendingSessions', () => {
       expect(screen.getByRole('button', { name: 'Stop scan' })).toBeVisible();
     });
 
+    it('should keep the result of a scan in the panel when the dialog is closed', async () => {
+      server.use(
+        http.get(`${API_URL}/sync/windoor/history`, () =>
+          HttpResponse.json({
+            ...SYNC_HISTORY_IDLE_MOCK,
+            chunks: 38,
+            done: 38,
+            imported: 2,
+            failedDays: 3,
+          }),
+        ),
+      );
+      render(<PendingSessions />);
+
+      const panel = within(await screen.findByTestId('pending-sessions'));
+      expect(await panel.findByRole('status')).toHaveTextContent(
+        /Scan finished: 2 flights added/,
+      );
+      expect(
+        panel.queryByRole('button', { name: 'Stop scan' }),
+      ).not.toBeInTheDocument();
+    });
+
+    it('should show the progress and Stop in the panel while the dialog is closed', async () => {
+      server.use(
+        http.get(`${API_URL}/sync/windoor/history`, () =>
+          HttpResponse.json({
+            ...SYNC_HISTORY_IDLE_MOCK,
+            running: true,
+            chunks: 38,
+            done: 5,
+          }),
+        ),
+      );
+      render(<PendingSessions />);
+
+      const panel = within(await screen.findByTestId('pending-sessions'));
+      expect(
+        await panel.findByText('Scanning the schedule… 5 of 38'),
+      ).toBeInTheDocument();
+      expect(panel.getByRole('button', { name: 'Stop scan' })).toBeEnabled();
+    });
+
+    it('should not repeat the progress in the panel while the dialog is open', async () => {
+      server.use(
+        http.get(`${API_URL}/sync/windoor/history`, () =>
+          HttpResponse.json({
+            ...SYNC_HISTORY_IDLE_MOCK,
+            running: true,
+            chunks: 38,
+            done: 5,
+          }),
+        ),
+      );
+      render(<PendingSessions />);
+
+      await screen.findByText('Scanning the schedule… 5 of 38');
+      fireEvent.click(screen.getByRole('button', { name: 'My name' }));
+      await screen.findByTestId('sync-history');
+
+      expect(
+        screen.getAllByText('Scanning the schedule… 5 of 38'),
+      ).toHaveLength(1);
+    });
+
     it('should show what the last scan did', async () => {
       server.use(
         http.get(`${API_URL}/sync/windoor/history`, () =>
@@ -298,6 +375,7 @@ describe('PendingSessions', () => {
         ),
       );
       render(<PendingSessions />);
+      await openSettings();
 
       expect(
         await screen.findByText(
@@ -316,6 +394,7 @@ describe('PendingSessions', () => {
         ),
       );
       render(<PendingSessions />);
+      await openSettings();
 
       fireEvent.click(
         await screen.findByRole('button', { name: 'Scan history' }),
@@ -338,6 +417,7 @@ describe('PendingSessions', () => {
         }),
       );
       render(<PendingSessions />);
+      await openSettings();
 
       fireEvent.click(
         await screen.findByRole('button', { name: 'Scan history' }),
@@ -360,6 +440,7 @@ describe('PendingSessions', () => {
         }),
       );
       render(<PendingSessions />);
+      await openSettings();
 
       fireEvent.click(
         await screen.findByRole('button', { name: 'Scan history' }),
@@ -368,10 +449,9 @@ describe('PendingSessions', () => {
 
       // jsdom never finishes the exit animation, so look at the dialog state
       await waitFor(() =>
-        expect(screen.getByRole('dialog', { hidden: true })).toHaveAttribute(
-          'data-state',
-          'closed',
-        ),
+        expect(
+          screen.getAllByRole('dialog', { hidden: true }).at(-1),
+        ).toHaveAttribute('data-state', 'closed'),
       );
       expect(started).toBe(0);
     });
@@ -388,6 +468,7 @@ describe('PendingSessions', () => {
         }),
       );
       render(<PendingSessions />);
+      await openSettings();
 
       fireEvent.click(
         await screen.findByRole('button', { name: 'Scan history' }),
@@ -406,6 +487,7 @@ describe('PendingSessions', () => {
         ),
       );
       render(<PendingSessions />);
+      await openSettings();
 
       expect(await screen.findByTestId('scan-pause')).toHaveTextContent(
         /The next one can start at \d{2}:\d{2}\./,
@@ -425,6 +507,7 @@ describe('PendingSessions', () => {
         ),
       );
       render(<PendingSessions />);
+      await openSettings();
 
       expect(
         await screen.findByRole('button', { name: 'Scan history' }),
@@ -445,6 +528,7 @@ describe('PendingSessions', () => {
         ),
       );
       render(<PendingSessions />);
+      await openSettings();
 
       expect(await screen.findByTestId('history-complete')).toHaveTextContent(
         'Your schedule history is fully scanned.',
@@ -467,10 +551,18 @@ describe('PendingSessions', () => {
 
   describe('when scanning a chosen period', () => {
     const openRangeDialog = async () => {
+      await openSettings();
       fireEvent.click(
         await screen.findByRole('button', { name: 'Scan a period' }),
       );
-      return within(await screen.findByRole('dialog'));
+      // The range dialog opens on top of the name dialog
+      return within(
+        await waitFor(() => {
+          const dialogs = screen.getAllByRole('dialog');
+          expect(dialogs).toHaveLength(2);
+          return dialogs[1];
+        }),
+      );
     };
 
     it('should send the chosen days and start the scan', async () => {
@@ -542,6 +634,7 @@ describe('PendingSessions', () => {
       );
       render(<PendingSessions />);
 
+      await openSettings();
       await screen.findByTestId('scan-pause');
       expect(
         screen.getByRole('button', { name: 'Scan a period' }),
@@ -566,6 +659,18 @@ describe('PendingSessions', () => {
   });
 
   describe('when the user has not chosen a name yet', () => {
+    it('should not offer history scans while choosing the names', async () => {
+      useSettings({ names: [] });
+      render(<PendingSessions />);
+
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Choose my name' }),
+      );
+
+      expect(await screen.findByRole('dialog')).toBeInTheDocument();
+      expect(screen.queryByTestId('sync-history')).not.toBeInTheDocument();
+    });
+
     it('should invite them to choose one and disable the sync', async () => {
       useSettings({ names: [] });
       render(<PendingSessions />);

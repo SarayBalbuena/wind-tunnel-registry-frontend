@@ -296,7 +296,10 @@
       "future": "L'últim dia no pot ser posterior a avui.",
       "order": "El primer dia ha de ser anterior a l'últim.",
       "tooLong": "Tria com a màxim {{days}} dies."
-    }
+    },
+    "historyTitle": "Historial",
+    "historyHint": "Cerca vols del passat. Cada escaneig llegeix uns sis mesos del calendari.",
+    "scanning": "Escanejant el calendari…"
   },
   "syncSettings": {
     "saved": "Desat",

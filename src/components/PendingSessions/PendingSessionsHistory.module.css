@@ -1,0 +1,74 @@
+.pendingSessionsHistory {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--chakra-colors-surface-border);
+}
+
+.pendingSessionsHistoryTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--chakra-colors-fg);
+}
+
+.pendingSessionsHistoryText {
+  margin: 0;
+  font-size: 13px;
+  color: var(--chakra-colors-fg-subtle);
+}
+
+.pendingSessionsHistoryError {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--chakra-colors-red-700);
+}
+
+.pendingSessionsHistoryActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pendingSessionsHistoryButton {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--chakra-colors-blue-600);
+  background: transparent;
+  border: 1px solid var(--chakra-colors-surface-border);
+  transition: background-color 0.15s ease;
+}
+
+.pendingSessionsHistoryButton:hover:not(:disabled) {
+  background: color-mix(
+    in srgb,
+    var(--chakra-colors-blue-500) 12%,
+    transparent
+  );
+}
+
+.pendingSessionsHistoryButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pendingSessionsHistoryButton:focus-visible {
+  outline: 2px solid var(--chakra-colors-blue-500);
+  outline-offset: 2px;
+}
+
+:global(.dark) .pendingSessionsHistoryButton {
+  color: var(--chakra-colors-blue-300);
+}
+
+:global(.dark) .pendingSessionsHistoryError {
+  color: var(--chakra-colors-red-300);
+}

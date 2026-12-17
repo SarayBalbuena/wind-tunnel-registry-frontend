@@ -296,7 +296,10 @@
       "future": "Le dernier jour ne peut pas être après aujourd'hui.",
       "order": "Le premier jour doit précéder le dernier.",
       "tooLong": "Choisissez au plus {{days}} jours."
-    }
+    },
+    "historyTitle": "Historique",
+    "historyHint": "Cherche des vols passés. Chaque scan lit environ six mois du calendrier.",
+    "scanning": "Scan du calendrier…"
   },
   "syncSettings": {
     "saved": "Enregistré",

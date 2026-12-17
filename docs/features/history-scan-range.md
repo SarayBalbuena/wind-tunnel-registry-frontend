@@ -1,7 +1,7 @@
 # Feature: history-scan-range
 
 **Status**: In progress | **Last updated**: 2026-12-17
-**Scope**: route/screen: dashboard, "Pending sessions" panel → "Scan a period" dialog | markets/variants: languages en, es, ca, fr; light and dark theme | devices: desktop and mobile
+**Scope**: route/screen: dashboard, "Pending sessions" panel → "My name" dialog → "History" section → "Scan a period" dialog | markets/variants: languages en, es, ca, fr; light and dark theme | devices: desktop and mobile
 **Source**: user request
 
 ## User Story
@@ -12,8 +12,8 @@
 ## Acceptance Criteria
 - [ ] **AC-01: Button to scan a period** `layer: ac`
   - **Given** a user who has chosen their names and has no scan running
-  - **When** they open the pending sessions panel
-  - **Then** a "Scan a period" button ("Escanear un periodo" in es) is shown next to "Scan history", also when the history is fully scanned. `derived`: "añade el botón para escanear un periodo concreto"
+  - **When** they open the "My name" dialog from the pending sessions panel
+  - **Then** its "History" section shows a "Scan a period" button ("Escanear un periodo" in es) next to "Scan history", also when the history is fully scanned. The panel itself only shows "My name" and "Sync now", at every screen width. `derived`: "añade el botón para escanear un periodo concreto"
 
 - [ ] **AC-02: Default range** `layer: regression`
   - **Given** the dialog is opened
@@ -38,13 +38,13 @@
 ## Edge Cases and Validations
 - [ ] **AC-06: Pause and blocks** `layer: regression`
   - **Given** the 15-minute pause between scans, or a block from the tunnel
-  - **When** the panel renders
-  - **Then** "Scan a period" is disabled, like "Scan history". `derived`
+  - **When** the "History" section renders
+  - **Then** "Scan a period" is disabled, like "Scan history", and the pause message is shown in the section. `derived`
 
 - [ ] **AC-07: Errors from the server** `layer: manual`
   - **Given** the server refuses the scan (429 pause or hourly limit, 409 already running)
   - **When** the user starts it
-  - **Then** the server message is shown under the panel, as for "Scan history". `derived`
+  - **Then** the server message is shown in the "History" section (and under the panel when the dialog is closed), as for "Scan history". `derived`
 
 - [ ] **AC-08: Second account flights** `layer: manual` `needs-clarification`
   - **Given** the second account with "This is another account of mine" on and the range 2023-09-23 → 2024-03-26
@@ -52,4 +52,6 @@
   - **Then** the flights under the full name appear as entries, or under pending sessions when they are not sure. Missing: the dates of the flights expected, to compare.
 
 ## Manual checks
+- [ ] The panel header fits a 360 px screen and every panel action shows a hover state in light and dark mode.
+- [ ] While a scan runs and the dialog is closed, the panel shows the progress and "Stop scan".
 - [ ] The two date fields fit on a mobile screen and are readable in dark mode.

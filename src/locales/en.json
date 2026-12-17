@@ -296,7 +296,10 @@
       "future": "The last day cannot be after today.",
       "order": "The first day must be before the last one.",
       "tooLong": "Choose at most {{days}} days."
-    }
+    },
+    "historyTitle": "History",
+    "historyHint": "Look for flights from the past. Each scan reads about six months of the schedule.",
+    "scanning": "Scanning the schedule…"
   },
   "syncSettings": {
     "saved": "Saved",
