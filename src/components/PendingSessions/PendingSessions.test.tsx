@@ -570,8 +570,14 @@ describe('PendingSessions', () => {
       server.use(
         http.post(`${API_URL}/sync/windoor/history`, async ({ request }) => {
           body = await request.json();
-          return HttpResponse.json(SYNC_HISTORY_IDLE_MOCK, { status: 202 });
+          return HttpResponse.json(
+            { ...SYNC_HISTORY_IDLE_MOCK, running: true, chunks: 3, done: 1 },
+            { status: 202 },
+          );
         }),
+        http.get(`${API_URL}/sync/windoor/history`, () =>
+          HttpResponse.json(SYNC_HISTORY_IDLE_MOCK),
+        ),
       );
       render(<PendingSessions />);
 
@@ -590,6 +596,13 @@ describe('PendingSessions', () => {
       await waitFor(() =>
         expect(body).toEqual({ from: '2023-10-01', to: '2023-12-31' }),
       );
+      // The progress shows like any other scan
+      expect(
+        await screen.findByText('Scanning the schedule… 1 of 3'),
+      ).toBeInTheDocument();
+      expect(
+        screen.getAllByRole('button', { name: 'Stop scan' })[0],
+      ).toBeEnabled();
     });
 
     it('should start from the first months of the logbook', async () => {
@@ -599,6 +612,35 @@ describe('PendingSessions', () => {
 
       expect(dialog.getByLabelText('From')).toHaveValue('2023-09-23');
       expect(dialog.getByLabelText('To')).toHaveValue('2024-03-26');
+      expect(dialog.getByTestId('scan-range-summary')).toHaveTextContent(
+        'It will read 186 days of the calendar.',
+      );
+    });
+
+    it('should not start when the first day is after the last one', async () => {
+      let started = 0;
+      server.use(
+        http.post(`${API_URL}/sync/windoor/history`, () => {
+          started += 1;
+          return HttpResponse.json(SYNC_HISTORY_IDLE_MOCK, { status: 202 });
+        }),
+      );
+      render(<PendingSessions />);
+
+      const dialog = await openRangeDialog();
+      fireEvent.change(dialog.getByLabelText('From'), {
+        target: { value: '2024-02-01' },
+      });
+      fireEvent.change(dialog.getByLabelText('To'), {
+        target: { value: '2024-01-01' },
+      });
+      fireEvent.click(dialog.getByRole('button', { name: 'Start scan' }));
+
+      expect(dialog.getByRole('alert')).toHaveTextContent(
+        'The first day must be before the last one.',
+      );
+      expect(dialog.getByRole('button', { name: 'Start scan' })).toBeDisabled();
+      expect(started).toBe(0);
     });
 
     it('should not start with a range that is too long', async () => {
@@ -828,6 +870,17 @@ describe('rangeError', () => {
   ])('should reject %s to %s', (from, to, message) => {
     expect(rangeError(from, to, today)).toBe(message);
   });
+
+  it.each([
+    ['', '2027-01-01', 'Choose both dates.'],
+    ['2023-01-01', '2027-01-01', 'The schedule starts on Sat, 23 Sept 2023.'],
+    ['2026-12-20', '2026-12-18', 'The last day cannot be after today.'],
+  ])(
+    'should give the first error by priority for %s to %s',
+    (from, to, message) => {
+      expect(rangeError(from, to, today)).toBe(message);
+    },
+  );
 
   it('should accept 186 days up to today', () => {
     expect(rangeError('2023-09-23', '2024-03-26', today)).toBeNull();
