@@ -94,6 +94,7 @@ describe('SyncSettingsDialog', () => {
           aliases: [],
           names: ['Alex'],
           trustFirstName: false,
+          ownOtherAccounts: false,
         }),
       );
     });
@@ -133,6 +134,7 @@ describe('SyncSettingsDialog', () => {
           aliases: [],
           names: ['Alex', 'Alex Rivera'],
           trustFirstName: false,
+          ownOtherAccounts: false,
         }),
       );
     });
@@ -247,6 +249,7 @@ describe('SyncSettingsDialog', () => {
           aliases: ['Lexi'],
           names: ['Alex', 'Lexi'],
           trustFirstName: false,
+          ownOtherAccounts: false,
         }),
       );
     });
@@ -320,6 +323,26 @@ describe('SyncSettingsDialog', () => {
 
       await waitFor(() =>
         expect(saved.body).toMatchObject({ trustFirstName: true }),
+      );
+    });
+  });
+
+  describe('when the other accounts with the same name are also the user', () => {
+    it('should save the choice', async () => {
+      const saved = captureSave();
+      openDialog();
+      const dialog = await findLoaded();
+
+      const own = dialog.getByRole('checkbox', {
+        name: 'My other accounts with this name are also mine',
+      });
+      expect(own).not.toBeChecked();
+      fireEvent.click(own);
+      await waitFor(() => expect(own).toBeChecked());
+      fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+      await waitFor(() =>
+        expect(saved.body).toMatchObject({ ownOtherAccounts: true }),
       );
     });
   });

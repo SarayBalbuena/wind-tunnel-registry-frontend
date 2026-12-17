@@ -308,6 +308,8 @@
     "untick": "Untick all to pause the sync.",
     "trustFirstName": "Import flights that only show my first name",
     "trustHint": "Off by default: other people may share your first name, so those flights ask you first.",
+    "ownOtherAccounts": "My other accounts with this name are also mine",
+    "ownOtherAccountsHint": "Off by default: if another account has your name, flights ask first. Turn it on if they are your accounts and you want them imported without asking.",
     "alias": {
       "length": "Use 2 to 40 characters",
       "characters": "Use letters, numbers, spaces, dots or hyphens",
