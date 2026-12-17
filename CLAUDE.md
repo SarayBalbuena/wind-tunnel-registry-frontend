@@ -69,7 +69,7 @@ Deeper docs:
 
 ## Claude tooling in this repo
 
-- Skills (`.claude/skills/`): `new-component`, `new-api-resource`, `new-page`, `testing`, `verify-code` (run before create/refactor and before every PR), `create-pull-request`, `consolidate-dependabot`, plus Bluebox skills. Commands (`.claude/commands/`): `verify`.
+- Skills (`.claude/skills/`): `new-component`, `new-api-resource`, `new-page`, `testing`, `verify-code` (run before create/refactor and before every PR), plus Bluebox skills. `create-pull-request`, `consolidate-dependabot` and `bootstrap-repo` come from the `repo-standards` plugin; this repo's own rules for them are in `.claude/repo-standards.md`. Commands (`.claude/commands/`): `verify`.
 - Git hooks (`.githooks/`, enabled by `pnpm install` through the `prepare` script):
   - `pre-commit`: refuses commits on `main`, runs `check-styleguide.mjs` (blocks on new files, only warns on modified ones), then runs `biome check --write --staged` and re-stages the result.
   - `pre-push`: refuses pushes from `main` and runs lint → build → tests, the same as CI. Skip once with `--no-verify`.
@@ -97,7 +97,7 @@ Deeper docs:
 
 ## Git
 
-Never commit on `main` — use the `create-pull-request` skill. Branches: `<type>/<kebab-desc>`. Commits: Conventional Commits (`feat(entries): …`). PR titles: `[FEAT] - Description` (becomes the squash commit). PR body: `.github/pull_request_template.md`.
+Never commit on `main` — use the `repo-standards:create-pull-request` skill (it reads `.claude/repo-standards.md`). Branches: `<type>/<kebab-desc>`. Commits: Conventional Commits (`feat(entries): …`). PR titles: `[FEAT] - Description` (becomes the squash commit). PR body: `.github/pull_request_template.md`.
 
 ### Stacked PRs
 

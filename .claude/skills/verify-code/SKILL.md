@@ -11,7 +11,7 @@ Gate for every code change. Never declare work done, commit, or open a PR withou
 
 1. **Before** creating or refactoring: run the baseline (step 1) so existing failures are known and not blamed on your change.
 2. **After** editing: run the full procedure.
-3. **Before every commit / PR** (the `create-pull-request` skill must invoke this first).
+3. **Before every commit / PR** (`repo-standards:create-pull-request` invokes this first, as `.claude/repo-standards.md` says).
 
 ## 1. Baseline / quick check
 
