@@ -10,6 +10,8 @@ import {
 export interface ConfirmDialogProps extends Omit<Dialog.RootProps, 'children'> {
   title: React.ReactNode;
   description?: React.ReactNode;
+  /** Extra content under the description, such as form fields. */
+  children?: React.ReactNode;
   confirmText?: React.ReactNode;
   cancelText?: React.ReactNode;
   onConfirm: () => void | Promise<void>;
@@ -36,6 +38,7 @@ export const ConfirmDialog = React.forwardRef<
   const {
     title,
     description,
+    children,
     confirmText = 'Confirm',
     cancelText = 'Cancel',
     onConfirm,
@@ -132,6 +135,7 @@ export const ConfirmDialog = React.forwardRef<
                   {description}
                 </Dialog.Description>
               )}
+              {children}
             </Dialog.Body>
 
             <Dialog.Footer

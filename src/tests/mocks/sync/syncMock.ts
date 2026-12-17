@@ -68,6 +68,7 @@ export const SYNC_SETTINGS_MOCK: SyncSettings = {
   lastNameEditable: false,
   aliases: [],
   trustFirstName: false,
+  ownOtherAccounts: false,
   allowedNames: [
     { name: 'Alex Rivera', kind: 'FULL', origin: 'ACCOUNT', verified: true },
     { name: 'Alex', kind: 'FIRST', origin: 'ACCOUNT', verified: true },

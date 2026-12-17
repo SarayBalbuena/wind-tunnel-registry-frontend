@@ -2,6 +2,7 @@ import { apiFetch } from '@services/utils/apiFetch';
 import {
   type PendingSlotsResponse,
   type SyncHistoryEstimate,
+  type SyncHistoryRange,
   type SyncHistoryStatus,
   type SyncResult,
   type SyncSettings,
@@ -19,9 +20,17 @@ export const syncWindoor = async (): Promise<SyncResult> =>
 export const getSyncHistoryEstimate = async (): Promise<SyncHistoryEstimate> =>
   await apiFetch('/sync/windoor/history/estimate');
 
-/** Starts the background scan of the next period (about six months). */
-export const startSyncHistory = async (): Promise<SyncHistoryStatus> =>
-  await apiFetch('/sync/windoor/history', { method: 'POST', body: '{}' });
+/**
+ * Starts the background scan: the next period (about six months), or the
+ * given range of days, which does not move the saved progress.
+ */
+export const startSyncHistory = async (
+  range?: SyncHistoryRange,
+): Promise<SyncHistoryStatus> =>
+  await apiFetch('/sync/windoor/history', {
+    method: 'POST',
+    body: JSON.stringify(range ?? {}),
+  });
 
 /** Stops a running scan; it ends after the day it is reading. */
 export const cancelSyncHistory = async (): Promise<SyncHistoryStatus> =>

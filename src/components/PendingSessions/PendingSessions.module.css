@@ -97,6 +97,39 @@
   color: var(--chakra-colors-fg-subtle);
 }
 
+.pendingSessionsRange {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0 8px;
+}
+
+.pendingSessionsRangeField {
+  flex: 1;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--chakra-colors-fg-muted);
+}
+
+.pendingSessionsRangeInput {
+  font: inherit;
+  font-weight: 400;
+  padding: 7px 10px;
+  border-radius: 10px;
+  color: var(--chakra-colors-fg);
+  background: var(--chakra-colors-surface-card);
+  border: 1px solid var(--chakra-colors-surface-border);
+}
+
+.pendingSessionsRangeInput:focus-visible {
+  outline: 2px solid var(--chakra-colors-blue-500);
+  outline-offset: 2px;
+}
+
 .pendingSessionsErrorText {
   margin: 0;
   font-size: 13px;

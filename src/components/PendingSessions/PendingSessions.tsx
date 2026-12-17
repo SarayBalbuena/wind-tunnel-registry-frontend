@@ -18,6 +18,7 @@ import {
   formatSlotDate,
 } from './PendingSessions.helpers.ts';
 import styles from './PendingSessions.module.css';
+import { ScanRangeDialog } from './ScanRangeDialog.tsx';
 
 /**
  * Flights found on the tunnel schedule that could not be imported for sure
@@ -35,6 +36,7 @@ export const PendingSessions = () => {
   } = useSyncSettings();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isScanDialogOpen, setIsScanDialogOpen] = useState(false);
+  const [isRangeDialogOpen, setIsRangeDialogOpen] = useState(false);
   const { pendingSlots, isLoading, error } = usePendingSlots();
   const { history, estimate, isRunning, start, stop, startError } =
     useSyncHistory();
@@ -90,11 +92,21 @@ export const PendingSessions = () => {
                   : // With the estimate the user confirms what it will read first
                     estimate
                     ? () => setIsScanDialogOpen(true)
-                    : start
+                    : () => start()
               }
               disabled={!isRunning && (Boolean(block) || Boolean(scanPause))}
             >
               {isRunning ? t('pending.stopScan') : t('pending.scanHistory')}
+            </button>
+          )}
+          {hasNames && !isRunning && (
+            <button
+              type="button"
+              className={styles.pendingSessionsLink}
+              onClick={() => setIsRangeDialogOpen(true)}
+              disabled={Boolean(block) || Boolean(scanPause)}
+            >
+              {t('pending.range.open')}
             </button>
           )}
           <button
@@ -235,6 +247,11 @@ export const PendingSessions = () => {
           onOpenChange={({ open }) => setIsScanDialogOpen(open)}
         />
       )}
+      <ScanRangeDialog
+        open={isRangeDialogOpen}
+        onClose={() => setIsRangeDialogOpen(false)}
+        onScan={start}
+      />
       <SyncSettingsDialog
         open={isSettingsOpen}
         onOpenChange={({ open }) => setIsSettingsOpen(open)}

@@ -282,7 +282,21 @@
     "historyComplete": "El historial de tu horario está escaneado por completo.",
     "error": "Algo salió mal. Inténtalo de nuevo en un momento.",
     "scanTitle": "¿Escanear el historial del horario?",
-    "startScan": "Iniciar escaneo"
+    "startScan": "Iniciar escaneo",
+    "range": {
+      "open": "Escanear un periodo",
+      "title": "Escanear un periodo del horario",
+      "hint": "Vuelve a leer los días que elijas, por ejemplo los primeros meses después de añadir otra cuenta. Hasta {{days}} días cada vez; no cambia por dónde sigue «Escanear historial».",
+      "from": "Desde",
+      "to": "Hasta",
+      "days_one": "Leerá {{count}} día del calendario.",
+      "days_other": "Leerá {{count}} días del calendario.",
+      "missing": "Elige las dos fechas.",
+      "beforeStart": "El horario empieza el {{date}}.",
+      "future": "El último día no puede ser posterior a hoy.",
+      "order": "El primer día tiene que ser anterior al último.",
+      "tooLong": "Elige como mucho {{days}} días."
+    }
   },
   "syncSettings": {
     "saved": "Guardado",
@@ -308,6 +322,8 @@
     "untick": "Desmarca todo para pausar la sincronización.",
     "trustFirstName": "Importar vuelos que solo muestran mi nombre de pila",
     "trustHint": "Desactivado por defecto: otras personas pueden compartir tu nombre de pila, así que esos vuelos te preguntan antes.",
+    "ownOtherAccounts": "Mis otras cuentas con este nombre también son mías",
+    "ownOtherAccountsHint": "Desactivado por defecto. Actívalo si las otras cuentas con tu nombre son tuyas: los vuelos que muestran tu nombre y apellido se importan sin preguntar. Si solo aparece tu nombre de pila, sigue preguntando, porque puede ser otra persona.",
     "alias": {
       "length": "Usa de 2 a 40 caracteres",
       "characters": "Usa letras, números, espacios, puntos o guiones",

@@ -282,7 +282,21 @@
     "historyComplete": "Your schedule history is fully scanned.",
     "error": "Something went wrong. Try again in a moment.",
     "scanTitle": "Scan the schedule history?",
-    "startScan": "Start scan"
+    "startScan": "Start scan",
+    "range": {
+      "open": "Scan a period",
+      "title": "Scan a period of the schedule",
+      "hint": "Reads the chosen days again, for example the first months after adding another account. Up to {{days}} days at a time; it does not change where Scan history continues.",
+      "from": "From",
+      "to": "To",
+      "days_one": "It will read {{count}} day of the calendar.",
+      "days_other": "It will read {{count}} days of the calendar.",
+      "missing": "Choose both dates.",
+      "beforeStart": "The schedule starts on {{date}}.",
+      "future": "The last day cannot be after today.",
+      "order": "The first day must be before the last one.",
+      "tooLong": "Choose at most {{days}} days."
+    }
   },
   "syncSettings": {
     "saved": "Saved",
@@ -308,6 +322,8 @@
     "untick": "Untick all to pause the sync.",
     "trustFirstName": "Import flights that only show my first name",
     "trustHint": "Off by default: other people may share your first name, so those flights ask you first.",
+    "ownOtherAccounts": "My other accounts with this name are also mine",
+    "ownOtherAccountsHint": "Off by default. Turn it on if the other accounts with your name are yours: flights that show your first name and surname are imported without asking. If only your first name shows, it still asks, because it may be someone else.",
     "alias": {
       "length": "Use 2 to 40 characters",
       "characters": "Use letters, numbers, spaces, dots or hyphens",

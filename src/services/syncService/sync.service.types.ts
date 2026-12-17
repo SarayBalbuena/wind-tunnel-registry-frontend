@@ -75,6 +75,8 @@ export interface SyncSettings {
   aliases: string[];
   /** Import first-name-only matches of verified names without asking. */
   trustFirstName: boolean;
+  /** Other accounts under the same name are the user's: full-name matches are imported without asking. */
+  ownOtherAccounts: boolean;
   allowedNames: ScheduleName[];
   /** Names currently used to find the user's flights. */
   names: string[];
@@ -88,6 +90,13 @@ export interface UpdateSyncSettingsPayload {
   aliases?: string[];
   names?: string[];
   trustFirstName?: boolean;
+  ownOtherAccounts?: boolean;
+}
+
+/** Days to scan on request (YYYY-MM-DD, both included). */
+export interface SyncHistoryRange {
+  from: string;
+  to: string;
 }
 
 /** Progress of the scan of the whole schedule history. */
