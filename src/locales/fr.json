@@ -322,6 +322,8 @@
     "untick": "Décochez tout pour mettre la synchronisation en pause.",
     "trustFirstName": "Importer les vols qui n'affichent que mon prénom",
     "trustHint": "Désactivé par défaut : d'autres personnes peuvent avoir le même prénom, ces vols vous demandent donc confirmation.",
+    "ownOtherAccounts": "Mes autres comptes portant ce nom sont aussi à moi",
+    "ownOtherAccountsHint": "Désactivé par défaut. Activez-le si les autres comptes portant votre nom sont les vôtres : les vols qui affichent votre prénom et nom sont importés sans demander. Si seul le prénom apparaît, l'application demande encore, car ce peut être une autre personne.",
     "alias": {
       "length": "Utilisez de 2 à 40 caractères",
       "characters": "Utilisez des lettres, des chiffres, des espaces, des points ou des tirets",
