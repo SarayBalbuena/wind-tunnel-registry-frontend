@@ -164,18 +164,21 @@ export const PendingSessions = () => {
         </ul>
       )}
 
-      {isRunning && (
+      {/* The dialog shows the same text, so it is not repeated behind it */}
+      {!isSettingsOpen && (isRunning || (history && history.chunks > 0)) && (
         <div className={styles.pendingSessionsScanStatus} role="status">
           <span className={styles.pendingSessionsMuted}>
             {history ? describeHistory(history) : t('pending.scanning')}
           </span>
-          <button
-            type="button"
-            className={styles.pendingSessionsLink}
-            onClick={stop}
-          >
-            {t('pending.stopScan')}
-          </button>
+          {isRunning && (
+            <button
+              type="button"
+              className={styles.pendingSessionsLink}
+              onClick={stop}
+            >
+              {t('pending.stopScan')}
+            </button>
+          )}
         </div>
       )}
       {!isSettingsOpen && startError && (

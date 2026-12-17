@@ -231,10 +231,10 @@ describe('PendingSessions', () => {
         await screen.findByRole('button', { name: 'Start scan' }),
       );
 
-      // Shown in the dialog and in the panel status line
+      // The dialog is open, so the progress shows there and not in the panel
       expect(
-        (await screen.findAllByText('Scanning the schedule… 1 of 38')).length,
-      ).toBeGreaterThan(0);
+        await screen.findByText('Scanning the schedule… 1 of 38'),
+      ).toBeInTheDocument();
       expect(started).toBe(1);
       expect(polls).toBeGreaterThan(0);
       expect(
@@ -294,6 +294,71 @@ describe('PendingSessions', () => {
         await screen.findByText('Scanning the schedule… 12 of 38'),
       ).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Stop scan' })).toBeVisible();
+    });
+
+    it('should keep the result of a scan in the panel when the dialog is closed', async () => {
+      server.use(
+        http.get(`${API_URL}/sync/windoor/history`, () =>
+          HttpResponse.json({
+            ...SYNC_HISTORY_IDLE_MOCK,
+            chunks: 38,
+            done: 38,
+            imported: 2,
+            failedDays: 3,
+          }),
+        ),
+      );
+      render(<PendingSessions />);
+
+      const panel = within(await screen.findByTestId('pending-sessions'));
+      expect(await panel.findByRole('status')).toHaveTextContent(
+        /Scan finished: 2 flights added/,
+      );
+      expect(
+        panel.queryByRole('button', { name: 'Stop scan' }),
+      ).not.toBeInTheDocument();
+    });
+
+    it('should show the progress and Stop in the panel while the dialog is closed', async () => {
+      server.use(
+        http.get(`${API_URL}/sync/windoor/history`, () =>
+          HttpResponse.json({
+            ...SYNC_HISTORY_IDLE_MOCK,
+            running: true,
+            chunks: 38,
+            done: 5,
+          }),
+        ),
+      );
+      render(<PendingSessions />);
+
+      const panel = within(await screen.findByTestId('pending-sessions'));
+      expect(
+        await panel.findByText('Scanning the schedule… 5 of 38'),
+      ).toBeInTheDocument();
+      expect(panel.getByRole('button', { name: 'Stop scan' })).toBeEnabled();
+    });
+
+    it('should not repeat the progress in the panel while the dialog is open', async () => {
+      server.use(
+        http.get(`${API_URL}/sync/windoor/history`, () =>
+          HttpResponse.json({
+            ...SYNC_HISTORY_IDLE_MOCK,
+            running: true,
+            chunks: 38,
+            done: 5,
+          }),
+        ),
+      );
+      render(<PendingSessions />);
+
+      await screen.findByText('Scanning the schedule… 5 of 38');
+      fireEvent.click(screen.getByRole('button', { name: 'My name' }));
+      await screen.findByTestId('sync-history');
+
+      expect(
+        screen.getAllByText('Scanning the schedule… 5 of 38'),
+      ).toHaveLength(1);
     });
 
     it('should show what the last scan did', async () => {
