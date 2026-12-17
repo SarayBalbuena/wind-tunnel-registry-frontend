@@ -1,6 +1,6 @@
 ---
 name: update-dependencies
-description: Use when fixing a security advisory (Dependabot alert, a failing Dependabot security run, `pnpm audit` finding), adding a pnpm override, or bumping a dependency group by hand. Covers triage, where overrides take effect in pnpm, and the traps of this repo (coupled OpenTelemetry and vitest packages, Biome schema bumps). For combining all open Dependabot PRs into one, use consolidate-dependabot instead.
+description: Use when fixing a security advisory (Dependabot alert, a failing Dependabot security run, `pnpm audit` finding), adding a pnpm override, or bumping a dependency group by hand. Covers triage, where overrides take effect in pnpm, and the traps of this repo (coupled OpenTelemetry and vitest packages, Biome schema bumps). For combining all open Dependabot PRs into one, use repo-standards:consolidate-dependabot instead.
 ---
 
 # Update dependencies and fix advisories

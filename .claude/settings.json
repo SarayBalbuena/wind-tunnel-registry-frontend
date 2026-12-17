@@ -74,7 +74,8 @@
   },
   "enabledPlugins": {
     "i18n-ai@saray-plugins": true,
-    "ac-suite@saray-plugins": true
+    "ac-suite@saray-plugins": true,
+    "repo-standards@saray-plugins": true
   },
   "extraKnownMarketplaces": {
     "saray-plugins": {
