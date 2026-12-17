@@ -25,7 +25,7 @@ Read by `/ac-suite:spec-validator`. They apply to every feature in `docs/feature
 
 - Give **numbers**, not impressions: right edge of the element against its card, height of a title, `scrollWidth` against `clientWidth`, `<html lang>`, `localStorage.language`.
 - Write them in the criterion's `verified` comment: URL host, width, theme, language and date.
-- Keep screenshots **local** (the scratchpad or a temp folder) and cite the file name. Do not commit them or push them to the public repo; the user decides what to upload.
+- Keep screenshots **local** (the scratchpad or a temp folder) and cite the file name. Never commit them to the branch under validation. The repo is public: they are uploaded (to `ac-evidence/<feature>`) only if the user says yes when the validator asks at the end.
 - The screenshots must not show the user's name or email. Crop or skip the user menu.
 
 ## `beforeFix` for `critical` criteria
@@ -41,4 +41,4 @@ A `critical` criterion needs proof that its check fails without the change:
 
 - Mark `[x]` a criterion that only has the user's word, a test of a different layer, or a measurement at one width when the criterion names several.
 - Edit anything other than the spec file under validation.
-- Publish, upload or post anything outside the repository.
+- Publish, upload or post anything outside the repository, except what the user chose in the validator's final question (PR comment, screenshots).

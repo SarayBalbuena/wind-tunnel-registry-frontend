@@ -43,7 +43,9 @@ describe('PendingSessionsHistory', () => {
     it('should only offer the period once the history is complete', () => {
       setup({ isHistoryComplete: true });
 
-      expect(screen.getByTestId('history-complete')).toBeInTheDocument();
+      expect(screen.getByTestId('history-complete')).toHaveTextContent(
+        'Your schedule history is fully scanned.',
+      );
       expect(
         screen.queryByRole('button', { name: 'Scan history' }),
       ).not.toBeInTheDocument();
