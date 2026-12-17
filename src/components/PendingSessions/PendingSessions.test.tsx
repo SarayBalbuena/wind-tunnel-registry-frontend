@@ -659,6 +659,18 @@ describe('PendingSessions', () => {
   });
 
   describe('when the user has not chosen a name yet', () => {
+    it('should not offer history scans while choosing the names', async () => {
+      useSettings({ names: [] });
+      render(<PendingSessions />);
+
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Choose my name' }),
+      );
+
+      expect(await screen.findByRole('dialog')).toBeInTheDocument();
+      expect(screen.queryByTestId('sync-history')).not.toBeInTheDocument();
+    });
+
     it('should invite them to choose one and disable the sync', async () => {
       useSettings({ names: [] });
       render(<PendingSessions />);

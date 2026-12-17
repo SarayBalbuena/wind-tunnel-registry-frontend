@@ -220,21 +220,24 @@ export const PendingSessions = () => {
         open={isSettingsOpen}
         onOpenChange={({ open }) => setIsSettingsOpen(open)}
         historySlot={
-          <PendingSessionsHistory
-            history={history}
-            estimateText={estimate && describeEstimate(estimate)}
-            isRunning={isRunning}
-            isHistoryComplete={isHistoryComplete}
-            scanPause={scanPause}
-            isBlocked={Boolean(block)}
-            startError={startError}
-            onScanHistory={
-              // With the estimate the user confirms what it will read first
-              estimate ? () => setIsScanDialogOpen(true) : () => start()
-            }
-            onScanRange={() => setIsRangeDialogOpen(true)}
-            onStop={stop}
-          />
+          // Scans need the names first: none to show while choosing them
+          hasNames && (
+            <PendingSessionsHistory
+              history={history}
+              estimateText={estimate && describeEstimate(estimate)}
+              isRunning={isRunning}
+              isHistoryComplete={isHistoryComplete}
+              scanPause={scanPause}
+              isBlocked={Boolean(block)}
+              startError={startError}
+              onScanHistory={
+                // With the estimate the user confirms what it will read first
+                estimate ? () => setIsScanDialogOpen(true) : () => start()
+              }
+              onScanRange={() => setIsRangeDialogOpen(true)}
+              onStop={stop}
+            />
+          )
         }
       />
     </section>
