@@ -24,7 +24,7 @@
 - [ ] **AC-03: Shared name imported without asking** `layer: regression` `critical`
   - **Given** two accounts have the name "Alex Rivera" selected, and the user of one has `windoorOwnOtherAccounts: true`
   - **When** that user syncs a day whose non-Thursday slot shows "Alex Rivera"
-  - **Then** the stored slot has no `reason` (it is not `OTHER_USER`) and its status is not `PENDING`. Each account keeps its own independent entry. `derived`: "se tiene que pintar de forma independiente" (revised 2026-12-17: only for name and surname)
+  - **Then** the stored slot has no `reason` (it is not `OTHER_USER`) and its status is not `PENDING`. Each account keeps its own independent entry. `derived`: "they have to be shown independently" (revised 2026-12-17: only for name and surname)
 
 - [ ] **AC-04: Default keeps asking** `layer: regression` `critical`
   - **Given** two accounts have the name "Alex" selected and `ownOtherAccounts` is `false`
@@ -50,7 +50,7 @@
 - [ ] **AC-09: First name alone still asks** `layer: regression` `critical`
   - **Given** the user has `windoorOwnOtherAccounts: true` and another account has the same name selected
   - **When** a slot matches only the first name (for example "Alex")
-  - **Then** the slot is stored with `reason: OTHER_USER` and status `PENDING`, because it may be another person. `derived`: "si hay otra persona con mi mismo nombre es un riesgo por eso está el tema del apellido"
+  - **Then** the slot is stored with `reason: OTHER_USER` and status `PENDING`, because it may be another person. `derived`: "if there is another person with my same name it is a risk, that is why the surname matters"
 
 - [ ] **AC-10: The setting only applies to its owner** `layer: regression`
   - **Given** account A has `windoorOwnOtherAccounts: false` and account B has `true`

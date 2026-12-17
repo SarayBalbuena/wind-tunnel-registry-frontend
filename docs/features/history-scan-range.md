@@ -13,12 +13,12 @@
 - [ ] **AC-01: Button to scan a period** `layer: ac`
   - **Given** a user who has chosen their names and has no scan running
   - **When** they open the "My name" dialog from the pending sessions panel
-  - **Then** its "History" section shows a "Scan a period" button ("Escanear un periodo" in es) next to "Scan history", also when the history is fully scanned. The panel itself only shows "My name" and "Sync now", at every screen width. `derived`: "añade el botón para escanear un periodo concreto"
+  - **Then** its "History" section shows a "Scan a period" button ("Escanear un periodo" in es) next to "Scan history", also when the history is fully scanned. The panel itself only shows "My name" and "Sync now", at every screen width. `derived`: "add the button to scan a specific period"
 
 - [ ] **AC-02: Default range** `layer: regression`
   - **Given** the dialog is opened
   - **When** it renders
-  - **Then** "From" is `2023-09-23` and "To" is `2024-03-26` (186 days, or today if that is sooner), and the text reads "It will read 186 days of the calendar." `derived`: "se que mi nombre completo para mi segunda cuenta … salía en las de 2023"
+  - **Then** "From" is `2023-09-23` and "To" is `2024-03-26` (186 days, or today if that is sooner), and the text reads "It will read 186 days of the calendar." `derived`: "I know my full name for my second account … showed up in the 2023 ones"
 
 - [ ] **AC-03: Sends the chosen days** `layer: regression` `critical`
   - **Given** From `2023-10-01` and To `2023-12-31`
