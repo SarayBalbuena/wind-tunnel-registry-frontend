@@ -282,7 +282,21 @@
     "historyComplete": "Your schedule history is fully scanned.",
     "error": "Something went wrong. Try again in a moment.",
     "scanTitle": "Scan the schedule history?",
-    "startScan": "Start scan"
+    "startScan": "Start scan",
+    "range": {
+      "open": "Scan a period",
+      "title": "Scan a period of the schedule",
+      "hint": "Reads the chosen days again, for example the first months after adding another account. Up to {{days}} days at a time; it does not change where Scan history continues.",
+      "from": "From",
+      "to": "To",
+      "days_one": "It will read {{count}} day of the calendar.",
+      "days_other": "It will read {{count}} days of the calendar.",
+      "missing": "Choose both dates.",
+      "beforeStart": "The schedule starts on {{date}}.",
+      "future": "The last day cannot be after today.",
+      "order": "The first day must be before the last one.",
+      "tooLong": "Choose at most {{days}} days."
+    }
   },
   "syncSettings": {
     "saved": "Saved",

@@ -282,7 +282,21 @@
     "historyComplete": "El historial de tu horario está escaneado por completo.",
     "error": "Algo salió mal. Inténtalo de nuevo en un momento.",
     "scanTitle": "¿Escanear el historial del horario?",
-    "startScan": "Iniciar escaneo"
+    "startScan": "Iniciar escaneo",
+    "range": {
+      "open": "Escanear un periodo",
+      "title": "Escanear un periodo del horario",
+      "hint": "Vuelve a leer los días que elijas, por ejemplo los primeros meses después de añadir otra cuenta. Hasta {{days}} días cada vez; no cambia por dónde sigue «Escanear historial».",
+      "from": "Desde",
+      "to": "Hasta",
+      "days_one": "Leerá {{count}} día del calendario.",
+      "days_other": "Leerá {{count}} días del calendario.",
+      "missing": "Elige las dos fechas.",
+      "beforeStart": "El horario empieza el {{date}}.",
+      "future": "El último día no puede ser posterior a hoy.",
+      "order": "El primer día tiene que ser anterior al último.",
+      "tooLong": "Elige como mucho {{days}} días."
+    }
   },
   "syncSettings": {
     "saved": "Guardado",
