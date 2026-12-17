@@ -75,6 +75,7 @@ export interface SyncSettings {
   aliases: string[];
   /** Import first-name-only matches of verified names without asking. */
   trustFirstName: boolean;
+  /** Other accounts under the same name are the user's: full-name matches are imported without asking. */
   ownOtherAccounts: boolean;
   allowedNames: ScheduleName[];
   /** Names currently used to find the user's flights. */

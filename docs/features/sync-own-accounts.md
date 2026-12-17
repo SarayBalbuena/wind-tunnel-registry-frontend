@@ -22,9 +22,9 @@
   - **Then** `PUT /sync/settings` is sent with `ownOtherAccounts: true`. `derived`
 
 - [ ] **AC-03: Shared name imported without asking** `layer: regression` `critical`
-  - **Given** two accounts have the name "Alex" selected, and the user of one has `windoorOwnOtherAccounts: true`
-  - **When** that user syncs a day whose non-Thursday slot contains "Alex"
-  - **Then** the stored slot has no `reason` (it is not `OTHER_USER`) and its status is not `PENDING`. `derived`
+  - **Given** two accounts have the name "Alex Rivera" selected, and the user of one has `windoorOwnOtherAccounts: true`
+  - **When** that user syncs a day whose non-Thursday slot shows "Alex Rivera"
+  - **Then** the stored slot has no `reason` (it is not `OTHER_USER`) and its status is not `PENDING`. Each account keeps its own independent entry. `derived`: "se tiene que pintar de forma independiente" (revised 2026-12-17: only for name and surname)
 
 - [ ] **AC-04: Default keeps asking** `layer: regression` `critical`
   - **Given** two accounts have the name "Alex" selected and `ownOtherAccounts` is `false`
@@ -42,10 +42,20 @@
   - **When** a slot is the Thursday shared session (from 20:30), has an unverified name, or has the name more than once
   - **Then** it is still stored as `PENDING` with reason `SHARED`, `UNVERIFIED` or `DUPLICATE_NAME` respectively. `derived`
 
-- [ ] **AC-07: Existing pending slots untouched** `layer: manual` `needs-clarification`
-  - **Given** slots already stored as `PENDING` with `OTHER_USER` before the setting was turned on
-  - **When** the user turns it on
-  - **Then** they stay pending until confirmed (the backend upserts by `externalKey` and does not rewrite them). Missing: decide whether to re-resolve them automatically.
+- [ ] **AC-07: Existing pending slots are resolved by the next scan** `layer: regression`
+  - **Given** slots already stored as `PENDING` with reason `OTHER_USER` before the setting was turned on
+  - **When** the user turns it on and runs a scan that reads those slots with a name and surname match
+  - **Then** each of those slots becomes `IMPORTED`, an entry is created for it and it counts in `imported`, not `skipped`. `derived` (revised 2026-12-17: previously they stayed pending)
+
+- [ ] **AC-09: First name alone still asks** `layer: regression` `critical`
+  - **Given** the user has `windoorOwnOtherAccounts: true` and another account has the same name selected
+  - **When** a slot matches only the first name (for example "Alex")
+  - **Then** the slot is stored with `reason: OTHER_USER` and status `PENDING`, because it may be another person. `derived`: "si hay otra persona con mi mismo nombre es un riesgo por eso está el tema del apellido"
+
+- [ ] **AC-10: The setting only applies to its owner** `layer: regression`
+  - **Given** account A has `windoorOwnOtherAccounts: false` and account B has `true`
+  - **When** A syncs a slot with a shared name and surname
+  - **Then** A's slot is stored with `reason: OTHER_USER`. `derived`
 
 - [ ] **AC-08: Non-boolean value rejected** `layer: regression`
   - **Given** a request to `PUT /sync/settings`
