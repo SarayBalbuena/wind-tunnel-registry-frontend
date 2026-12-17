@@ -19,6 +19,7 @@ import {
   describeSlot,
   describeSync,
   formatSlotDate,
+  rangeError,
 } from './PendingSessions.helpers.ts';
 import { PendingSessions } from './PendingSessions.tsx';
 
@@ -464,6 +465,90 @@ describe('PendingSessions', () => {
     });
   });
 
+  describe('when scanning a chosen period', () => {
+    const openRangeDialog = async () => {
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Scan a period' }),
+      );
+      return within(await screen.findByRole('dialog'));
+    };
+
+    it('should send the chosen days and start the scan', async () => {
+      let body: unknown;
+      server.use(
+        http.post(`${API_URL}/sync/windoor/history`, async ({ request }) => {
+          body = await request.json();
+          return HttpResponse.json(SYNC_HISTORY_IDLE_MOCK, { status: 202 });
+        }),
+      );
+      render(<PendingSessions />);
+
+      const dialog = await openRangeDialog();
+      fireEvent.change(dialog.getByLabelText('From'), {
+        target: { value: '2023-10-01' },
+      });
+      fireEvent.change(dialog.getByLabelText('To'), {
+        target: { value: '2023-12-31' },
+      });
+      expect(dialog.getByTestId('scan-range-summary')).toHaveTextContent(
+        'It will read 92 days of the calendar.',
+      );
+      fireEvent.click(dialog.getByRole('button', { name: 'Start scan' }));
+
+      await waitFor(() =>
+        expect(body).toEqual({ from: '2023-10-01', to: '2023-12-31' }),
+      );
+    });
+
+    it('should start from the first months of the logbook', async () => {
+      render(<PendingSessions />);
+
+      const dialog = await openRangeDialog();
+
+      expect(dialog.getByLabelText('From')).toHaveValue('2023-09-23');
+      expect(dialog.getByLabelText('To')).toHaveValue('2024-03-26');
+    });
+
+    it('should not start with a range that is too long', async () => {
+      let started = 0;
+      server.use(
+        http.post(`${API_URL}/sync/windoor/history`, () => {
+          started += 1;
+          return HttpResponse.json(SYNC_HISTORY_IDLE_MOCK, { status: 202 });
+        }),
+      );
+      render(<PendingSessions />);
+
+      const dialog = await openRangeDialog();
+      fireEvent.change(dialog.getByLabelText('To'), {
+        target: { value: '2024-06-30' },
+      });
+
+      expect(dialog.getByRole('alert')).toHaveTextContent(
+        'Choose at most 186 days.',
+      );
+      expect(dialog.getByRole('button', { name: 'Start scan' })).toBeDisabled();
+      expect(started).toBe(0);
+    });
+
+    it('should be disabled during the pause between scans', async () => {
+      server.use(
+        http.get(`${API_URL}/sync/windoor/history/estimate`, () =>
+          HttpResponse.json({
+            ...SYNC_HISTORY_ESTIMATE_MOCK,
+            nextScanAt: new Date(Date.now() + 10 * 60 * 1000).toISOString(),
+          }),
+        ),
+      );
+      render(<PendingSessions />);
+
+      await screen.findByTestId('scan-pause');
+      expect(
+        screen.getByRole('button', { name: 'Scan a period' }),
+      ).toBeDisabled();
+    });
+  });
+
   describe('when the server cannot read the schedule', () => {
     it('should render nothing', async () => {
       useSettings({ available: false });
@@ -635,5 +720,24 @@ describe('PendingSessions helpers', () => {
         failedDays: ['2026-12-01', '2026-12-02'],
       }),
     ).toBe('1 flight added · 2 days could not be read');
+  });
+});
+
+describe('rangeError', () => {
+  const today = '2026-12-17';
+
+  it.each([
+    ['', '2024-01-01', 'Choose both dates.'],
+    ['2023-09-01', '2023-10-01', 'The schedule starts on Sat, 23 Sept 2023.'],
+    ['2026-12-01', '2026-12-18', 'The last day cannot be after today.'],
+    ['2024-02-01', '2024-01-01', 'The first day must be before the last one.'],
+    ['2024-01-01', '2024-07-05', 'Choose at most 186 days.'],
+  ])('should reject %s to %s', (from, to, message) => {
+    expect(rangeError(from, to, today)).toBe(message);
+  });
+
+  it('should accept 186 days up to today', () => {
+    expect(rangeError('2023-09-23', '2024-03-26', today)).toBeNull();
+    expect(rangeError('2026-12-17', '2026-12-17', today)).toBeNull();
   });
 });

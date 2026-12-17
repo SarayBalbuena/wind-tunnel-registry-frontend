@@ -282,7 +282,21 @@
     "historyComplete": "L'historique de votre planning est entièrement analysé.",
     "error": "Une erreur s'est produite. Réessayez dans un instant.",
     "scanTitle": "Analyser l'historique du planning ?",
-    "startScan": "Lancer l'analyse"
+    "startScan": "Lancer l'analyse",
+    "range": {
+      "open": "Analyser une période",
+      "title": "Analyser une période du planning",
+      "hint": "Relit les jours choisis, par exemple les premiers mois après l'ajout d'un autre compte. Jusqu'à {{days}} jours à la fois ; cela ne change pas l'endroit où reprend « Analyser l'historique ».",
+      "from": "Du",
+      "to": "Au",
+      "days_one": "Il lira {{count}} jour du calendrier.",
+      "days_other": "Il lira {{count}} jours du calendrier.",
+      "missing": "Choisissez les deux dates.",
+      "beforeStart": "Le planning commence le {{date}}.",
+      "future": "Le dernier jour ne peut pas être après aujourd'hui.",
+      "order": "Le premier jour doit précéder le dernier.",
+      "tooLong": "Choisissez au plus {{days}} jours."
+    }
   },
   "syncSettings": {
     "saved": "Enregistré",

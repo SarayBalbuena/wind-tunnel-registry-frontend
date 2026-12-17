@@ -93,6 +93,12 @@ export interface UpdateSyncSettingsPayload {
   ownOtherAccounts?: boolean;
 }
 
+/** Days to scan on request (YYYY-MM-DD, both included). */
+export interface SyncHistoryRange {
+  from: string;
+  to: string;
+}
+
 /** Progress of the scan of the whole schedule history. */
 export interface SyncHistoryStatus {
   running: boolean;

@@ -7,6 +7,7 @@ import {
   getSyncHistoryEstimate,
   startSyncHistory,
 } from '@services/syncService/sync.service.ts';
+import { type SyncHistoryRange } from '@services/syncService/sync.service.types.ts';
 import { ApiError } from '@services/utils/apiFetch.ts';
 import useSWR from 'swr';
 import { i18n } from '@/i18n/i18n.ts';
@@ -55,10 +56,11 @@ export const useSyncHistory = () => {
     wasRunning.current = isRunning;
   }, [isRunning, revalidateEntries, refreshEstimate]);
 
-  const start = async () => {
+  /** Starts the next period, or the given days when a range is passed. */
+  const start = async (range?: SyncHistoryRange) => {
     setStartError(null);
     try {
-      await mutate(await startSyncHistory(), { revalidate: false });
+      await mutate(await startSyncHistory(range), { revalidate: false });
       void refreshEstimate();
     } catch (caught) {
       setStartError(

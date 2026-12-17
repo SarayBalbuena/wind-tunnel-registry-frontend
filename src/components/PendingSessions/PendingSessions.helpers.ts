@@ -134,3 +134,36 @@ export const describeSlot = ({ type, minutes, reason }: PendingSlot) =>
   ]
     .filter(Boolean)
     .join(' · ');
+
+/** First day the tunnel schedule can be read (start of the logbook). */
+export const HISTORY_START = '2023-09-23';
+/** Longest range on request: about six months, like one scan of the history. */
+export const MAX_RANGE_DAYS = 186;
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Today as YYYY-MM-DD in UTC, like the server. */
+export const isoToday = (now = Date.now()) =>
+  new Date(now).toISOString().slice(0, 10);
+
+/** Days from `from` to `to`, both included. */
+export const daysInRange = (from: string, to: string) =>
+  Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS) + 1;
+
+/** `date` moved by `days` (YYYY-MM-DD). */
+export const addDays = (date: string, days: number) =>
+  isoToday(Date.parse(date) + days * DAY_MS);
+
+/** Why a range to scan is not valid, translated, or null when it is. */
+export const rangeError = (from: string, to: string, today = isoToday()) => {
+  if (!from || !to) return i18n.t('pending.range.missing');
+  if (from < HISTORY_START)
+    return i18n.t('pending.range.beforeStart', {
+      date: formatSlotDate(HISTORY_START),
+    });
+  if (to > today) return i18n.t('pending.range.future');
+  if (from > to) return i18n.t('pending.range.order');
+  if (daysInRange(from, to) > MAX_RANGE_DAYS)
+    return i18n.t('pending.range.tooLong', { days: MAX_RANGE_DAYS });
+  return null;
+};
