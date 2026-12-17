@@ -62,6 +62,7 @@ export const SyncSettingsDialog = ({
   const [aliasMessage, setAliasMessage] = useState<string | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
   const [trustFirstName, setTrustFirstName] = useState(false);
+  const [ownOtherAccounts, setOwnOtherAccounts] = useState(false);
   const [weekdays, setWeekdays] = useState<number[]>([]);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -74,6 +75,7 @@ export const SyncSettingsDialog = ({
     setAliasMessage(null);
     setSelected(settings.names);
     setTrustFirstName(settings.trustFirstName);
+    setOwnOtherAccounts(settings.ownOtherAccounts);
     setWeekdays(settings.weekdays);
   }, [open, settings]);
 
@@ -118,6 +120,7 @@ export const SyncSettingsDialog = ({
         aliases,
         names: selected.filter((name) => nameList.includes(name)),
         trustFirstName,
+        ownOtherAccounts,
       });
       onOpenChange({ open: false });
       toaster.create({
@@ -377,6 +380,25 @@ export const SyncSettingsDialog = ({
               </Checkbox.Label>
               <Text id="sync-trust-hint" fontSize="xs" color="fg.muted">
                 {t('syncSettings.trustHint')}
+              </Text>
+            </VStack>
+          </Checkbox.Root>
+
+          <Checkbox.Root
+            alignItems="flex-start"
+            checked={ownOtherAccounts}
+            onCheckedChange={(details) =>
+              setOwnOtherAccounts(details.checked === true)
+            }
+          >
+            <Checkbox.HiddenInput aria-describedby="sync-own-accounts-hint" />
+            <Checkbox.Control mt="0.5" />
+            <VStack gap="0" align="start">
+              <Checkbox.Label>
+                {t('syncSettings.ownOtherAccounts')}
+              </Checkbox.Label>
+              <Text id="sync-own-accounts-hint" fontSize="xs" color="fg.muted">
+                {t('syncSettings.ownOtherAccountsHint')}
               </Text>
             </VStack>
           </Checkbox.Root>
