@@ -2,11 +2,7 @@ import { type EntryType } from '@services/entriesService/entries.service.types.t
 
 /** Why a flight found on the schedule waits for confirmation. */
 export type ConfirmReason =
-  | 'UNVERIFIED'
-  | 'OTHER_USER'
-  | 'DUPLICATE_NAME'
-  | 'FIRST_NAME'
-  | 'SHARED';
+  'UNVERIFIED' | 'OTHER_USER' | 'DUPLICATE_NAME' | 'FIRST_NAME' | 'SHARED';
 
 /** A flight found on the tunnel schedule, waiting to be confirmed. */
 export interface PendingSlot {
